@@ -1,0 +1,137 @@
+﻿path,size_bytes,status,top_level_variables,nested_entries
+checkpoints/ck_A1_chi1.mat,1285,inspected,1,124
+checkpoints/ck_A2_chiHalf.mat,1292,inspected,1,124
+checkpoints/ck_A3_chi0.mat,1287,inspected,1,124
+checkpoints/ck_A4_noAcc.mat,1279,inspected,1,124
+checkpoints/ck_A5_noAccF.mat,1285,inspected,1,124
+checkpoints/ck_A6_noME.mat,1229,inspected,1,118
+checkpoints/ck_A7_capMEh.mat,1287,inspected,1,124
+checkpoints/ck_A8_beta97.mat,1306,inspected,1,127
+checkpoints/ck_A9_noHab.mat,1276,inspected,1,124
+checkpoints/ck_analysis.mat,182320,inspected,1,720
+checkpoints/ck_analysis_backup.mat,181323,inspected,1,720
+checkpoints/ck_b1_seas.mat,16078192,inspected,1,301
+checkpoints/ck_base_inc.mat,14531689,inspected,1,287
+checkpoints/ck_full_info.mat,14668784,inspected,1,287
+checkpoints/ck_parsim.mat,1144,inspected,1,109
+checkpoints/ck_specs.mat,45292042,inspected,3,2297
+oos/win_080/iran_paper/Output/iran_paper_mode.mat,2733,inspected,4,21
+oos/win_080/iran_paper/Output/iran_paper_results.mat,80999,no variables detected / unreadable,0,0
+oos/win_080/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_084/iran_paper/Output/iran_paper_mode.mat,2733,inspected,4,21
+oos/win_084/iran_paper/Output/iran_paper_results.mat,83544,no variables detected / unreadable,0,0
+oos/win_084/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_088/iran_paper/Output/iran_paper_mode.mat,2731,inspected,4,21
+oos/win_088/iran_paper/Output/iran_paper_results.mat,85527,no variables detected / unreadable,0,0
+oos/win_088/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_092/iran_paper/Output/iran_paper_mode.mat,2732,inspected,4,21
+oos/win_092/iran_paper/Output/iran_paper_results.mat,88214,no variables detected / unreadable,0,0
+oos/win_092/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_096/iran_paper/Output/iran_paper_mode.mat,2734,inspected,4,21
+oos/win_096/iran_paper/Output/iran_paper_results.mat,90389,no variables detected / unreadable,0,0
+oos/win_096/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_100/iran_paper/Output/iran_paper_mode.mat,2732,inspected,4,21
+oos/win_100/iran_paper/Output/iran_paper_results.mat,92530,no variables detected / unreadable,0,0
+oos/win_100/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_104/iran_paper/Output/iran_paper_mode.mat,2730,inspected,4,21
+oos/win_104/iran_paper/Output/iran_paper_results.mat,94999,no variables detected / unreadable,0,0
+oos/win_104/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_108/iran_paper/Output/iran_paper_mode.mat,2726,inspected,4,21
+oos/win_108/iran_paper/Output/iran_paper_results.mat,97400,no variables detected / unreadable,0,0
+oos/win_108/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_112/iran_paper/Output/iran_paper_mode.mat,2731,inspected,4,21
+oos/win_112/iran_paper/Output/iran_paper_results.mat,99988,no variables detected / unreadable,0,0
+oos/win_112/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_116/iran_paper/Output/iran_paper_mode.mat,2732,inspected,4,21
+oos/win_116/iran_paper/Output/iran_paper_results.mat,101945,no variables detected / unreadable,0,0
+oos/win_116/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_120/iran_paper/Output/iran_paper_mode.mat,2732,inspected,4,21
+oos/win_120/iran_paper/Output/iran_paper_results.mat,104088,no variables detected / unreadable,0,0
+oos/win_120/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_124/iran_paper/Output/iran_paper_mode.mat,2736,inspected,4,21
+oos/win_124/iran_paper/Output/iran_paper_results.mat,106829,no variables detected / unreadable,0,0
+oos/win_124/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_128/iran_paper/Output/iran_paper_mode.mat,2729,inspected,4,21
+oos/win_128/iran_paper/Output/iran_paper_results.mat,109289,no variables detected / unreadable,0,0
+oos/win_128/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_132/iran_paper/Output/iran_paper_mode.mat,2727,inspected,4,21
+oos/win_132/iran_paper/Output/iran_paper_results.mat,110945,no variables detected / unreadable,0,0
+oos/win_132/iran_paper/prior/definition.mat,912,inspected,1,32
+oos/win_136/iran_paper/Output/iran_paper_mode.mat,2727,inspected,4,21
+oos/win_136/iran_paper/Output/iran_paper_results.mat,113327,no variables detected / unreadable,0,0
+oos/win_136/iran_paper/prior/definition.mat,912,inspected,1,32
+specs/A1_chi1/accepted_mode.mat,2519,inspected,4,20
+specs/A1_chi1/iran_paper/Output/iran_paper_mode.mat,2519,inspected,4,20
+specs/A1_chi1/iran_paper/Output/iran_paper_results.mat,114110,no variables detected / unreadable,0,0
+specs/A1_chi1/iran_paper/prior/definition.mat,902,inspected,1,31
+specs/A2_chiHalf/accepted_mode.mat,2524,inspected,4,20
+specs/A2_chiHalf/iran_paper/Output/iran_paper_mode.mat,2524,inspected,4,20
+specs/A2_chiHalf/iran_paper/Output/iran_paper_results.mat,114228,no variables detected / unreadable,0,0
+specs/A2_chiHalf/iran_paper/prior/definition.mat,902,inspected,1,31
+specs/A3_chi0/iran_paper/Output/iran_paper_mode.mat,2522,inspected,4,20
+specs/A3_chi0/iran_paper/Output/iran_paper_results.mat,114251,no variables detected / unreadable,0,0
+specs/A3_chi0/iran_paper/prior/definition.mat,902,inspected,1,31
+specs/A4_noAcc/accepted_mode.mat,2524,inspected,4,20
+specs/A4_noAcc/iran_paper/Output/iran_paper_mode.mat,2524,inspected,4,20
+specs/A4_noAcc/iran_paper/Output/iran_paper_results.mat,114215,no variables detected / unreadable,0,0
+specs/A4_noAcc/iran_paper/prior/definition.mat,885,inspected,1,31
+specs/A5_noAccF/accepted_mode.mat,2519,inspected,4,20
+specs/A5_noAccF/iran_paper/Output/iran_paper_mode.mat,2519,inspected,4,20
+specs/A5_noAccF/iran_paper/Output/iran_paper_results.mat,115397,no variables detected / unreadable,0,0
+specs/A5_noAccF/iran_paper/prior/definition.mat,885,inspected,1,31
+specs/A6_noME/accepted_mode.mat,2129,inspected,4,18
+specs/A6_noME/iran_paper/Output/iran_paper_mode.mat,2129,inspected,4,18
+specs/A6_noME/iran_paper/Output/iran_paper_results.mat,103073,no variables detected / unreadable,0,0
+specs/A6_noME/iran_paper/prior/definition.mat,872,inspected,1,29
+specs/A7_capMEh/accepted_mode.mat,2529,inspected,4,20
+specs/A7_capMEh/iran_paper/Output/iran_paper_mode.mat,2529,inspected,4,20
+specs/A7_capMEh/iran_paper/Output/iran_paper_results.mat,114281,no variables detected / unreadable,0,0
+specs/A7_capMEh/iran_paper/prior/definition.mat,908,inspected,1,31
+specs/A8_beta97/accepted_mode.mat,2728,inspected,4,21
+specs/A8_beta97/iran_paper/Output/iran_paper_mode.mat,2728,inspected,4,21
+specs/A8_beta97/iran_paper/Output/iran_paper_results.mat,114456,no variables detected / unreadable,0,0
+specs/A8_beta97/iran_paper/prior/definition.mat,912,inspected,1,32
+specs/A9_noHab/accepted_mode.mat,2521,inspected,4,20
+specs/A9_noHab/iran_paper/Output/iran_paper_mode.mat,2521,inspected,4,20
+specs/A9_noHab/iran_paper/Output/iran_paper_results.mat,114441,no variables detected / unreadable,0,0
+specs/A9_noHab/iran_paper/prior/definition.mat,898,inspected,1,31
+specs/b1_seas/accepted_mode.mat,3190,inspected,4,23
+specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck1.mat,24879030,inspected,8,13
+specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck2.mat,24848309,inspected,8,13
+specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck3.mat,24885537,inspected,8,13
+specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck4.mat,24856195,inspected,8,13
+specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck5.mat,24792318,inspected,8,13
+specs/b1_seas/iran_paper/metropolis/iran_paper_mh_history_0.mat,134350,inspected,3,135
+specs/b1_seas/iran_paper/Output/iran_paper_mean.mat,5680,inspected,4,23
+specs/b1_seas/iran_paper/Output/iran_paper_mh_mode.mat,3182,inspected,4,23
+specs/b1_seas/iran_paper/Output/iran_paper_mode.mat,3190,inspected,4,23
+specs/b1_seas/iran_paper/Output/iran_paper_results.mat,334389,no variables detected / unreadable,0,0
+specs/b1_seas/iran_paper/prior/definition.mat,983,inspected,1,34
+specs/base_inc/accepted_mode.mat,2728,inspected,4,21
+specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck1.mat,21993728,inspected,8,13
+specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck2.mat,22001469,inspected,8,13
+specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck3.mat,21999304,inspected,8,13
+specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck4.mat,22018915,inspected,8,13
+specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck5.mat,22138591,inspected,8,13
+specs/base_inc/iran_paper/metropolis/iran_paper_mh_history_0.mat,134625,inspected,3,135
+specs/base_inc/iran_paper/Output/iran_paper_mean.mat,4810,inspected,4,21
+specs/base_inc/iran_paper/Output/iran_paper_mh_mode.mat,2726,inspected,4,21
+specs/base_inc/iran_paper/Output/iran_paper_mode.mat,2728,inspected,4,21
+specs/base_inc/iran_paper/Output/iran_paper_results.mat,284277,no variables detected / unreadable,0,0
+specs/base_inc/iran_paper/prior/definition.mat,912,inspected,1,32
+specs/full_info/accepted_mode.mat,2733,inspected,4,21
+specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck1.mat,24587821,inspected,8,13
+specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck2.mat,24517693,inspected,8,13
+specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck3.mat,24289880,inspected,8,13
+specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck4.mat,24469638,inspected,8,13
+specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck5.mat,24511019,inspected,8,13
+specs/full_info/iran_paper/metropolis/iran_paper_mh_history_0.mat,134631,inspected,3,135
+specs/full_info/iran_paper/Output/iran_paper_mean.mat,4813,inspected,4,21
+specs/full_info/iran_paper/Output/iran_paper_mh_mode.mat,2728,inspected,4,21
+specs/full_info/iran_paper/Output/iran_paper_mode.mat,2733,inspected,4,21
+specs/full_info/iran_paper/Output/iran_paper_results.mat,285368,no variables detected / unreadable,0,0
+specs/full_info/iran_paper/prior/definition.mat,912,inspected,1,32
+specs/parsim/accepted_mode.mat,1637,inspected,4,15
+specs/parsim/iran_paper/Output/iran_paper_mode.mat,1637,inspected,4,15
+specs/parsim/iran_paper/Output/iran_paper_results.mat,102601,no variables detected / unreadable,0,0
+specs/parsim/iran_paper/prior/definition.mat,819,inspected,1,26

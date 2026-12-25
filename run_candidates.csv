@@ -1,0 +1,36 @@
+﻿candidate_folder,signal_types,number_of_descendant_files,score
+.,"[""CHECKPOINT"", ""CSV"", ""IRF"", ""MAT"", ""TABLES_CSV""]",1393,5
+checkpoints,"[""CHECKPOINT"", ""CSV"", ""IRF"", ""MAT""]",23,4
+checkpoints/mechanism_irfs,"[""CHECKPOINT"", ""CSV"", ""IRF""]",7,3
+.,"[""CSV"", ""TABLES_CSV""]",7,2
+oos,"[""CSV"", ""MAT""]",660,2
+specs,"[""CSV"", ""MAT""]",646,2
+tables_csv,"[""CSV"", ""TABLES_CSV""]",27,2
+oos/win_080,"[""CSV"", ""MAT""]",44,2
+oos/win_084,"[""CSV"", ""MAT""]",44,2
+oos/win_088,"[""CSV"", ""MAT""]",44,2
+oos/win_092,"[""CSV"", ""MAT""]",44,2
+oos/win_096,"[""CSV"", ""MAT""]",44,2
+oos/win_100,"[""CSV"", ""MAT""]",44,2
+oos/win_104,"[""CSV"", ""MAT""]",44,2
+oos/win_108,"[""CSV"", ""MAT""]",44,2
+oos/win_112,"[""CSV"", ""MAT""]",44,2
+oos/win_116,"[""CSV"", ""MAT""]",44,2
+oos/win_120,"[""CSV"", ""MAT""]",44,2
+oos/win_124,"[""CSV"", ""MAT""]",44,2
+oos/win_128,"[""CSV"", ""MAT""]",44,2
+oos/win_132,"[""CSV"", ""MAT""]",44,2
+oos/win_136,"[""CSV"", ""MAT""]",44,2
+specs/A1_chi1,"[""CSV"", ""MAT""]",45,2
+specs/A2_chiHalf,"[""CSV"", ""MAT""]",45,2
+specs/A3_chi0,"[""CSV"", ""MAT""]",44,2
+specs/A4_noAcc,"[""CSV"", ""MAT""]",45,2
+specs/A5_noAccF,"[""CSV"", ""MAT""]",45,2
+specs/A6_noME,"[""CSV"", ""MAT""]",45,2
+specs/A7_capMEh,"[""CSV"", ""MAT""]",45,2
+specs/A8_beta97,"[""CSV"", ""MAT""]",45,2
+specs/A9_noHab,"[""CSV"", ""MAT""]",45,2
+specs/b1_seas,"[""CSV"", ""MAT""]",73,2
+specs/base_inc,"[""CSV"", ""MAT""]",62,2
+specs/full_info,"[""CSV"", ""MAT""]",62,2
+specs/parsim,"[""CSV"", ""MAT""]",45,2

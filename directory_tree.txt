@@ -1,0 +1,1724 @@
+RUN_20261219_152048_tp46619efe_c728_4cda_8563_b1e3c298312f/
+├── checkpoints/
+│   ├── mechanism_irfs/
+│   │   ├── irf_mechanism.csv
+│   │   ├── irf_mechanism_accomm.pdf
+│   │   ├── irf_mechanism_pure.pdf
+│   │   ├── mech_accomm_full.pdf
+│   │   ├── mech_accomm_inc.pdf
+│   │   ├── mech_pure_full.pdf
+│   │   └── mech_pure_inc.pdf
+│   ├── ck_A1_chi1.mat
+│   ├── ck_A2_chiHalf.mat
+│   ├── ck_A3_chi0.mat
+│   ├── ck_A4_noAcc.mat
+│   ├── ck_A5_noAccF.mat
+│   ├── ck_A6_noME.mat
+│   ├── ck_A7_capMEh.mat
+│   ├── ck_A8_beta97.mat
+│   ├── ck_A9_noHab.mat
+│   ├── ck_analysis.mat
+│   ├── ck_analysis_backup.mat
+│   ├── ck_b1_seas.mat
+│   ├── ck_base_inc.mat
+│   ├── ck_full_info.mat
+│   ├── ck_parsim.mat
+│   └── ck_specs.mat
+├── diagnostics/
+├── figures/
+│   ├── fig01_fit_paths_en.pdf
+│   ├── fig01_fit_paths_en.png
+│   ├── fig02_recursive_stability_en.pdf
+│   ├── fig02_recursive_stability_en.png
+│   ├── fig03_sample_acf_en.pdf
+│   ├── fig03_sample_acf_en.png
+│   ├── fig04_irf_pure_en.pdf
+│   ├── fig04_irf_pure_en.png
+│   ├── fig05_regime_ratios_en.pdf
+│   ├── fig05_regime_ratios_en.png
+│   ├── fig06_info_frontier_en.pdf
+│   ├── fig06_info_frontier_en.png
+│   ├── fig07_historical_en.pdf
+│   ├── fig07_historical_en.png
+│   ├── fig08_irf_accomm_en.pdf
+│   ├── fig08_irf_accomm_en.png
+│   ├── fig09_ppc_bands_en.pdf
+│   ├── fig09_ppc_bands_en.png
+│   ├── fig10_fevd_en.pdf
+│   ├── fig10_fevd_en.png
+│   ├── figA1_mcmc_diagnostics_en.pdf
+│   ├── figA1_mcmc_diagnostics_en.png
+│   ├── figA2_prior_posterior_en.pdf
+│   ├── figA2_prior_posterior_en.png
+│   ├── figA3_posterior_corr_en.pdf
+│   ├── figA3_posterior_corr_en.png
+│   ├── figA4_minimax_heat_en.pdf
+│   └── figA4_minimax_heat_en.png
+├── logs/
+│   └── run.log
+├── oos/
+│   ├── win_080/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_084/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_088/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_092/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_096/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_100/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_104/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_108/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_112/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_116/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_120/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_124/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_128/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── win_132/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   └── win_136/
+│       ├── +iran_paper/
+│       │   ├── +block/
+│       │   │   ├── dynamic_1.m
+│       │   │   ├── dynamic_2.m
+│       │   │   ├── dynamic_3.m
+│       │   │   ├── static_1.m
+│       │   │   ├── static_10.m
+│       │   │   ├── static_2.m
+│       │   │   ├── static_3.m
+│       │   │   ├── static_4.m
+│       │   │   ├── static_5.m
+│       │   │   ├── static_6.m
+│       │   │   ├── static_7.m
+│       │   │   ├── static_8.m
+│       │   │   └── static_9.m
+│       │   ├── +debug/
+│       │   │   ├── dynamic_resid.m
+│       │   │   └── static_resid.m
+│       │   ├── driver.m
+│       │   ├── dynamic_complementarity_conditions.m
+│       │   ├── dynamic_g1.m
+│       │   ├── dynamic_g1_tt.m
+│       │   ├── dynamic_g2.m
+│       │   ├── dynamic_g2_tt.m
+│       │   ├── dynamic_resid.m
+│       │   ├── dynamic_resid_tt.m
+│       │   ├── static_complementarity_conditions.m
+│       │   ├── static_g1.m
+│       │   ├── static_g1_tt.m
+│       │   ├── static_resid.m
+│       │   ├── static_resid_tt.m
+│       │   └── steadystate.m
+│       ├── iran_paper/
+│       │   ├── latex/
+│       │   ├── model/
+│       │   │   └── bytecode/
+│       │   │       ├── block/
+│       │   │       │   ├── dynamic.bin
+│       │   │       │   ├── dynamic.cod
+│       │   │       │   ├── static.bin
+│       │   │       │   └── static.cod
+│       │   │       ├── dynamic.bin
+│       │   │       ├── dynamic.cod
+│       │   │       ├── static.bin
+│       │   │       └── static.cod
+│       │   ├── Output/
+│       │   │   ├── iran_paper_mode.mat
+│       │   │   └── iran_paper_results.mat
+│       │   ├── prior/
+│       │   │   └── definition.mat
+│       │   └── checksum
+│       ├── iran_data.csv
+│       ├── iran_paper.log
+│       └── iran_paper.mod
+├── specs/
+│   ├── A1_chi1/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A2_chiHalf/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A3_chi0/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A4_noAcc/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A5_noAccF/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A6_noME/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A7_capMEh/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A8_beta97/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── A9_noHab/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── latex/
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── b1_seas/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── dynamic_4.m
+│   │   │   │   ├── dynamic_5.m
+│   │   │   │   ├── dynamic_6.m
+│   │   │   │   ├── dynamic_7.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_11.m
+│   │   │   │   ├── static_12.m
+│   │   │   │   ├── static_13.m
+│   │   │   │   ├── static_14.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── dynamic_set_auxiliary_series.m
+│   │   │   ├── set_auxiliary_variables.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── graphs/
+│   │   │   │   ├── iran_paper_mdiag.eps
+│   │   │   │   ├── iran_paper_udiag1.eps
+│   │   │   │   ├── iran_paper_udiag2.eps
+│   │   │   │   ├── iran_paper_udiag3.eps
+│   │   │   │   ├── iran_paper_udiag4.eps
+│   │   │   │   ├── iran_paper_udiag5.eps
+│   │   │   │   ├── iran_paper_udiag6.eps
+│   │   │   │   ├── iran_paper_udiag7.eps
+│   │   │   │   └── iran_paper_udiag8.eps
+│   │   │   ├── latex/
+│   │   │   ├── metropolis/
+│   │   │   │   ├── iran_paper_mh1_blck1.mat
+│   │   │   │   ├── iran_paper_mh1_blck2.mat
+│   │   │   │   ├── iran_paper_mh1_blck3.mat
+│   │   │   │   ├── iran_paper_mh1_blck4.mat
+│   │   │   │   ├── iran_paper_mh1_blck5.mat
+│   │   │   │   ├── iran_paper_mh_history_0.mat
+│   │   │   │   └── metropolis.log
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mean.mat
+│   │   │   │   ├── iran_paper_mh_mode.mat
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── base_inc/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── graphs/
+│   │   │   │   ├── iran_paper_mdiag.eps
+│   │   │   │   ├── iran_paper_udiag1.eps
+│   │   │   │   ├── iran_paper_udiag2.eps
+│   │   │   │   ├── iran_paper_udiag3.eps
+│   │   │   │   ├── iran_paper_udiag4.eps
+│   │   │   │   ├── iran_paper_udiag5.eps
+│   │   │   │   ├── iran_paper_udiag6.eps
+│   │   │   │   └── iran_paper_udiag7.eps
+│   │   │   ├── latex/
+│   │   │   ├── metropolis/
+│   │   │   │   ├── iran_paper_mh1_blck1.mat
+│   │   │   │   ├── iran_paper_mh1_blck2.mat
+│   │   │   │   ├── iran_paper_mh1_blck3.mat
+│   │   │   │   ├── iran_paper_mh1_blck4.mat
+│   │   │   │   ├── iran_paper_mh1_blck5.mat
+│   │   │   │   ├── iran_paper_mh_history_0.mat
+│   │   │   │   └── metropolis.log
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mean.mat
+│   │   │   │   ├── iran_paper_mh_mode.mat
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   ├── full_info/
+│   │   ├── +iran_paper/
+│   │   │   ├── +block/
+│   │   │   │   ├── dynamic_1.m
+│   │   │   │   ├── dynamic_2.m
+│   │   │   │   ├── dynamic_3.m
+│   │   │   │   ├── static_1.m
+│   │   │   │   ├── static_10.m
+│   │   │   │   ├── static_2.m
+│   │   │   │   ├── static_3.m
+│   │   │   │   ├── static_4.m
+│   │   │   │   ├── static_5.m
+│   │   │   │   ├── static_6.m
+│   │   │   │   ├── static_7.m
+│   │   │   │   ├── static_8.m
+│   │   │   │   └── static_9.m
+│   │   │   ├── +debug/
+│   │   │   │   ├── dynamic_resid.m
+│   │   │   │   └── static_resid.m
+│   │   │   ├── driver.m
+│   │   │   ├── dynamic_complementarity_conditions.m
+│   │   │   ├── dynamic_g1.m
+│   │   │   ├── dynamic_g1_tt.m
+│   │   │   ├── dynamic_g2.m
+│   │   │   ├── dynamic_g2_tt.m
+│   │   │   ├── dynamic_resid.m
+│   │   │   ├── dynamic_resid_tt.m
+│   │   │   ├── static_complementarity_conditions.m
+│   │   │   ├── static_g1.m
+│   │   │   ├── static_g1_tt.m
+│   │   │   ├── static_resid.m
+│   │   │   ├── static_resid_tt.m
+│   │   │   └── steadystate.m
+│   │   ├── iran_paper/
+│   │   │   ├── graphs/
+│   │   │   │   ├── iran_paper_mdiag.eps
+│   │   │   │   ├── iran_paper_udiag1.eps
+│   │   │   │   ├── iran_paper_udiag2.eps
+│   │   │   │   ├── iran_paper_udiag3.eps
+│   │   │   │   ├── iran_paper_udiag4.eps
+│   │   │   │   ├── iran_paper_udiag5.eps
+│   │   │   │   ├── iran_paper_udiag6.eps
+│   │   │   │   └── iran_paper_udiag7.eps
+│   │   │   ├── latex/
+│   │   │   ├── metropolis/
+│   │   │   │   ├── iran_paper_mh1_blck1.mat
+│   │   │   │   ├── iran_paper_mh1_blck2.mat
+│   │   │   │   ├── iran_paper_mh1_blck3.mat
+│   │   │   │   ├── iran_paper_mh1_blck4.mat
+│   │   │   │   ├── iran_paper_mh1_blck5.mat
+│   │   │   │   ├── iran_paper_mh_history_0.mat
+│   │   │   │   └── metropolis.log
+│   │   │   ├── model/
+│   │   │   │   └── bytecode/
+│   │   │   │       ├── block/
+│   │   │   │       │   ├── dynamic.bin
+│   │   │   │       │   ├── dynamic.cod
+│   │   │   │       │   ├── static.bin
+│   │   │   │       │   └── static.cod
+│   │   │   │       ├── dynamic.bin
+│   │   │   │       ├── dynamic.cod
+│   │   │   │       ├── static.bin
+│   │   │   │       └── static.cod
+│   │   │   ├── Output/
+│   │   │   │   ├── iran_paper_mean.mat
+│   │   │   │   ├── iran_paper_mh_mode.mat
+│   │   │   │   ├── iran_paper_mode.mat
+│   │   │   │   └── iran_paper_results.mat
+│   │   │   ├── prior/
+│   │   │   │   └── definition.mat
+│   │   │   └── checksum
+│   │   ├── accepted_mode.mat
+│   │   ├── iran_data.csv
+│   │   ├── iran_paper.log
+│   │   └── iran_paper.mod
+│   └── parsim/
+│       ├── +iran_paper/
+│       │   ├── +block/
+│       │   │   ├── dynamic_1.m
+│       │   │   ├── dynamic_2.m
+│       │   │   ├── dynamic_3.m
+│       │   │   ├── static_1.m
+│       │   │   ├── static_10.m
+│       │   │   ├── static_2.m
+│       │   │   ├── static_3.m
+│       │   │   ├── static_4.m
+│       │   │   ├── static_5.m
+│       │   │   ├── static_6.m
+│       │   │   ├── static_7.m
+│       │   │   ├── static_8.m
+│       │   │   └── static_9.m
+│       │   ├── +debug/
+│       │   │   ├── dynamic_resid.m
+│       │   │   └── static_resid.m
+│       │   ├── driver.m
+│       │   ├── dynamic_complementarity_conditions.m
+│       │   ├── dynamic_g1.m
+│       │   ├── dynamic_g1_tt.m
+│       │   ├── dynamic_g2.m
+│       │   ├── dynamic_g2_tt.m
+│       │   ├── dynamic_resid.m
+│       │   ├── dynamic_resid_tt.m
+│       │   ├── static_complementarity_conditions.m
+│       │   ├── static_g1.m
+│       │   ├── static_g1_tt.m
+│       │   ├── static_resid.m
+│       │   ├── static_resid_tt.m
+│       │   └── steadystate.m
+│       ├── iran_paper/
+│       │   ├── latex/
+│       │   ├── model/
+│       │   │   └── bytecode/
+│       │   │       ├── block/
+│       │   │       │   ├── dynamic.bin
+│       │   │       │   ├── dynamic.cod
+│       │   │       │   ├── static.bin
+│       │   │       │   └── static.cod
+│       │   │       ├── dynamic.bin
+│       │   │       ├── dynamic.cod
+│       │   │       ├── static.bin
+│       │   │       └── static.cod
+│       │   ├── Output/
+│       │   │   ├── iran_paper_mode.mat
+│       │   │   └── iran_paper_results.mat
+│       │   ├── prior/
+│       │   │   └── definition.mat
+│       │   └── checksum
+│       ├── accepted_mode.mat
+│       ├── iran_data.csv
+│       ├── iran_paper.log
+│       └── iran_paper.mod
+├── tables_csv/
+│   ├── A2_identification.csv
+│   ├── A2_post_corr_matrix.csv
+│   ├── A2_singular_values.csv
+│   ├── A3_fevd.csv
+│   ├── A4_recursive.csv
+│   ├── A5_horizon.csv
+│   ├── A5_lambda.csv
+│   ├── A6_hpdsweeps.csv
+│   ├── A7_frontier.csv
+│   ├── A7_minimax.csv
+│   ├── A8_b1_posterior.csv
+│   ├── A9_acf.csv
+│   ├── A9_b1_policy.csv
+│   ├── A9_b1_ppc.csv
+│   ├── A9_seasonality.csv
+│   ├── All_Tables.xlsx
+│   ├── combine_csv.py
+│   ├── T1_posterior.csv
+│   ├── T1c_derived.csv
+│   ├── T2_ablation.csv
+│   ├── T3_ppc.csv
+│   ├── T4_oos.csv
+│   ├── T5_policy.csv
+│   ├── T5_policy_full.csv
+│   ├── T5b_policy_info_trigger.csv
+│   ├── T6_horserace.csv
+│   └── T7_historical.csv
+├── tables_latex/
+│   ├── T1_posterior.tex
+│   ├── T1c_derived.tex
+│   ├── T2_ablation.tex
+│   ├── T3_ppc.tex
+│   ├── T4_oos.tex
+│   ├── T5_policy.tex
+│   ├── T6_horserace.tex
+│   └── T7_historical.tex
+├── all.xlsx
+├── iran_data.csv
+├── MANIFEST.csv
+├── NUMBERS.tex
+├── REANALYZE_STATUS.txt
+├── SUMMARY.txt
+└── tables_csv.zip

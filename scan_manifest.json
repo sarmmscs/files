@@ -1,0 +1,376 @@
+{
+  "scanner_version": "1.1.0",
+  "scan_started_root": "H:\\iranpaper\\runs\\RUN_20261219_152048_tp46619efe_c728_4cda_8563_b1e3c298312f",
+  "scan_completed_local": "2026-12-25T13:50:10+03:30",
+  "platform": "win32",
+  "python_version": "3.13.6 (tags/v3.13.6:4e66535, Aug  6 2025, 14:36:00) [MSC v.1944 64 bit (AMD64)]",
+  "counts": {
+    "directories": 323,
+    "files": 1400,
+    "mat_files": 136,
+    "csv_tsv_files": 56,
+    "excel_files": 2,
+    "source_files": 851,
+    "mat_variables": 359,
+    "mat_nested_entries": 8259,
+    "scan_errors": 0,
+    "excluded_backup_directories": 8
+  },
+  "suffix_counts": {
+    ".xlsx": 2,
+    ".mat": 136,
+    ".csv": 56,
+    ".pdf": 20,
+    ".png": 14,
+    ".log": 32,
+    ".tex": 9,
+    ".m": 822,
+    ".mod": 28,
+    "[no extension]": 28,
+    ".bin": 112,
+    ".cod": 112,
+    ".txt": 2,
+    ".eps": 25,
+    ".zip": 1,
+    ".py": 1
+  },
+  "family_counts": {
+    "Excel workbooks": 2,
+    "MAT files": 136,
+    "CSV/TSV tables": 56,
+    "Figures/documents": 59,
+    "Other files": 296,
+    "Source code": 851
+  },
+  "run_candidates": [
+    {
+      "candidate_folder": ".",
+      "signal_types": [
+        "CHECKPOINT",
+        "CSV",
+        "IRF",
+        "MAT",
+        "TABLES_CSV"
+      ],
+      "number_of_descendant_files": 1393,
+      "score": 5
+    },
+    {
+      "candidate_folder": "checkpoints",
+      "signal_types": [
+        "CHECKPOINT",
+        "CSV",
+        "IRF",
+        "MAT"
+      ],
+      "number_of_descendant_files": 23,
+      "score": 4
+    },
+    {
+      "candidate_folder": "checkpoints/mechanism_irfs",
+      "signal_types": [
+        "CHECKPOINT",
+        "CSV",
+        "IRF"
+      ],
+      "number_of_descendant_files": 7,
+      "score": 3
+    },
+    {
+      "candidate_folder": ".",
+      "signal_types": [
+        "CSV",
+        "TABLES_CSV"
+      ],
+      "number_of_descendant_files": 7,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 660,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 646,
+      "score": 2
+    },
+    {
+      "candidate_folder": "tables_csv",
+      "signal_types": [
+        "CSV",
+        "TABLES_CSV"
+      ],
+      "number_of_descendant_files": 27,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_080",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_084",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_088",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_092",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_096",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_100",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_104",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_108",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_112",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_116",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_120",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_124",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_128",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_132",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "oos/win_136",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A1_chi1",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A2_chiHalf",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A3_chi0",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 44,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A4_noAcc",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A5_noAccF",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A6_noME",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A7_capMEh",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A8_beta97",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/A9_noHab",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/b1_seas",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 73,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/base_inc",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 62,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/full_info",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 62,
+      "score": 2
+    },
+    {
+      "candidate_folder": "specs/parsim",
+      "signal_types": [
+        "CSV",
+        "MAT"
+      ],
+      "number_of_descendant_files": 45,
+      "score": 2
+    }
+  ],
+  "notes": [
+    "Folders were traversed recursively; symlinked directories were not followed to avoid cycles.",
+    "Directories whose basename starts with 'backup' (case-insensitive) were excluded before traversal.",
+    "Original model files were read only; no source files were changed.",
+    "Traditional MAT structs/cells were inspected individually where scipy supports them.",
+    "MAT v7.3 files were inspected through HDF5 metadata; numeric datasets were not loaded.",
+    "Large MAT files above the configured limit were inventoried but not deeply inspected."
+  ]
+}

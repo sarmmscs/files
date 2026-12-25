@@ -1,0 +1,368 @@
+IRAN DSGE DEEP SCAN REPORT
+========================================================================
+Scanner version: 1.1.0
+Scanned root: H:\iranpaper\runs\RUN_20261219_152048_tp46619efe_c728_4cda_8563_b1e3c298312f
+Completed: 2026-12-25T13:50:10+03:30
+
+COUNTS
+Directories: 323
+Files: 1400
+MAT files: 136
+CSV/TSV files: 56
+Excel files: 2
+Source files: 851
+MAT top-level variables: 359
+MAT nested entries: 8259
+Filesystem scan errors: 0
+Excluded backup directories: 8
+
+FILE EXTENSIONS
+  .m: 822
+  .mat: 136
+  .bin: 112
+  .cod: 112
+  .csv: 56
+  .log: 32
+  .mod: 28
+  [no extension]: 28
+  .eps: 25
+  .pdf: 20
+  .png: 14
+  .tex: 9
+  .xlsx: 2
+  .txt: 2
+  .zip: 1
+  .py: 1
+
+EXCLUDED BACKUP DIRECTORIES
+  BACKUP_20261220_175854 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261220_183902 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261220_184215 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261220_192852 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261220_193428 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261221_163544 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261223_110737 | skipped; directory name starts with 'backup' (case-insensitive)
+  BACKUP_20261223_112836 | skipped; directory name starts with 'backup' (case-insensitive)
+
+LIKELY RUN ROOTS / CANDIDATES
+  score=5 | . | signals=CHECKPOINT,CSV,IRF,MAT,TABLES_CSV | files=1393
+  score=4 | checkpoints | signals=CHECKPOINT,CSV,IRF,MAT | files=23
+  score=3 | checkpoints/mechanism_irfs | signals=CHECKPOINT,CSV,IRF | files=7
+  score=2 | . | signals=CSV,TABLES_CSV | files=7
+  score=2 | oos | signals=CSV,MAT | files=660
+  score=2 | specs | signals=CSV,MAT | files=646
+  score=2 | tables_csv | signals=CSV,TABLES_CSV | files=27
+  score=2 | oos/win_080 | signals=CSV,MAT | files=44
+  score=2 | oos/win_084 | signals=CSV,MAT | files=44
+  score=2 | oos/win_088 | signals=CSV,MAT | files=44
+  score=2 | oos/win_092 | signals=CSV,MAT | files=44
+  score=2 | oos/win_096 | signals=CSV,MAT | files=44
+  score=2 | oos/win_100 | signals=CSV,MAT | files=44
+  score=2 | oos/win_104 | signals=CSV,MAT | files=44
+  score=2 | oos/win_108 | signals=CSV,MAT | files=44
+  score=2 | oos/win_112 | signals=CSV,MAT | files=44
+  score=2 | oos/win_116 | signals=CSV,MAT | files=44
+  score=2 | oos/win_120 | signals=CSV,MAT | files=44
+  score=2 | oos/win_124 | signals=CSV,MAT | files=44
+  score=2 | oos/win_128 | signals=CSV,MAT | files=44
+  score=2 | oos/win_132 | signals=CSV,MAT | files=44
+  score=2 | oos/win_136 | signals=CSV,MAT | files=44
+  score=2 | specs/A1_chi1 | signals=CSV,MAT | files=45
+  score=2 | specs/A2_chiHalf | signals=CSV,MAT | files=45
+  score=2 | specs/A3_chi0 | signals=CSV,MAT | files=44
+  score=2 | specs/A4_noAcc | signals=CSV,MAT | files=45
+  score=2 | specs/A5_noAccF | signals=CSV,MAT | files=45
+  score=2 | specs/A6_noME | signals=CSV,MAT | files=45
+  score=2 | specs/A7_capMEh | signals=CSV,MAT | files=45
+  score=2 | specs/A8_beta97 | signals=CSV,MAT | files=45
+  score=2 | specs/A9_noHab | signals=CSV,MAT | files=45
+  score=2 | specs/b1_seas | signals=CSV,MAT | files=73
+  score=2 | specs/base_inc | signals=CSV,MAT | files=62
+  score=2 | specs/full_info | signals=CSV,MAT | files=62
+  score=2 | specs/parsim | signals=CSV,MAT | files=45
+
+MAT FILES AND TOP-LEVEL VARIABLES
+  checkpoints/ck_A1_chi1.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_A2_chiHalf.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_A3_chi0.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_A4_noAcc.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_A5_noAccF.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_A6_noME.mat | inspected | vars=1 | nested=118
+  checkpoints/ck_A7_capMEh.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_A8_beta97.mat | inspected | vars=1 | nested=127
+  checkpoints/ck_A9_noHab.mat | inspected | vars=1 | nested=124
+  checkpoints/ck_analysis.mat | inspected | vars=1 | nested=720
+  checkpoints/ck_analysis_backup.mat | inspected | vars=1 | nested=720
+  checkpoints/ck_b1_seas.mat | inspected | vars=1 | nested=301
+  checkpoints/ck_base_inc.mat | inspected | vars=1 | nested=287
+  checkpoints/ck_full_info.mat | inspected | vars=1 | nested=287
+  checkpoints/ck_parsim.mat | inspected | vars=1 | nested=109
+  checkpoints/ck_specs.mat | inspected | vars=3 | nested=2297
+  oos/win_080/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_080/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_080/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_084/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_084/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_084/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_088/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_088/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_088/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_092/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_092/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_092/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_096/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_096/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_096/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_100/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_100/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_100/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_104/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_104/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_104/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_108/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_108/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_108/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_112/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_112/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_112/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_116/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_116/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_116/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_120/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_120/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_120/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_124/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_124/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_124/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_128/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_128/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_128/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_132/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_132/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_132/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  oos/win_136/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  oos/win_136/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  oos/win_136/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  specs/A1_chi1/accepted_mode.mat | inspected | vars=4 | nested=20
+  specs/A1_chi1/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A1_chi1/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A1_chi1/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/A2_chiHalf/accepted_mode.mat | inspected | vars=4 | nested=20
+  specs/A2_chiHalf/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A2_chiHalf/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A2_chiHalf/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/A3_chi0/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A3_chi0/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A3_chi0/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/A4_noAcc/accepted_mode.mat | inspected | vars=4 | nested=20
+  specs/A4_noAcc/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A4_noAcc/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A4_noAcc/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/A5_noAccF/accepted_mode.mat | inspected | vars=4 | nested=20
+  specs/A5_noAccF/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A5_noAccF/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A5_noAccF/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/A6_noME/accepted_mode.mat | inspected | vars=4 | nested=18
+  specs/A6_noME/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=18
+  specs/A6_noME/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A6_noME/iran_paper/prior/definition.mat | inspected | vars=1 | nested=29
+  specs/A7_capMEh/accepted_mode.mat | inspected | vars=4 | nested=20
+  specs/A7_capMEh/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A7_capMEh/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A7_capMEh/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/A8_beta97/accepted_mode.mat | inspected | vars=4 | nested=21
+  specs/A8_beta97/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  specs/A8_beta97/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A8_beta97/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  specs/A9_noHab/accepted_mode.mat | inspected | vars=4 | nested=20
+  specs/A9_noHab/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=20
+  specs/A9_noHab/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/A9_noHab/iran_paper/prior/definition.mat | inspected | vars=1 | nested=31
+  specs/b1_seas/accepted_mode.mat | inspected | vars=4 | nested=23
+  specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck1.mat | inspected | vars=8 | nested=13
+  specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck2.mat | inspected | vars=8 | nested=13
+  specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck3.mat | inspected | vars=8 | nested=13
+  specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck4.mat | inspected | vars=8 | nested=13
+  specs/b1_seas/iran_paper/metropolis/iran_paper_mh1_blck5.mat | inspected | vars=8 | nested=13
+  specs/b1_seas/iran_paper/metropolis/iran_paper_mh_history_0.mat | inspected | vars=3 | nested=135
+  specs/b1_seas/iran_paper/Output/iran_paper_mean.mat | inspected | vars=4 | nested=23
+  specs/b1_seas/iran_paper/Output/iran_paper_mh_mode.mat | inspected | vars=4 | nested=23
+  specs/b1_seas/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=23
+  specs/b1_seas/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/b1_seas/iran_paper/prior/definition.mat | inspected | vars=1 | nested=34
+  specs/base_inc/accepted_mode.mat | inspected | vars=4 | nested=21
+  specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck1.mat | inspected | vars=8 | nested=13
+  specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck2.mat | inspected | vars=8 | nested=13
+  specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck3.mat | inspected | vars=8 | nested=13
+  specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck4.mat | inspected | vars=8 | nested=13
+  specs/base_inc/iran_paper/metropolis/iran_paper_mh1_blck5.mat | inspected | vars=8 | nested=13
+  specs/base_inc/iran_paper/metropolis/iran_paper_mh_history_0.mat | inspected | vars=3 | nested=135
+  specs/base_inc/iran_paper/Output/iran_paper_mean.mat | inspected | vars=4 | nested=21
+  specs/base_inc/iran_paper/Output/iran_paper_mh_mode.mat | inspected | vars=4 | nested=21
+  specs/base_inc/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  specs/base_inc/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/base_inc/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  specs/full_info/accepted_mode.mat | inspected | vars=4 | nested=21
+  specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck1.mat | inspected | vars=8 | nested=13
+  specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck2.mat | inspected | vars=8 | nested=13
+  specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck3.mat | inspected | vars=8 | nested=13
+  specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck4.mat | inspected | vars=8 | nested=13
+  specs/full_info/iran_paper/metropolis/iran_paper_mh1_blck5.mat | inspected | vars=8 | nested=13
+  specs/full_info/iran_paper/metropolis/iran_paper_mh_history_0.mat | inspected | vars=3 | nested=135
+  specs/full_info/iran_paper/Output/iran_paper_mean.mat | inspected | vars=4 | nested=21
+  specs/full_info/iran_paper/Output/iran_paper_mh_mode.mat | inspected | vars=4 | nested=21
+  specs/full_info/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=21
+  specs/full_info/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/full_info/iran_paper/prior/definition.mat | inspected | vars=1 | nested=32
+  specs/parsim/accepted_mode.mat | inspected | vars=4 | nested=15
+  specs/parsim/iran_paper/Output/iran_paper_mode.mat | inspected | vars=4 | nested=15
+  specs/parsim/iran_paper/Output/iran_paper_results.mat | no variables detected / unreadable | vars=0 | nested=0
+  specs/parsim/iran_paper/prior/definition.mat | inspected | vars=1 | nested=26
+
+CSV / TSV TABLES AND COLUMNS
+  checkpoints/mechanism_irfs/irf_mechanism.csv | rows=1800 | cols=10 | status=ok
+      columns: economy | design | shock | regime | quarter | pi | y | mu | m | ir
+  iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  MANIFEST.csv | rows=14 | cols=3 | status=ok
+      columns: LatexLabel | File | Status
+  oos/win_080/iran_data.csv | rows=80 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_084/iran_data.csv | rows=84 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_088/iran_data.csv | rows=88 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_092/iran_data.csv | rows=92 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_096/iran_data.csv | rows=96 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_100/iran_data.csv | rows=100 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_104/iran_data.csv | rows=104 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_108/iran_data.csv | rows=108 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_112/iran_data.csv | rows=112 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_116/iran_data.csv | rows=116 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_120/iran_data.csv | rows=120 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_124/iran_data.csv | rows=124 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_128/iran_data.csv | rows=128 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_132/iran_data.csv | rows=132 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  oos/win_136/iran_data.csv | rows=136 | cols=4 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm
+  specs/A1_chi1/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A2_chiHalf/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A3_chi0/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A4_noAcc/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A5_noAccF/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A6_noME/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A7_capMEh/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A8_beta97/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/A9_noHab/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/b1_seas/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/base_inc/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/full_info/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  specs/parsim/iran_data.csv | rows=138 | cols=6 | status=ok
+      columns: obs_pi | obs_mu | obs_dy | obs_dm | year_jalali | quarter
+  tables_csv/A2_identification.csv | rows=20 | cols=7 | status=ok
+      columns: Param | PriorSD | MomSens | LikCurvPct | MultR2 | MaxCos | Partner
+  tables_csv/A2_post_corr_matrix.csv | rows=20 | cols=21 | status=ok
+      columns: Row | xip | iotap | chi_p | hab | nu | rho_mu | phi_pi | phi_y | psi_am | sigP | ratioT | sd_d | sd_mu | sd_v | rho_v | rhoP | rhoT | sd_mey | sd_mem | sd_meh
+  tables_csv/A2_singular_values.csv | rows=20 | cols=2 | status=ok
+      columns: Rank | SingularValue
+  tables_csv/A3_fevd.csv | rows=16 | cols=8 | status=ok
+      columns: Row | CostPush | Demand | Tech | WagePush | Policy | Multiplier | MeasErr
+  tables_csv/A4_recursive.csv | rows=15 | cols=10 | status=ok
+      columns: tEnd | MDD | chi_p | xi_p | hab | rho_mu | phi_pi | psi_am | ratioT | sd_meh
+  tables_csv/A5_horizon.csv | rows=4 | cols=5 | status=ok
+      columns: IC_P | IC_T | IC_J | R_P | R_T
+  tables_csv/A5_lambda.csv | rows=20 | cols=5 | status=ok
+      columns: Row | lambda_y | P | T | J
+  tables_csv/A6_hpdsweeps.csv | rows=18 | cols=13 | status=ok
+      columns: Row | Value | P1_P | P1_T | P1_J | A1_P | A1_T | A1_J | A2_P | A2_T | A2_J | IC_P | IC_T
+  tables_csv/A7_frontier.csv | rows=10 | cols=5 | status=ok
+      columns: phi_pi | IC_P | IC_T | LyapPure | LyapAcc
+  tables_csv/A7_minimax.csv | rows=20 | cols=7 | status=ok
+      columns: W | theta | R_P | R_T | R_J | MaxR | MeanR
+  tables_csv/A8_b1_posterior.csv | rows=22 | cols=9 | status=ok
+      columns: Row | Mean | SD | Mode | HPD05 | HPD95 | Rhat | BulkESS | TailESS
+  tables_csv/A9_acf.csv | rows=4 | cols=9 | status=ok
+      columns: Row | Lag1 | Lag2 | Lag3 | Lag4 | Lag5 | Lag6 | Lag7 | Lag8
+  tables_csv/A9_b1_policy.csv | rows=1 | cols=12 | status=ok
+      columns: P1_P | P1_T | P1_J | A1_P | A1_T | A1_J | A2_P | A2_T | A2_J | IC_P | IC_T | IC_J
+  tables_csv/A9_b1_ppc.csv | rows=18 | cols=7 | status=ok
+      columns: Row | Obs | Med | Q05 | Q95 | Z | In90
+  tables_csv/A9_seasonality.csv | rows=4 | cols=11 | status=ok
+      columns: Series | SpecRatio | F_full | p_full | F_era3 | p_era3 | MeanShift | BSM_LR | sigSea | ACF4_before | ACF4_after
+  tables_csv/T1_posterior.csv | rows=20 | cols=13 | status=ok
+      columns: Row | PrMean | PrSD | PrSDsupport | PostMean | PostSD | Mode | HPD05 | HPD95 | SDratio | Rhat | BulkESS | TailESS
+  tables_csv/T1c_derived.csv | rows=8 | cols=6 | status=ok
+      columns: Row | Mean | SD | Mode | HPD05 | HPD95
+  tables_csv/T2_ablation.csv | rows=13 | cols=12 | status=ok
+      columns: Row | LapMDD | dMDD | MHM | chi_p | xi_p | iota_p | h | rho_mu | phi_pi | psi_am | sd_meh
+  tables_csv/T3_ppc.csv | rows=18 | cols=9 | status=ok
+      columns: Row | Observed | BenchMed | BenchZ | SimMed | Q05 | Q95 | Z | In90
+  tables_csv/T4_oos.csv | rows=24 | cols=13 | status=ok
+      columns: Row | Mean | RW | AR1 | MA1 | VAR1 | DSGE | pMean | pRW | pAR1 | pMA1 | pVAR1 | Corr
+  tables_csv/T5_policy.csv | rows=5 | cols=22 | status=ok
+      columns: Row | P_e | T_e | J_e | P_f | T_f | J_f | IC_P | IC_T | IC_J | lamP | lamT | lamJ | qP | qT | qJ | P_med | T_med | J_med | P_win | T_win | J_win
+  tables_csv/T5_policy_full.csv | rows=5 | cols=16 | status=ok
+      columns: Row | P_mode | T_mode | J_mode | P_med | T_med | J_med | P_q05 | T_q05 | J_q05 | P_q95 | T_q95 | J_q95 | P_win | T_win | J_win
+  tables_csv/T5b_policy_info_trigger.csv | rows=5 | cols=19 | status=ok
+      columns: Row | P_early | T_early | J_early | P_share | T_share | J_share | P_fixed | T_fixed | J_fixed | P_full | T_full | J_full | P_fullMed | T_fullMed | J_fullMed | P_fullWin | T_fullWin | J_fullWin
+  tables_csv/T6_horserace.csv | rows=8 | cols=7 | status=ok
+      columns: Row | R_P | R_T | R_J | IC_P | IC_T | Lyap_pct
+  tables_csv/T7_historical.csv | rows=8 | cols=8 | status=ok
+      columns: Row | MeanAnnPi | PeakAnnPi | MeanY | TroughY | Loss1e4 | RelLoss | ExitIdx
+
+MAT WARNINGS
+  oos/win_080/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_084/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_088/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_092/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_096/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_100/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_104/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_108/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_112/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_116/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_120/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_124/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_128/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_132/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  oos/win_136/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A1_chi1/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A2_chiHalf/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A3_chi0/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A4_noAcc/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A5_noAccF/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A6_noME/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A7_capMEh/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A8_beta97/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/A9_noHab/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/b1_seas/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/base_inc/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/full_info/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+  specs/parsim/iran_paper/Output/iran_paper_results.mat: MAT inspection error: TypeError: 'NoneType' object is not iterable
+
+FILES TO SEND BACK
+  Upload the ZIP generated next to this report. It contains inventories and metadata only, not your original data files.
+  It is usually unnecessary to upload the entire model run.
