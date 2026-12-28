@@ -1,0 +1,35 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Posterior predictive checks}
+\label{tab:ppc}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccc@{}}
+\toprule
+Moment & Data & Predictive median & 90\% band & Inside \\
+\midrule
+S.d. of $\pi$ & 0.037 & 0.034 & [0.029, 0.040] & yes \\
+S.d. of $\mu$ & 0.048 & 0.051 & [0.044, 0.059] & yes \\
+S.d. of $\Delta y$ & 0.035 & 0.040 & [0.034, 0.045] & yes \\
+ \bb{S.d. of $\Delta m$} & \bb{0.043} & 0.052 & [0.045, 0.060] & \bb{no} \\
+Autocorr.\ of $\pi$, lag 1 & 0.522 & 0.437 & [0.261, 0.599] & yes \\
+Autocorr.\ of $\mu$, lag 1 & $-$0.242 & $-$0.202 & [$-$0.363, 0.001] & yes \\
+ \bb{Autocorr.\ of $\Delta y$, lag 1} & \bb{$-$0.320} & $-$0.002 & [$-$0.184, 0.187] & \bb{no} \\
+Autocorr.\ of $\Delta m$, lag 1 & 0.052 & 0.200 & [0.030, 0.381] & yes \\
+ \bb{Autocorr.\ of $\pi$, lag 4} & \bb{0.389} & 0.081 & [$-$0.098, 0.283] & \bb{no} \\
+Autocorr.\ of $\mu$, lag 4 & 0.178 & 0.049 & [$-$0.109, 0.199] & yes \\
+ \bb{Autocorr.\ of $\Delta y$, lag 4} & \bb{0.137} & $-$0.024 & [$-$0.179, 0.125] & \bb{no} \\
+ \bb{Autocorr.\ of $\Delta m$, lag 4} & \bb{0.282} & 0.038 & [$-$0.111, 0.197] & \bb{no} \\
+Corr($\pi,\mu$) & 0.176 & 0.197 & [0.043, 0.350] & yes \\
+Corr($\pi,\Delta y$) & $-$0.115 & $-$0.121 & [$-$0.281, 0.037] & yes \\
+Corr($\pi,\Delta m$) & $-$0.373 & $-$0.436 & [$-$0.582, $-$0.285] & yes \\
+Corr($\mu,\Delta y$) & 0.019 & 0.119 & [$-$0.039, 0.269] & yes \\
+Corr($\mu,\Delta m$) & 0.211 & 0.121 & [$-$0.048, 0.299] & yes \\
+ \bb{Corr($\Delta y,\Delta m$)} & \bb{0.080} & 0.321 & [0.140, 0.470] & \bb{no} \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} 1{,}000 posterior draws; each simulates 138 quarters after a burn-in of 100.
+Bold: moments whose value in the data lies outside the 90 per cent band.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

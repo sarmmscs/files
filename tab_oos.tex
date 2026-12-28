@@ -1,0 +1,32 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Recursive out-of-sample forecasts of inflation}
+\label{tab:oos}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+& \multicolumn{3}{c}{One quarter ahead} & \multicolumn{3}{c}{Four quarters ahead} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & All & Early & Late & All & Early & Late \\
+\midrule
+DSGE & \bb{3.538} & \bb{2.574} & \bb{4.245} & \bb{4.461} & \bb{2.896} & \bb{5.430} \\[2pt]
+Recursive mean & 4.574 & 2.983 & 5.670 & 4.706 & 3.004 & 5.752 \\
+ & \bb{[0.001]} & [0.163] & \bb{[0.001]} & \bb{[0.014]} & \bb{[0.047]} & \bb{[0.018]} \\[2pt]
+Random walk & 3.847 & 2.965 & 4.518 & 5.282 & 3.593 & 6.355 \\
+ & [0.347] & [0.292] & [0.581] & \bb{[0.071]} & [0.467] & [0.118] \\[2pt]
+AR(1) & 3.663 & 2.647 & 4.405 & 4.628 & 2.986 & 5.643 \\
+ & \bb{[0.012]} & [0.219] & \bb{[0.024]} & \bb{[0.022]} & \bb{[0.059]} & \bb{[0.039]} \\[2pt]
+MA(1) & 3.942 & 2.717 & 4.812 & 4.706 & 3.004 & 5.752 \\
+ & \bb{[0.001]} & [0.157] & \bb{[0.001]} & \bb{[0.014]} & \bb{[0.047]} & \bb{[0.018]} \\[2pt]
+VAR(1) & 3.603 & 2.700 & 4.277 & 4.650 & 2.998 & 5.670 \\
+ & [0.521] & [0.436] & [0.813] & \bb{[0.018]} & \bb{[0.052]} & \bb{[0.032]} \\[2pt]
+\midrule
+Forecasts & 58 & 28 & 30 & 55 & 25 & 30 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Root mean squared errors, multiplied by 100. Brackets give two-sided $p$-values of the \citet{DieboldMariano1995} test of equal accuracy against the DSGE model, with a \citet{NeweyWest1987} variance and the \citet{HarveyLeybourneNewbold1997} correction. ``All'' starts in 1390:Q2; the sample is split at 1397:Q2. At four quarters the MA(1) forecast equals the recursive mean.
+Bold: the lowest error in each column, and $p$-values below 0.10.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

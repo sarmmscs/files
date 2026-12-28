@@ -1,0 +1,30 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Moment fit across specifications}
+\label{tab:ppcsum}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{}cl@{\extracolsep{\fill}}cccc@{}}
+\toprule
+ & Specification & Inside band & Mean $|z|$ & Median $|z|$ & $|z|>2$ \\
+\midrule
+(1) & Baseline: incomplete information & 12 & 1.48 & 1.45 & 5 \\
+(2) & Full information & 9 & 1.65 & 1.51 & 5 \\
+(3) & Seasonal measurement errors & 11 & \bb{1.23} & \bb{0.99} & \bb{4} \\
+(4) & No accommodation & 11 & 1.56 & 1.41 & 6 \\
+(5) & No accommodation, full information & 10 & 1.65 & 1.55 & 6 \\
+(6) & Full trend indexation ($\chi_p=1$) & 12 & 1.52 & 1.45 & 5 \\
+(7) & Half trend indexation ($\chi_p=0.5$) & 12 & 1.48 & 1.45 & 5 \\
+(8) & No trend indexation ($\chi_p=0$) & 12 & 1.45 & 1.47 & 5 \\
+(9) & No habits ($h=0$) & 9 & 1.70 & 1.52 & 7 \\
+(10) & Lower discount factor ($\beta=0.97$) & \bb{13} & 1.45 & 1.39 & 5 \\
+(11) & Base measurement error fixed & 5 & 2.51 & 2.17 & 11 \\
+(12) & No measurement errors & 6 & 3.16 & 2.59 & 11 \\
+(13) & Parsimonious benchmark & 6 & 3.58 & 2.96 & 12 \\
+(14) & Parsimonious with measurement errors & 6 & 2.23 & 1.97 & 9 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Eighteen moments, evaluated at the posterior mode of each specification with 500 simulated samples of 138 quarters and a common seed. $z$ is the sample moment minus the simulated mean, divided by the simulated standard deviation. ``Inside band counts the sample moments within the 5th and 95th percentiles; ``$|z|>2$ counts large misses. Bold: the best value in each column.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

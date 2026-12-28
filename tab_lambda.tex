@@ -1,0 +1,45 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Loss ratios and the weight on output}
+\label{tab:lambda}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+ & \multicolumn{4}{c}{Weight on output, $\lambda_y$} & Look-through lowers \\
+\cmidrule(lr){2-5}
+Design & 0.5 & 0.25 & 0.125 & 0.0625 & the loss if \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{A. Persistent disturbance}} \\[1pt]
+\multicolumn{6}{@{}l}{Without accommodation} \\
+\quad Inflation response & 0.873 & 0.885 & 0.909 & 0.953 & $\lambda_y>0.039$ \\
+\quad Full freeze & 0.888 & 0.897 & 0.916 & 0.949 & $\lambda_y>0.033$ \\
+\multicolumn{6}{@{}l}{With accommodation} \\
+\quad Inflation response & 0.898 & 0.934 & 0.998 & \bb{1.094} & $\lambda_y>0.122$ \\
+\quad Rule & 0.988 & 0.989 & 0.991 & 0.995 & $\lambda_y>0.027$ \\
+\quad Full freeze & \bb{1.075} & \bb{1.061} & \bb{1.038} & \bb{1.003} & $\lambda_y<0.059$ \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{B. Transitory disturbance}} \\[1pt]
+\multicolumn{6}{@{}l}{Without accommodation} \\
+\quad Inflation response & 0.693 & 0.808 & 0.930 & \bb{1.032} & $\lambda_y>0.080$ \\
+\quad Full freeze & 0.778 & 0.858 & 0.942 & \bb{1.013} & $\lambda_y>0.072$ \\
+\multicolumn{6}{@{}l}{With accommodation} \\
+\quad Inflation response & 0.845 & \bb{1.010} & \bb{1.136} & \bb{1.218} & $\lambda_y>0.262$ \\
+\quad Rule & \bb{1.009} & \bb{1.006} & \bb{1.003} & \bb{1.001} & $\lambda_y<0.017$ \\
+\quad Full freeze & \bb{1.177} & \bb{1.083} & \bb{1.012} & 0.966 & $\lambda_y<0.108$ \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{C. Joint disturbance}} \\[1pt]
+\multicolumn{6}{@{}l}{Without accommodation} \\
+\quad Inflation response & 0.804 & 0.849 & 0.916 & \bb{1.001} & $\lambda_y>0.063$ \\
+\quad Full freeze & 0.797 & 0.834 & 0.889 & 0.959 & $\lambda_y>0.042$ \\
+\multicolumn{6}{@{}l}{With accommodation} \\
+\quad Inflation response & 0.899 & 0.983 & \bb{1.085} & \bb{1.185} & $\lambda_y>0.221$ \\
+\quad Rule & \bb{1.028} & \bb{1.021} & \bb{1.013} & \bb{1.005} & $\lambda_y<0.034$ \\
+\quad Full freeze & \bb{1.133} & \bb{1.088} & \bb{1.034} & 0.980 & $\lambda_y<0.082$ \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Incomplete information, data-dependent exit, posterior mode. The last column gives the range of $\lambda_y$ for which the ratio is below one. Without accommodation the rule suspension coincides with the full freeze.
+Bold: ratios above one, where look-through raises the loss.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

@@ -1,0 +1,50 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Priors and posterior estimates}
+\label{tab:posterior}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Parameter & & Prior (mean, s.d.) & Mode & Mean & 90\% HPD interval \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{A. Pricing, preferences and policy}} \\[1pt]
+Price stickiness & $\xi_p$ & B (0.75, 0.10) & 0.718 & 0.721 & [0.637, 0.804] \\
+Backward indexation & $\iota_p$ & B (0.50, 0.20) & 0.170 & 0.190 & [0.047, 0.324] \\
+Trend indexation & $\chi_p$ & B (0.50, 0.20) & 0.440 & 0.473 & [0.158, 0.788] \\
+External habits & $h$ & B (0.50, 0.15) & 0.584 & 0.552 & [0.372, 0.735] \\
+Real-balance curvature & $\nu$ & G (1.25, 0.50) & 1.063 & 1.104 & [0.720, 1.481] \\
+Base-growth inertia & $\rho_\mu$ & B (0.65, 0.15) & 0.752 & 0.743 & [0.617, 0.874] \\
+Response to inflation & $\phi_\pi$ & G (1.50, 0.60) & 1.022 & 1.238 & [0.483, 1.939] \\
+Response to output & $\phi_y$ & G (0.15, 0.10) & 0.096 & 0.121 & [0.027, 0.207] \\
+Accommodation & $\psiam$ & N (0.00, 1.00) & 0.641 & 0.705 & [0.345, 1.069] \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{B. Cost-push components}} \\[1pt]
+Persistence, persistent & $\rho_P$ & B (0.95, 0.03) & 0.980 & 0.971 & [0.950, 0.994] \\
+Persistence, transitory & $\rho_T$ & B (0.15, 0.08) & 0.116 & 0.132 & [0.022, 0.236] \\
+s.d., persistent & $\sigma_P$ & IG (0.002, 0.001) & 0.0027 & 0.0030 & [0.0017, 0.0043] \\
+Relative s.d. & $\sigma_T/\sigma_P$ & G (6.00, 2.00) & 8.49 & 8.17 & [4.74, 11.43] \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{C. Other disturbances}} \\[1pt]
+Demand & $\sigma_d$ & IG (0.010, 0.007) & 0.0037 & 0.0042 & [0.0029, 0.0054] \\
+Monetary policy & $\sigma_\mu$ & IG (0.020, 0.010) & 0.0159 & 0.0169 & [0.0115, 0.0223] \\
+Money multiplier & $\sigma_v$ & IG (0.020, 0.010) & 0.0391 & 0.0392 & [0.0348, 0.0436] \\
+Multiplier persistence & $\rho_v$ & B (0.80, 0.10) & 0.977 & 0.975 & [0.959, 0.991] \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{D. Measurement errors (s.d.)}} \\[1pt]
+Output & $\sigma_{me,y}$ & IG (0.010, 0.007) & 0.0197 & 0.0194 & [0.0159, 0.0230] \\
+Real money & $\sigma_{me,m}$ & IG (0.010, 0.007) & 0.0060 & 0.0072 & [0.0038, 0.0105] \\
+Base money & $\sigma_{me,b}$ & IG (0.010, 0.007) & 0.0308 & 0.0310 & [0.0266, 0.0352] \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{E. Implied objects}} \\[1pt]
+Gain on persistent part & $L_P$ & --- & 0.094 & 0.101 & [0.048, 0.152] \\
+s.d., transitory & $\sigma_T$ & --- & 0.0225 & 0.0232 & [0.0183, 0.0287] \\
+Phillips-curve slope & $\kappa_p$ & --- & 0.040 & 0.047 & [0.013, 0.084] \\
+Trend-adjusted stickiness & $\theta_1$ & --- & 0.815 & 0.808 & [0.739, 0.877] \\
+Weight on expected inflation & $\btil\Pibar^{\omega}$ & --- & 1.011 & 1.009 & [0.994, 1.023] \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Incomplete-information model, 138 quarterly observations, 1370:Q2--1404:Q3; 1{,}250{,}000 retained draws. B: beta; G: gamma; N: normal; IG: inverse gamma. The priors for $\rho_P$ and $\rho_T$ are beta distributions on $[0.60,0.995]$ and $[0.001,0.50]$; the prior for $\sigma_T/\sigma_P$ is a gamma distribution shifted to start at 1.1.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

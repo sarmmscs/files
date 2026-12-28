@@ -1,0 +1,36 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Model comparison}
+\label{tab:models}
+\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cc@{}}
+\toprule
+Specification & Log marginal density & Difference from baseline \\
+\midrule
+Baseline: incomplete information & 993.54 & 0.00 \\
+Full information & 990.87 & $-$2.67 \\
+ \bb{Seasonal measurement errors} & \bb{999.32} & \bb{$+$5.79} \\
+No accommodation & 988.68 & $-$4.85 \\
+No accommodation, full information & 987.72 & $-$5.82 \\
+Full trend indexation ($\chi_p=1$) & 992.64 & $-$0.89 \\
+Half trend indexation ($\chi_p=0.5$) & 993.43 & $-$0.11 \\
+No trend indexation ($\chi_p=0$) & 993.42 & $-$0.12 \\
+No habits ($h=0$) & 990.76 & $-$2.78 \\
+Lower discount factor ($\beta=0.97$) & 993.48 & $-$0.06 \\
+Base measurement error fixed ($\sigma_{me,b}=0.01$) & 958.14 & $-$35.39 \\
+No measurement errors & 934.40 & $-$59.14 \\
+Parsimonious benchmark & 936.92 & $-$56.62 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{Parsimonious benchmark plus measurement errors, and one further ingredient}} \\
+Measurement errors only & 977.30 & $-$16.24 \\
+\quad with accommodation & 990.46 & $-$3.08 \\
+\quad with habits & 985.28 & $-$8.26 \\
+\quad with free trend indexation & 979.43 & $-$14.11 \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Laplace approximation at the posterior mode, same data and same priors for common parameters. The parsimonious benchmark has no habits, no accommodation and no measurement errors, and imposes full trend indexation. For the first two rows the modified harmonic mean gives 993.53 and 991.06. The seasonal specification adds autoregressive measurement errors (Section~\ref{subsec:sens}).
+Bold: the highest marginal data density.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

@@ -1,0 +1,243 @@
+==================================================================
+ IRAN_PAPER  —  MASTER SUMMARY (single source of truth)
+ Run : H:\iranpaper\runs\RUN_20261219_152048_tp46619efe_c728_4cda_8563_b1e3c298312f
+ Date: 23-Dec-2026 11:35:02
+==================================================================
+
+[0] CONFIG
+ MCMC 500000 x 5 chains, drop 0.50 => 1250000 retained
+ target accept 0.25 | seed 202699 | W=8 theta=0.50 lam_y=0.25 T=60
+ PPC draws 1000 | policy draws 5000 | derived draws 5000
+
+[1] SPECIFICATIONS / MARGINAL DATA DENSITIES
+ base_inc       LapMDD=  993.5362 MHM=  993.5263 draws=1250000 cert=1
+ full_info      LapMDD=  990.8693 MHM=  991.0570 draws=1250000 cert=1
+ b1_seas        LapMDD=  999.3240 MHM=  999.6508 draws=1250000 cert=1
+ A1_chi1        LapMDD=  992.6412 MHM=       NaN draws=0 cert=1
+ A2_chiHalf     LapMDD=  993.4291 MHM=       NaN draws=0 cert=1
+ A3_chi0        LapMDD=  993.4208 MHM=       NaN draws=0 cert=1
+ A4_noAcc       LapMDD=  988.6819 MHM=       NaN draws=0 cert=1
+ A5_noAccF      LapMDD=  987.7158 MHM=       NaN draws=0 cert=1
+ A6_noME        LapMDD=  934.3955 MHM=       NaN draws=0 cert=1
+ A7_capMEh      LapMDD=  958.1438 MHM=       NaN draws=0 cert=1
+ A8_beta97      LapMDD=  993.4771 MHM=       NaN draws=0 cert=1
+ A9_noHab       LapMDD=  990.7570 MHM=       NaN draws=0 cert=1
+ parsim         LapMDD=  936.9169 MHM=       NaN draws=0 cert=1
+ logBF(Lap)=+2.6669 (BF=14.40) | logBF(MHM)=+2.4693 (BF=11.81)
+
+[2] POSTERIOR (mode | mean | sd | HPD90 | SD/Pr_eff | Rhat | BulkESS | TailESS)
+ xip         0.71836   0.72054   0.05080 [  0.63728,  0.80360]  0.508  1.0009    6812   10524
+ iotap       0.16959   0.18982   0.08757 [  0.04675,  0.32432]  0.438  1.0002   13742   18647
+ chi_p       0.44046   0.47253   0.19168 [  0.15848,  0.78795]  0.958  1.0001   18972   45663
+ hab         0.58360   0.55235   0.11156 [  0.37201,  0.73533]  0.744  1.0007    9930   13381
+ nu          1.06303   1.10427   0.23781 [  0.71968,  1.48135]  0.476  1.0003   11581   14974
+ rho_mu      0.75248   0.74324   0.08088 [  0.61690,  0.87427]  0.539  1.0002    8033   10820
+ phi_pi      1.02195   1.23822   0.47344 [  0.48345,  1.93919]  0.789  1.0003    7102    5502
+ phi_y       0.09635   0.12075   0.05846 [  0.02655,  0.20714]  0.585  1.0005    9709   10914
+ psi_am      0.64076   0.70478   0.22236 [  0.34507,  1.06893]  0.222  1.0005   11652   19622
+ sigP        0.00265   0.00302   0.00083 [  0.00174,  0.00430]  0.829  1.0014    3558    1966
+ ratioT      8.49000   8.17157   2.08392 [  4.74358, 11.42887]  1.042  1.0010    4533    3513
+ sd_d        0.00374   0.00416   0.00085 [  0.00285,  0.00541]  0.121  1.0009    8353    8269
+ sd_mu       0.01592   0.01691   0.00339 [  0.01148,  0.02234]  0.339  1.0004   10492   16494
+ sd_v        0.03908   0.03922   0.00268 [  0.03478,  0.04356]  0.268  1.0004   12958   23213
+ rho_v       0.97670   0.97456   0.00998 [  0.95850,  0.99080]  0.100  1.0002   14279   22322
+ rhoP        0.97961   0.97141   0.01794 [  0.95028,  0.99362]  0.598  1.0011    4910    2485
+ rhoT        0.11558   0.13205   0.06797 [  0.02198,  0.23613]  0.850  1.0003   18802   28862
+ sd_mey      0.01967   0.01943   0.00220 [  0.01594,  0.02300]  0.314  1.0005    9244   11501
+ sd_mem      0.00605   0.00723   0.00219 [  0.00383,  0.01052]  0.313  1.0005   10019   10978
+ sd_meh      0.03082   0.03103   0.00263 [  0.02663,  0.03524]  0.375  1.0001   12010   22183
+
+[3] DERIVED OBJECTS
+ L11      mean=0.10070 sd=0.03338 mode=0.09396 HPD=[0.04839,0.15249]
+ L21      mean=0.89930 sd=0.03338 mode=0.90604 HPD=[0.84751,0.95161]
+ sigT     mean=0.02324 sd=0.00317 mode=0.02249 HPD=[0.01826,0.02866]
+ sd_sig   mean=0.02436 sd=0.00334 mode=0.02351 HPD=[0.01904,0.02991]
+ kap_p    mean=0.04731 sd=0.02379 mode=0.03998 HPD=[0.01254,0.08417]
+ theta1   mean=0.80806 sd=0.04248 mode=0.81496 HPD=[0.73875,0.87737]
+ theta2   mean=0.82709 sd=0.04391 mode=0.83579 HPD=[0.75620,0.90120]
+ bePiW    mean=1.00904 sd=0.00904 mode=1.01102 HPD=[0.99393,1.02349]
+
+[4] CHAIN DIAGNOSTICS (thinned sample)
+ lag-10 ACF mean=0.162 max=0.452 | lag-50 ACF mean=0.017 max=0.147
+ Geweke: max|z|=2.02 | inside +/-2: 18/20
+
+[5] TOP 15 POSTERIOR CORRELATIONS
+  1. sigP      <-> ratioT    r=-0.8186
+  2. hab       <-> sd_d      r=-0.7986
+  3. xip       <-> chi_p     r=+0.6694
+  4. rho_mu    <-> sd_mu     r=-0.5543
+  5. sd_d      <-> sd_mey    r=-0.5088
+  6. rho_mu    <-> phi_pi    r=+0.4875
+  7. phi_pi    <-> psi_am    r=+0.4499
+  8. xip       <-> sigP      r=-0.4409
+  9. hab       <-> sd_mey    r=+0.3997
+ 10. nu        <-> phi_y     r=+0.3931
+ 11. sd_mu     <-> sd_meh    r=-0.3905
+ 12. xip       <-> rhoP      r=-0.3894
+ 13. xip       <-> ratioT    r=+0.3599
+ 14. iotap     <-> rhoT      r=-0.3132
+ 15. phi_pi    <-> phi_y     r=+0.3075
+
+[6] ISKREV: rank 20/20 cond=1.359e+03 | pure-LL positive eigs 18/20
+ xip       LikCurv= 98.6% MomSens=0.0028 MultR2=1.0000 MaxCos=0.998 (chi_p)
+ iotap     LikCurv= 92.8% MomSens=0.0006 MultR2=0.9997 MaxCos=0.911 (chi_p)
+ chi_p     LikCurv= 92.1% MomSens=0.0011 MultR2=0.9999 MaxCos=0.998 (xip)
+ hab       LikCurv= 86.7% MomSens=0.0003 MultR2=0.7779 MaxCos=0.468 (sd_d)
+ nu        LikCurv= 87.1% MomSens=0.0004 MultR2=0.8970 MaxCos=0.677 (phi_y)
+ rho_mu    LikCurv= 95.7% MomSens=0.0010 MultR2=0.9640 MaxCos=0.890 (phi_pi)
+ phi_pi    LikCurv= 91.4% MomSens=0.0008 MultR2=0.9824 MaxCos=0.949 (psi_am)
+ phi_y     LikCurv= 84.5% MomSens=0.0006 MultR2=0.9458 MaxCos=0.785 (rhoP)
+ psi_am    LikCurv= 98.9% MomSens=0.0024 MultR2=0.9989 MaxCos=0.949 (phi_pi)
+ sigP      LikCurv= 97.5% MomSens=0.0013 MultR2=0.9999 MaxCos=0.856 (iotap)
+ ratioT    LikCurv= 89.7% MomSens=0.0004 MultR2=0.9999 MaxCos=0.676 (sigP)
+ sd_d      LikCurv= 99.6% MomSens=0.0020 MultR2=0.8021 MaxCos=0.621 (sd_mey)
+ sd_mu     LikCurv= 95.1% MomSens=0.0011 MultR2=0.9739 MaxCos=0.547 (phi_y)
+ sd_v      LikCurv= 94.0% MomSens=0.0008 MultR2=0.9336 MaxCos=0.886 (sd_mem)
+ rho_v     LikCurv= 98.5% MomSens=0.0003 MultR2=0.8393 MaxCos=0.586 (sd_mem)
+ rhoP      LikCurv= 91.7% MomSens=0.0009 MultR2=0.9977 MaxCos=0.989 (chi_p)
+ rhoT      LikCurv= 48.8% MomSens=0.0002 MultR2=0.9995 MaxCos=0.778 (sigP)
+ sd_mey    LikCurv= 94.2% MomSens=0.0006 MultR2=0.5474 MaxCos=0.621 (sd_d)
+ sd_mem    LikCurv= 62.0% MomSens=0.0002 MultR2=0.8912 MaxCos=0.886 (sd_v)
+ sd_meh    LikCurv= 90.3% MomSens=0.0010 MultR2=0.2542 MaxCos=0.277 (sd_mu)
+
+[7] PPC baseline: 12/18 inside 90% | mean|Z|=1.3244 | valid=1000 (posterior)
+    benchmark: 6/18 | mean|Z|=3.5847
+ SD_obs_pi            obs= +0.0370 med= +0.0339 [ +0.0286, +0.0401] Z= +0.86 in90=1
+ SD_obs_mu            obs= +0.0481 med= +0.0510 [ +0.0441, +0.0591] Z= -0.67 in90=1
+ SD_obs_dy            obs= +0.0348 med= +0.0395 [ +0.0344, +0.0454] Z= -1.43 in90=1
+ SD_obs_dm            obs= +0.0432 med= +0.0521 [ +0.0446, +0.0601] Z= -1.92 in90=0
+ ACF1_obs_pi          obs= +0.5225 med= +0.4373 [ +0.2614, +0.5986] Z= +0.86 in90=1
+ ACF1_obs_mu          obs= -0.2424 med= -0.2016 [ -0.3629, +0.0012] Z= -0.42 in90=1
+ ACF1_obs_dy          obs= -0.3198 med= -0.0024 [ -0.1845, +0.1873] Z= -2.75 in90=0
+ ACF1_obs_dm          obs= +0.0520 med= +0.2003 [ +0.0298, +0.3812] Z= -1.37 in90=1
+ ACF4_obs_pi          obs= +0.3886 med= +0.0813 [ -0.0980, +0.2831] Z= +2.60 in90=0
+ ACF4_obs_mu          obs= +0.1783 med= +0.0494 [ -0.1088, +0.1991] Z= +1.37 in90=1
+ ACF4_obs_dy          obs= +0.1370 med= -0.0242 [ -0.1787, +0.1248] Z= +1.81 in90=0
+ ACF4_obs_dm          obs= +0.2818 med= +0.0381 [ -0.1113, +0.1970] Z= +2.55 in90=0
+ CORR_pi_mu           obs= +0.1759 med= +0.1966 [ +0.0425, +0.3496] Z= -0.19 in90=1
+ CORR_pi_dy           obs= -0.1150 med= -0.1209 [ -0.2813, +0.0372] Z= +0.10 in90=1
+ CORR_pi_dm           obs= -0.3727 med= -0.4360 [ -0.5819, -0.2850] Z= +0.71 in90=1
+ CORR_mu_dy           obs= +0.0193 med= +0.1191 [ -0.0387, +0.2688] Z= -1.05 in90=1
+ CORR_mu_dm           obs= +0.2110 med= +0.1208 [ -0.0477, +0.2986] Z= +0.85 in90=1
+ CORR_dy_dm           obs= +0.0795 med= +0.3209 [ +0.1404, +0.4705] Z= -2.33 in90=0
+
+[8] FEVD (%)
+ h=1   obs_pi   : [97.45 0.01 0.01 1.34 1.03 0.17 0]
+ h=1   obs_mu   : [4.87 0.02 0 0.05 18.14 0.02 76.89]
+ h=1   obs_dy   : [1.02 41.29 0 0.49 7.33 4.19 45.67]
+ h=1   obs_dm   : [22.23 0.03 0.01 0.87 6.97 68.12 1.78]
+ h=4   obs_pi   : [92.74 0.02 0.02 3.63 3.13 0.47 0]
+ h=4   obs_mu   : [3.05 0.26 0 0.35 16.28 0.17 79.88]
+ h=4   obs_dy   : [3.81 29.15 0 1.3 5.92 3.18 56.64]
+ h=4   obs_dm   : [23.08 0.37 0.01 3.49 8.89 61.03 3.12]
+ h=8   obs_pi   : [90.96 0.03 0.02 4.1 4.31 0.59 0]
+ h=8   obs_mu   : [3.04 0.64 0 0.54 16.33 0.47 78.98]
+ h=8   obs_dy   : [4.06 31.53 0 1.56 5.96 3.24 53.66]
+ h=8   obs_dm   : [22.57 0.71 0.01 4.28 8.99 60.4 3.03]
+ Inf   obs_pi   : [90.01 0.22 0.02 4.3 4.72 0.73 0]
+ Inf   obs_mu   : [4.53 0.78 0 1.21 16.29 0.68 76.5]
+ Inf   obs_dy   : [4.28 31.79 0.01 2.03 6.37 3.37 52.16]
+ Inf   obs_dm   : [22.42 0.99 0.02 5.44 9.83 58.42 2.89]
+
+[9] OOS  (RMSE x100: Mean RW AR1 MA1 VAR1 DSGE | corr | DM p)
+ h1 full  obs_pi   N=58 [4.574 3.847 3.663 3.942 3.603 3.538] corr=+0.587 p=[0.001 0.347 0.012 0.001 0.521]
+ h1 full  obs_mu   N=58 [3.755 5.298 3.868 3.851 3.653 4.066] corr=+0.129 p=[0.131 0.074 0.333 0.27 0.041]
+ h1 full  obs_dy   N=58 [4.227 6.68 4.186 4.246 4.075 4.243] corr=+0.308 p=[0.945 0.019 0.784 0.991 0.503]
+ h1 full  obs_dm   N=58 [5.016 6.794 5.039 5.025 5.121 5.044] corr=+0.124 p=[0.929 0.001 0.986 0.947 0.651]
+ h4 full  obs_pi   N=55 [4.706 5.282 4.628 4.706 4.65 4.461] corr=+0.327 p=[0.014 0.071 0.022 0.014 0.018]
+ h4 full  obs_mu   N=55 [3.763 4.229 3.76 3.763 3.739 3.823] corr=-0.009 p=[0.229 0.371 0.202 0.229 0.102]
+ h4 full  obs_dy   N=55 [4.256 4.847 4.243 4.256 4.23 4.326] corr=+0.093 p=[0.236 0.428 0.165 0.236 0.118]
+ h4 full  obs_dm   N=55 [5.11 6.074 5.115 5.11 5.108 5.001] corr=+0.144 p=[0.349 0.043 0.331 0.349 0.313]
+ h1 pre   obs_pi   N=28 [2.983 2.965 2.647 2.717 2.7 2.574] corr=+0.503 p=[0.163 0.292 0.219 0.157 0.436]
+ h1 pre   obs_mu   N=28 [3.178 4.539 3.334 3.257 3.473 3.824] corr=-0.042 p=[0.09 0.194 0.195 0.126 0.355]
+ h1 pre   obs_dy   N=28 [4.892 7.57 4.964 4.979 4.716 4.682] corr=+0.458 p=[0.529 0.033 0.37 0.357 0.874]
+ h1 pre   obs_dm   N=28 [4.17 4.831 4.134 4.142 4.15 3.883] corr=+0.365 p=[0.408 0.21 0.393 0.403 0.107]
+ h1 post  obs_pi   N=30 [5.67 4.518 4.405 4.812 4.277 4.245] corr=+0.040 p=[0.001 0.581 0.024 0.001 0.813]
+ h1 post  obs_mu   N=30 [4.223 5.92 4.307 4.333 3.813 4.28] corr=+0.144 p=[0.79 0.155 0.899 0.781 0.02]
+ h1 post  obs_dy   N=30 [3.493 5.726 3.299 3.422 3.368 3.789] corr=+0.159 p=[0.393 0.241 0.04 0.125 0.399]
+ h1 post  obs_dm   N=30 [5.694 8.214 5.757 5.727 5.884 5.926] corr=+0.062 p=[0.622 0 0.694 0.649 0.875]
+ h4 pre   obs_pi   N=25 [3.004 3.593 2.986 3.004 2.998 2.896] corr=+0.266 p=[0.047 0.467 0.059 0.047 0.052]
+ h4 pre   obs_mu   N=25 [3.111 4.461 3.108 3.111 3.088 3.202] corr=-0.023 p=[0.376 0.17 0.352 0.376 0.25]
+ h4 pre   obs_dy   N=25 [5.019 5.281 5 5.019 4.996 5.019] corr=+0.336 p=[0.999 0.787 0.836 0.999 0.788]
+ h4 pre   obs_dm   N=25 [4.341 5.439 4.351 4.341 4.363 4.128] corr=+0.447 p=[0.273 0.243 0.24 0.273 0.203]
+ h4 post  obs_pi   N=30 [5.752 6.355 5.643 5.752 5.67 5.43] corr=-0.239 p=[0.018 0.118 0.039 0.018 0.032]
+ h4 post  obs_mu   N=30 [4.23 4.026 4.228 4.23 4.206 4.272] corr=+0.195 p=[0.492 0.517 0.462 0.492 0.316]
+ h4 post  obs_dy   N=30 [3.494 4.453 3.488 3.494 3.465 3.65] corr=-0.092 p=[0.05 0.439 0.05 0.05 0.047]
+ h4 post  obs_dm   N=30 [5.672 6.557 5.673 5.672 5.655 5.626] corr=+0.097 p=[0.793 0.126 0.79 0.793 0.851]
+
+[10] POLICY (mode R_early at lam_y=0.25 | IC% | exit quarter)
+ modePureDef1   R=(0.8973,0.8581,0.8337) IC=(-46.45,+178.84,-6.72) exit=(8,9,3) lam*=(0.033,0.072,0.042)
+                median=(0.8744,0.8562,0.8211) win=(99.2,99.1,99.4)
+ modePureDef2   R=(0.8854,0.8084,0.8485) IC=(-46.45,+178.84,-6.72) exit=(8,9,3) lam*=(0.039,0.080,0.063)
+                median=(0.8589,0.8027,0.8320) win=(98.9,99.4,98.7)
+ modeAccDef1    R=(1.0612,1.0831,1.0883) IC=(-61.49,+130.75,-9.23) exit=(8,9,3) lam*=(0.059,0.108,0.082)
+                median=(1.0703,1.0822,1.0958) win=(3.8,5.2,4.8)
+ modeAccDef2    R=(0.9344,1.0103,0.9827) IC=(-61.49,+130.75,-9.23) exit=(8,9,3) lam*=(0.122,0.262,0.221)
+                median=(0.9456,1.0518,1.0002) win=(81.8,33.3,49.9)
+ modeAccDef3    R=(0.9891,1.0059,1.0211) IC=(-61.49,+130.75,-9.23) exit=(8,9,3) lam*=(0.027,0.017,0.034)
+                median=(0.9822,1.0024,0.9843) win=(81.2,45.3,62.4)
+ valid posterior policy draws = 5000
+
+[11] HORSE RACE
+ Monetary base          Iran 24.25%    R=(0.8973,0.8581,0.8337) IC=(-46.45,+178.84) Lyap=-14.69%
+ Taylor phi=1.50        Iran 24.25%    R=(0.9321,1.1001,0.9931) IC=(-55.44,+386.04) Lyap=-24.18%
+ Taylor phi=2.00        Iran 24.25%    R=(0.8566,0.6677,0.8143) IC=(-56.47,+332.87) Lyap=-22.43%
+ Taylor phi=1.50, h=0   Iran 24.25%    R=(0.9297,1.0756,1.0421) IC=(-56.41,+400.14) Lyap=-23.01%
+ Monetary base          Advanced 2.00% R=(0.8128,0.9325,0.7869) IC=(-41.06,+45.50) Lyap=-0.92%
+ Taylor phi=1.50        Advanced 2.00% R=(0.8188,0.8981,0.8541) IC=(-56.52,+56.15) Lyap=-5.20%
+ Taylor phi=2.00        Advanced 2.00% R=(0.7524,0.8016,0.7459) IC=(-57.82,+63.71) Lyap=-7.20%
+ Taylor phi=1.50, h=0   Advanced 2.00% R=(0.7974,0.7962,0.7763) IC=(-57.48,+60.54) Lyap=-3.27%
+
+[12] FRONTIER
+ phi=0.200 IC_P= -49.35 IC_T= +166.31 LyapPure= -17.58 LyapAcc= -32.13
+ phi=0.350 IC_P= -48.55 IC_T= +167.61 LyapPure= -16.97 LyapAcc= -32.87
+ phi=0.500 IC_P= -47.92 IC_T= +169.66 LyapPure= -16.40 LyapAcc= -33.16
+ phi=0.750 IC_P= -47.11 IC_T= +173.87 LyapPure= -15.54 LyapAcc= -33.02
+ phi=1.000 IC_P= -46.50 IC_T= +178.44 LyapPure= -14.76 LyapAcc= -32.43
+ phi=1.022 IC_P= -46.45 IC_T= +178.84 LyapPure= -14.69 LyapAcc= -32.36
+ phi=1.500 IC_P= -45.60 IC_T= +187.29 LyapPure= -13.33 LyapAcc= -30.67
+ phi=2.000 IC_P= -44.96 IC_T= +195.05 LyapPure= -12.04 LyapAcc= -28.67
+ phi=2.500 IC_P= -44.44 IC_T= +201.53 LyapPure= -10.85 LyapAcc= -26.67
+ phi=3.000 IC_P= -44.00 IC_T= +206.81 LyapPure=  -9.73 LyapAcc= -24.76
+
+[13] HISTORICAL (replay err 1.499e-15)
+ Active                 Pi= 47.41 peak=101.98 y= -7.29 trough=-11.42 loss=  667.42 R=1.0000 exit=---
+ Fixed_LT_W8_Def1       Pi= 46.15 peak= 97.19 y= -8.46 trough=-12.52 loss=  726.40 R=1.0884 exit=1399Q2
+ Early_LT_W8_Def1_OS    Pi= 47.11 peak=100.96 y= -7.65 trough=-11.40 loss=  685.34 R=1.0269 exit=1398Q3
+ Early_LT_W8_Def1_SM    Pi= 46.15 peak= 97.19 y= -8.46 trough=-12.52 loss=  726.40 R=1.0884 exit=1399Q2
+ Early_LT_W4_Def1_OS    Pi= 46.94 peak=100.66 y= -7.75 trough=-11.39 loss=  685.53 R=1.0271 exit=1398Q2
+ PartPi_W8_Def2_OS      Pi= 49.88 peak=105.65 y= -5.49 trough=-11.54 loss=  696.77 R=1.0440 exit=1398Q3
+ PartPi_W8_Def2_Fix     Pi= 50.65 peak=108.63 y= -4.88 trough=-11.55 loss=  688.48 R=1.0316 exit=1399Q2
+ Hawkish_150            Pi= 43.52 peak= 94.45 y= -9.88 trough=-13.67 loss=  767.75 R=1.1503 exit=---
+
+[14] B1 SEASONAL AR(4) ME
+ LapMDD=999.3240 | PPC 11/18 mean|Z|=1.2313
+ PureDef1=(0.9043,0.8499,0.8584) AccDef1=(1.0414,1.0634,1.0786) AccDef2=(0.9199,0.9082,0.9475)
+
+[15] SEASONALITY DIAGNOSTICS
+ obs_pi   SpecRatio=2.59 F_full=4.82(p=0.003) F_era3=0.49(p=0.690) shift=+5.17pp LR=0.42 ACF4 0.389->0.310
+ obs_mu   SpecRatio=0.97 F_full=0.49(p=0.692) F_era3=7.99(p=0.000) shift=+2.20pp LR=5.64 ACF4 0.178->-0.002
+ obs_dy   SpecRatio=1.23 F_full=0.74(p=0.531) F_era3=0.15(p=0.927) shift=-0.96pp LR=0.00 ACF4 0.137->0.127
+ obs_dm   SpecRatio=3.55 F_full=0.21(p=0.887) F_era3=6.49(p=0.001) shift=-0.68pp LR=19.99 ACF4 0.282->0.001
+
+[16] DATA / BGP AUDIT
+ T=138 | mu_bar(BGP)=0.062754 (28.53% ann) vs data 0.053952 (24.09% ann) | gap 3.52 log-pp/yr
+ multiplier drift=1.63 log-pp/yr | KPR exponents psi_n=-0.500 psi_m=-0.437
+
+[17] FIGURES BUILT (14)
+ fig03_sample_acf_en.pdf
+ fig01_fit_paths_en.pdf
+ fig02_recursive_stability_en.pdf
+ fig09_ppc_bands_en.pdf
+ fig04_irf_pure_en.pdf
+ fig08_irf_accomm_en.pdf
+ fig05_regime_ratios_en.pdf
+ fig06_info_frontier_en.pdf
+ fig07_historical_en.pdf
+ fig10_fevd_en.pdf
+ figA4_minimax_heat_en.pdf
+ figA1_mcmc_diagnostics_en.pdf
+ figA2_prior_posterior_en.pdf
+ figA3_posterior_corr_en.pdf
+
+[18] MISSING (0)

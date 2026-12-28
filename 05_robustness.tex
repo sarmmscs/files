@@ -1,0 +1,140 @@
+\section{Robustness and historical replay}
+\label{sec:robustness}
+
+This section asks which of the results in Section~\ref{sec:policy} survive
+changes in the loss function, the exit rule, the parameters, the measurement
+equations and the policy rule. It then applies the three kinds of regime to the
+disturbances estimated for 1397:Q2--1404:Q3. The sign of the two full-freeze
+results holds in most variants, but not in all. The inflation-response
+suspension with accommodation has no stable sign.
+
+\subsection{The weight on output}
+\label{subsec:weight}
+
+\input{tables/tab_lambda}
+
+The weight on output decides how much the gains in output are worth against the
+higher inflation (Table~\ref{tab:lambda}, Figure~\ref{fig:breakeven}). Without
+accommodation, both designs lower the loss if $\lambda_y$ exceeds a threshold
+between 0.03 and 0.08. These thresholds are well below the baseline weight of
+0.25. At a weight of 0.0625, however, the ratios are close to one, and above one
+after a transitory disturbance.
+
+With accommodation, the full freeze works in the opposite direction, because it
+lowers the inflation part of the loss and raises the output part. It lowers the
+loss only if $\lambda_y$ is below 0.06 to 0.11. The inflation-response
+suspension needs a weight above 0.12 to 0.26, which puts the baseline close to
+its thresholds after transitory and joint disturbances. The rule suspension
+changes the loss by less than 3 per cent at every weight considered. A ranking
+of look-through policies is therefore also a statement about the weight on
+output.
+
+\subsection{Exit rule, window and horizon}
+\label{subsec:exit}
+
+The baseline exit requires a high perceived persistent share and two sign
+conditions. Dropping the sign conditions leaves the persistent and joint results
+unchanged, because the suspension ends in the same quarter. It matters after a
+transitory disturbance. The baseline rule then never exits early, whereas the
+share-only rule exits after one quarter. The surprise is positive on impact and
+negative afterwards, so this short freeze withholds the initial injection of
+money but lets the later withdrawals take place. The full-freeze ratio with
+accommodation rises from 1.08 to 1.25. The rule-suspension ratio, in contrast,
+falls from 1.01 to 0.83.
+
+We then vary the window from two to twelve quarters and the threshold
+$\bar s$ from 0.4 to 0.8, for all designs and for the baseline, share-only and
+fixed exit rules (Figure~\ref{fig:windows} shows the windows for $\bar s=0.5$). Without accommodation every ratio stays below one, between
+0.76 and 0.97. With accommodation every ratio of the full freeze stays above
+one, between 1.02 and 1.27. The other two suspensions have no stable sign.
+Their ratios lie between 0.81 and 1.04 for the rule and between 0.87 and 1.07
+for the inflation response. Lengthening the loss horizon from 60 to 500
+quarters, with the baseline exit and an eight-quarter window, changes no ratio
+by as much as 0.01.
+
+\subsection{Parameter uncertainty and seasonality}
+
+\label{subsec:sens}
+Figure~\ref{fig:uncertainty} shows the loss ratios across posterior draws.
+
+\input{tables/tab_sens}
+
+Table~\ref{tab:sens} moves one parameter at a time to an end of its posterior
+interval. Without accommodation, the full freeze raises the loss in two cases:
+when trend indexation is low, after persistent and joint disturbances, and when
+prices are very sticky, after all three. The gain from looking through thus
+depends on price setting, on how often prices are changed and how they are
+indexed, and the data say little about trend indexation.
+
+With accommodation, the full freeze stops being costly when accommodation is
+weak or the response to inflation is strong. At the upper end of the interval
+for $\phi_\pi$, the active rule offsets more of the accommodation, and the three
+ratios fall to between 0.95 and 0.97. The inflation-response suspension crosses
+one in many rows. Its gain at the mode after a persistent disturbance disappears
+at either end of the intervals for $\chi_p$ and $\xi_p$, and with strong
+accommodation.
+
+The baseline treats seasonality before estimation. The variant in the last row
+gives the measurement errors a fourth-order autoregressive component, with a
+common coefficient, and adds such an error to inflation. It has a higher marginal data density (999.3 against 993.5 log
+points, Laplace approximation). The full-freeze ratios keep their sign and move
+by at most 0.03. For the inflation-response suspension with accommodation, the
+transitory ratio falls from 1.01 to 0.91, and all three ratios are then below
+one.
+
+\begin{figure}[tbp]
+\centering
+\paperfig{04_parameter_uncertainty.pdf}{1.27}
+\caption{Loss ratios across posterior draws}
+\label{fig:uncertainty}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Data-dependent exit. Dots: posterior medians; bars: the 5th to 95th percentiles. The number on the right is the share of draws with a ratio below one.\par}
+\end{figure}
+
+\subsection{Trend inflation and the policy instrument}
+\label{subsec:instrument}
+
+\input{tables/tab_instrument}
+
+Table~\ref{tab:instrument} repeats the full freeze without accommodation under
+an interest-rate rule and at low trend inflation. At the estimated trend rate,
+the ratio after a transitory disturbance is above one with $\phi_\pi=1.5$ and
+well below one with $\phi_\pi=2$. The result for transitory disturbances
+therefore depends on the form and strength of the rule being suspended. At a
+trend rate of 2 per cent, all ratios are below one. This last exercise holds the
+other estimates fixed and should not be read as a description of a
+low-inflation economy. Nor does the table rank the two instruments, since each
+ratio has its own benchmark.
+
+\subsection{Historical replay}
+\label{subsec:replay}
+
+We finally feed the smoothed disturbances for 1397:Q2--1404:Q3 into the decision
+rules of each regime, starting from the state estimated for 1397:Q1. Under the
+active rule this reproduces the data exactly. A suspension starts once, in
+1397:Q2, and agents expect it to last to the end of the window. During that
+time the full freeze removes both accommodation and the estimated policy
+disturbances, whereas the inflation-response suspension keeps them.
+
+\input{tables/tab_hist}
+
+No alternative lowers the loss over the episode (Table~\ref{tab:hist}). The
+full freeze gives somewhat lower inflation and lower output than the active
+rule, with a relative loss of 1.03 to 1.09. The inflation-response suspension
+does the reverse: inflation is higher, output is higher and the loss rises by 3
+to 4 per cent. A response to inflation that is half as large again gives the
+lowest inflation and also the lowest output, and its loss is the highest. The
+gain that the inflation-response suspension shows after a single persistent
+disturbance thus does not appear in this episode.
+
+The replay is a conditional exercise. It holds the estimated disturbances fixed
+across regimes, and it uses a different loss from the impulse experiments, with
+the output gap and no discounting. It is not an assessment of what the central
+bank should have done.
+
+\begin{figure}[tbp]
+\centering
+\paperfig{11_history_overlay.pdf}{0.92}
+\caption{Historical replay, 1397:Q2--1404:Q3}
+\label{fig:hist}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Annualised inflation and the output deviation under the active rule and four alternative rules.\par}
+\end{figure}

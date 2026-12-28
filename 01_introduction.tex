@@ -1,0 +1,109 @@
+\section{Introduction}
+\label{sec:intro}
+
+A cost-push shock raises inflation. Whether the central bank should tighten
+against it depends on how long the shock will last, and the bank does not observe
+that when the shock arrives. Tightening against a disturbance that fades within a
+few quarters buys a needless contraction. Looking through one that persists lets
+inflation stay high and may unsettle expectations
+\citep{Beaudry2023}. \citet{BussTraficante2025} study this problem in a New
+Keynesian model in which the central bank and the private sector learn about the
+persistence of a cost-push shock as it unfolds. They find that look-through,
+which tends to do well under full information, becomes risky when persistence
+has to be inferred.
+
+We ask the same question in a setting that differs in three respects. First, the
+instrument in our model is the growth rate of the monetary base rather than a
+policy rate, so that the nominal return is determined in the money market.
+Estimated rules for quantity instruments have been used to study monetary policy
+in China \citep{ChenRenZha2018}. Second, inflation is high on average: it was
+24.26 percent a year in consumer prices over our sample. Trend inflation of this size changes the
+Phillips curve when firms that do not reoptimise fail to index fully to it
+\citep{Ascari2004,AscariSbordone2014}. Third, base growth may respond to the
+cost-push shock itself, as when fiscal or quasi-fiscal needs are financed during
+a price surge. We call this response \emph{accommodation} and model it in reduced
+form.
+
+The third feature makes the meaning of ``looking through'' ambiguous. A central
+bank that stops reacting to inflation may or may not go on supplying the base
+money that accommodates the shock. We therefore evaluate three designs, each in
+force for at most eight quarters. Under \emph{inflation-response suspension},
+base growth no longer reacts to inflation, but its response to output, its
+smoothing and accommodation all continue. Under \emph{rule suspension}, the whole
+feedback rule is switched off and only accommodation (and the policy shock)
+moves base growth. Under a \emph{full freeze}, base growth stays on its trend
+path, so accommodation stops as well. We give the three designs equal standing
+and report each in detail, because which of them a central bank can carry out
+depends on institutions that our model does not describe.
+
+The model is a money-in-the-utility New Keynesian economy
+\citep{Sidrauski1967,Walsh2010} with staggered prices and wages
+\citep{Calvo1983,ErcegHendersonLevin2000}, external consumption habits
+\citep{Fuhrer2000,SmetsWouters2007} and partial indexation to trend inflation.
+The cost-push disturbance is the sum of a persistent and a transitory component.
+Agents observe the sum and use the Kalman filter to infer its parts. We estimate
+20 parameters by Bayesian methods on 138 quarterly observations, from 1370:Q2 to
+1404:Q3 in the Iranian calendar (mid-1991 to late 2025). The data favour this
+information structure over an otherwise identical full-information model, with
+Bayes factors of 14.4 by the Laplace approximation and 11.8 by the modified
+harmonic mean, which is positive but not strong evidence on the scale of
+\citet{KassRaftery1995}. Accommodation is clearly positive: the posterior mean of
+its coefficient is 0.70, with a 90 percent highest posterior density interval of
+$[0.35,1.07]$. In recursive forecasts of inflation, the model has the lowest root
+mean squared error among the benchmarks we consider at one and four quarters. Its
+gain over a first-order vector autoregression is statistically significant at
+four quarters but not at one.
+
+We compare each design with the active rule of the same economy, using a
+discounted quadratic loss in inflation and output with a weight of 0.25 on
+output. A ratio below one favours looking through. Without accommodation, that
+is, with its coefficient set to zero, every design lowers the loss for
+persistent, transitory and joint shocks. With estimated accommodation and
+incomplete information, the results separate. Consider first a suspension that ends
+early if the shock comes to be seen as mainly persistent. When accommodation
+continues, the ratios lie between 0.93 and 1.02, so suspending the rule changes
+the loss by less than 7 percent in either direction. When accommodation stops,
+the ratios lie between 1.06 and 1.09, and only 4 to 5 percent of posterior draws
+favour the full freeze. What sets the freeze apart is that it removes two things
+at once: the reaction of the rule to inflation and output, and the base money
+that would otherwise have accommodated the shock.
+
+Information matters, but not in a single direction. Under incomplete information,
+accommodation responds to the part of the cost-push disturbance that agents did
+not expect. A persistent shock keeps surprising them for some time and is
+therefore accommodated repeatedly, whereas under full information it is
+accommodated once, on impact. With accommodation, and holding the suspension at
+eight quarters in both cases, a full freeze lowers the loss for persistent and transitory shocks under
+full information and raises it under incomplete information. For a transitory
+shock under inflation-response suspension the comparison goes the other way: the
+ratio is 1.44 with full information and 1.01 without it.
+
+Several checks delimit these results. When one parameter at a time is moved to
+an end of its posterior interval, the two full-freeze results keep their sign in
+most cases but not in all. A variant with seasonal measurement errors
+has a higher marginal likelihood. In it, the full freeze still lowers the loss
+without accommodation and still raises it with accommodation, but the transitory
+ratio under inflation-response suspension falls from 1.01 to 0.91. We therefore
+do not attach a sign to that case. The instrument also matters: in the estimated
+economy without accommodation, replacing the base rule with a Taylor rule with an
+inflation coefficient of 1.5 moves the transitory ratio from 0.86, with the base
+frozen, to 1.10, with the interest rate pegged. In a
+replay of the inflation episode from 1397:Q2 to 1404:Q3, none of the suspension
+designs we simulate lowers the loss. Finally, our loss function ranks rules; it
+is not a welfare measure, and we do not study optimal policy. Because
+accommodation enters the money rule in reduced form, we make no claim about the
+joint determination of fiscal and monetary policy.
+
+The paper adds to work on looking through supply shocks under uncertainty about
+their persistence \citep{Beaudry2023,BussTraficante2025}, and more broadly on
+monetary policy when agents learn \citep{OrphanidesWilliams2008}. Our
+contribution is to show, in an estimated model with a quantity instrument and
+high trend inflation, that the assessment of look-through depends on whether
+accommodation continues while the rule is suspended. The paper is also related to
+estimated New Keynesian models in which money plays an explicit role
+\citep{BenchimolFourcans2012} and to the Bayesian estimation of medium-scale
+models \citep{AnSchorfheide2007,SmetsWouters2007}.
+
+Section~2 presents the model. Section~3 describes the data and the estimation.
+Section~4 evaluates the three designs and explains the mechanisms. Section~5
+reports robustness checks and the historical replay, and Section~6 concludes.

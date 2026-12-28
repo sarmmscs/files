@@ -1,0 +1,97 @@
+\section{Estimation details}
+\label{app:estimation}
+
+This appendix reports sampling and identification diagnostics, the modes of the
+alternative specifications, the posterior predictive checks and the recursive
+estimates.
+
+\input{tables/tab_diagnostics}
+\begin{figure}[!htbp]
+\centering
+\paperfig{23_convergence_summary.pdf}{0.95}
+\caption{Convergence diagnostics of the sampler}
+\label{fig:mcmc}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Diagnostics for each estimated parameter against the usual thresholds.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{16_what_data_taught_us_1.pdf}{1.0}
+\caption{Prior and posterior distributions (1 of 5)}
+\label{fig:priorpost}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Prior and posterior densities. A posterior much narrower than, or shifted from, the prior indicates that the data are informative.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{16_what_data_taught_us_2.pdf}{1.0}
+\caption{Prior and posterior distributions (2 of 5)}
+\label{fig:priorpost2}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Prior and posterior densities. A posterior much narrower than, or shifted from, the prior indicates that the data are informative.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{16_what_data_taught_us_3.pdf}{1.0}
+\caption{Prior and posterior distributions (3 of 5)}
+\label{fig:priorpost3}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Prior and posterior densities. A posterior much narrower than, or shifted from, the prior indicates that the data are informative.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{16_what_data_taught_us_4.pdf}{1.0}
+\caption{Prior and posterior distributions (4 of 5)}
+\label{fig:priorpost4}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Prior and posterior densities. A posterior much narrower than, or shifted from, the prior indicates that the data are informative.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{16_what_data_taught_us_5.pdf}{1.0}
+\caption{Prior and posterior distributions (5 of 5)}
+\label{fig:priorpost5}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Prior and posterior densities. A posterior much narrower than, or shifted from, the prior indicates that the data are informative.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{26_posterior_correlations.pdf}{1.0}
+\caption{Posterior correlation matrix}
+\label{fig:corr}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Only correlations of at least 0.3 in absolute value are printed.\par}
+\end{figure}
+\input{tables/tab_ablation_modes}
+\input{tables/tab_ppc}
+\input{tables/tab_ppc_models}
+\input{tables/tab_ppc_z}
+\begin{figure}[!htbp]
+\centering
+\paperfig{15c_ppc_summary_all_models.pdf}{0.8}
+\caption{Fit of moments across models}
+\label{fig:ppcsum}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Number of moments inside the 90 per cent range and mean $|z|$. A model with wider ranges covers more moments without being closer to the data.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{12_sources_of_fluctuations.pdf}{0.98}
+\caption{Forecast-error variance decomposition}
+\label{fig:fevd}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Share, in per cent, of the forecast-error variance of each observable due to each shock. Posterior mode.\par}
+\end{figure}
+\input{tables/tab_recursive}
+\begin{figure}[!htbp]
+\centering
+\paperfig{32_parameter_stability_1.pdf}{1.0}
+\caption{Estimates across expanding windows (1 of 2)}
+\label{fig:stability}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Recursive posterior modes from the forecasting exercise; see Table~\ref{tab:recursive}.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{32_parameter_stability_2.pdf}{1.0}
+\caption{Estimates across expanding windows (2 of 2)}
+\label{fig:stability2}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Recursive posterior modes from the forecasting exercise; see Table~\ref{tab:recursive}.\par}
+\end{figure}
+\begin{figure}[!htbp]
+\centering
+\paperfig{34_seasonal_autocorrelation.pdf}{0.8}
+\caption{Sample autocorrelations of the four observables}
+\label{fig:acf}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Sample 1370:Q2--1404:Q3.\par}
+\end{figure}

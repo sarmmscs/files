@@ -1,0 +1,39 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Sampling and identification diagnostics by parameter}
+\label{tab:diagnostics}
+\footnotesize
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccccc@{}}
+\toprule
+& Post. & Post./prior & & \multicolumn{2}{c}{Effective sample} & Likelihood & Max. & Closest \\
+\cmidrule(lr){5-6}
+Par. & s.d. & s.d. & $\widehat{R}$ & Bulk & Tail & share (\%) & cosine & parameter \\
+\midrule
+$\xi_p$ & 0.0508 & 0.508 & 1.0009 & 6812 & 10524 & 98.6 & \bb{0.998} & $\chi_p$ \\
+$\iota_p$ & 0.0876 & 0.438 & 1.0002 & 13742 & 18647 & 92.8 & 0.911 & $\chi_p$ \\
+$\chi_p$ & 0.1917 & 0.958 & 1.0001 & 18972 & 45663 & 92.1 & \bb{0.998} & $\xi_p$ \\
+$h$ & 0.1116 & 0.744 & 1.0007 & 9930 & 13381 & 86.7 & 0.468 & $\sigma_d$ \\
+$\nu$ & 0.2378 & 0.476 & 1.0003 & 11581 & 14974 & 87.1 & 0.677 & $\phi_y$ \\
+$\rho_\mu$ & 0.0809 & 0.539 & 1.0002 & 8033 & 10820 & 95.7 & 0.890 & $\phi_\pi$ \\
+$\phi_\pi$ & 0.4734 & 0.789 & 1.0003 & 7102 & 5502 & 91.4 & 0.949 & $\psiam$ \\
+$\phi_y$ & 0.0585 & 0.585 & 1.0005 & 9709 & 10914 & 84.5 & 0.785 & $\rho_P$ \\
+$\psiam$ & 0.2224 & 0.222 & 1.0005 & 11652 & 19622 & 98.9 & 0.949 & $\phi_\pi$ \\
+$\rho_P$ & 0.0179 & 0.598 & 1.0011 & 4910 & 2485 & 91.7 & \bb{0.989} & $\chi_p$ \\
+$\rho_T$ & 0.0680 & 0.850 & 1.0003 & 18802 & 28862 & \bb{48.8} & 0.778 & $\sigma_P$ \\
+$\sigma_P$ & 0.0008 & 0.829 & \bb{1.0014} & \bb{3558} & \bb{1966} & 97.5 & 0.856 & $\iota_p$ \\
+$\sigma_T/\sigma_P$ & 2.084 & 1.042 & 1.0010 & 4533 & 3513 & 89.7 & 0.676 & $\sigma_P$ \\
+$\sigma_d$ & 0.0008 & 0.121 & 1.0009 & 8353 & 8269 & 99.6 & 0.621 & $\sigma_{me,y}$ \\
+$\sigma_\mu$ & 0.0034 & 0.339 & 1.0004 & 10492 & 16494 & 95.1 & 0.547 & $\phi_y$ \\
+$\sigma_v$ & 0.0027 & 0.268 & 1.0004 & 12958 & 23213 & 94.0 & 0.886 & $\sigma_{me,m}$ \\
+$\rho_v$ & 0.0100 & 0.100 & 1.0002 & 14279 & 22322 & 98.5 & 0.586 & $\sigma_{me,m}$ \\
+$\sigma_{me,y}$ & 0.0022 & 0.314 & 1.0005 & 9244 & 11501 & 94.2 & 0.621 & $\sigma_d$ \\
+$\sigma_{me,m}$ & 0.0022 & 0.313 & 1.0005 & 10019 & 10978 & 62.0 & 0.886 & $\sigma_v$ \\
+$\sigma_{me,b}$ & 0.0026 & 0.375 & 1.0001 & 12010 & 22183 & 90.3 & 0.277 & $\sigma_\mu$ \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} $\widehat{R}$ and effective sample sizes follow \citet{Vehtari2021}. ``Likelihood share'' is the share of the diagonal posterior curvature at the mode that comes from the likelihood. ``Max.\ cosine'' is the largest absolute cosine between the parameter column and any other column of the \citet{Iskrev2010} moment Jacobian; the last column names that parameter.
+Bold: the largest $\widehat{R}$, the smallest effective sample sizes, a likelihood share below 50 per cent and cosines of at least 0.95.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

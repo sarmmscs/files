@@ -1,0 +1,15 @@
+LatexLabel,File,Status
+fig:fit,fig01_fit_paths_en.pdf,BUILT
+fig:stability,fig02_recursive_stability_en.pdf,BUILT
+fig:acf,fig03_sample_acf_en.pdf,BUILT
+fig:irfpure,fig04_irf_pure_en.pdf,BUILT
+fig:regimes,fig05_regime_ratios_en.pdf,BUILT
+fig:frontier,fig06_info_frontier_en.pdf,BUILT
+fig:hist,fig07_historical_en.pdf,BUILT
+fig:irfacc,fig08_irf_accomm_en.pdf,BUILT
+fig:ppc,fig09_ppc_bands_en.pdf,BUILT
+fig:fevd,fig10_fevd_en.pdf,BUILT
+fig:appmcmc,figA1_mcmc_diagnostics_en.pdf,BUILT
+fig:apppriorpost,figA2_prior_posterior_en.pdf,BUILT
+fig:appcorr,figA3_posterior_corr_en.pdf,BUILT
+fig:appheat,figA4_minimax_heat_en.pdf,BUILT

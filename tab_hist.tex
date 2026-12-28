@@ -1,0 +1,31 @@
+\begin{papertable}
+\begin{threeparttable}
+\caption{Historical replay, 1397:Q2--1404:Q3}
+\label{tab:hist}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}cccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Inflation} & \multicolumn{2}{c}{Output} & Relative & Rule \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Regime & Mean & Peak & Mean & Trough & loss & restored \\
+\midrule
+Active rule & 47.4 & 102.0 & $-7.3$ & \bb{$-11.4$} & \bb{1.000} & --- \\
+\addlinespace
+Full freeze, eight quarters & 46.2 & 97.2 & $-8.5$ & $-12.5$ & 1.088 & 1399:Q2 \\
+Full freeze, filtered-share exit & 47.1 & 101.0 & $-7.6$ & \bb{$-11.4$} & 1.027 & 1398:Q3 \\
+Full freeze, smoothed-share exit & 46.2 & 97.2 & $-8.5$ & $-12.5$ & 1.088 & 1399:Q2 \\
+Full freeze, four-quarter window & 46.9 & 100.7 & $-7.8$ & \bb{$-11.4$} & 1.027 & 1398:Q2 \\
+\addlinespace
+Inflation response, filtered-share exit & 49.9 & 105.6 & $-5.5$ & $-11.5$ & 1.044 & 1398:Q3 \\
+Inflation response, eight quarters & 50.6 & 108.6 & \bb{$-4.9$} & $-11.6$ & 1.032 & 1399:Q2 \\
+\addlinespace
+Inflation response $\times 1.5$ & \bb{43.5} & \bb{94.4} & $-9.9$ & $-13.7$ & 1.150 & --- \\
+\bottomrule
+\end{tabular*}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \textit{Notes:} Posterior mode. Inflation is annualised, in per cent; output is the deviation from the balanced growth path, in per cent. The loss is the undiscounted sum of $\tfrac12(\pi_t^2+0.25\,(y_t-y^n_t)^2)$ over the 30 quarters, where $y^n_t$ is natural output, relative to the active rule. The exit uses the perceived persistent share alone, without the sign conditions. The last row raises $\phi_\pi$ by half and never suspends the rule.
+Bold: the most favourable value in each column.
+\end{tablenotes}
+\end{threeparttable}
+\end{papertable}

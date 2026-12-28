@@ -1,0 +1,265 @@
+\section{Model}
+\label{sec:model}
+
+The economy is a New Keynesian model with money in the utility function,
+external habits, staggered price and wage setting, positive trend inflation and
+incomplete information about the persistence of cost-push disturbances. Output
+is produced with labour alone, so goods-market clearing is $c_t=y_t$. We
+log-linearise around a balanced growth path on which real variables grow at the
+gross quarterly rate $g>1$ and prices at the gross rate $\Pibar>1$. Lower-case
+letters denote log deviations from that path. The nominal return is measured as
+$\hat\imath_t=\log(1+i_t)-\log(1+\ibar)$, where
+$1+\ibar=\Pibar g^{\sigma}/\beta$, and two composite parameters recur:
+$\btil=\beta g^{1-\sigma}$ and $\tilde h=h/g$.
+
+\subsection{Households and money demand}
+\label{subsec:households}
+
+A continuum of households maximises
+\begin{equation}
+\E_0\sum_{t=0}^{\infty}\beta^{t}\left[
+\frac{(C_t-hC_{t-1})^{1-\sigma}}{1-\sigma}
++\frac{\psi_{m,t}}{1-\nu}\left(\frac{M_t}{P_t}\right)^{1-\nu}
+-\frac{\psi_{n,t}}{1+\eta}\int_0^1 N_t(k)^{1+\eta}\,dk\right],
+\label{eq:utility}
+\end{equation}
+where $\sigma>0$ is the curvature of consumption utility, $h\in[0,1)$
+measures external habits, $\nu>0$ is the curvature of real-balance utility and
+$\eta>0$ is the inverse Frisch elasticity. The weights $\psi_{m,t}$ and
+$\psi_{n,t}$ follow deterministic trends that make balanced growth possible and
+drop out of the log-linear system (Appendix~\ref{app:bgp}).
+
+The Euler equation, money demand and the marginal rate of substitution are
+\begin{alignat}{2}
+&y_t &&= \frac{\tilde h}{1+\tilde h}\,y_{t-1}
+      +\frac{1}{1+\tilde h}\,\E_t y_{t+1}
+      -\frac{1-\tilde h}{(1+\tilde h)\sigma}
+       \left(\hat\imath_t-\E_t\pi_{t+1}\right)+d_t,
+\label{eq:euler}\\
+&m_t &&= \frac{\sigma}{\nu(1-\tilde h)}
+      \left(y_t-\tilde h y_{t-1}\right)
+      -\frac{1}{\nu\ibar}\,\hat\imath_t,
+\label{eq:md}\\
+&mrs_t &&= \frac{\sigma}{1-\tilde h}
+      \left(y_t-\tilde h y_{t-1}\right)+\eta n_t,
+\label{eq:mrs}
+\end{alignat}
+where $m_t$ is real transaction money, $n_t$ is hours and $d_t$ is a demand
+disturbance. Because utility is separable, real balances do not enter
+\eqref{eq:euler} directly. Money affects spending only through the nominal
+return that clears the money market.
+
+\subsection{Price setting under trend inflation}
+\label{subsec:prices}
+
+Monopolistically competitive firms face the demand elasticity
+$\varepsilon_p$ and, as in \citet{Calvo1983}, keep their price-setting rule
+unchanged with probability $\xi_p$. A firm that does not reoptimise raises its
+price by the factor
+\begin{equation}
+\Gamma_{p,t}=\Pi_{t-1}^{\iota_p}\,\Pibar^{\chi_p(1-\iota_p)},
+\qquad \iota_p\in[0,1),\quad\chi_p\in[0,1],
+\label{eq:index}
+\end{equation}
+so that $\iota_p$ governs indexation to past inflation and $\chi_p$ indexation
+to the trend. The share of trend inflation that is left unindexed is
+$\omega=(1-\chi_p)(1-\iota_p)$. Following \citet{AscariSbordone2014}, define
+$\theta_1=\xi_p\Pibar^{\omega(\varepsilon_p-1)}$ and
+$\theta_2=\xi_p\Pibar^{\omega\varepsilon_p}$, with $\theta_2<1$. The Phillips
+curve, the auxiliary forward-looking term and the price-dispersion term are
+\begin{alignat}{2}
+&\pi_t-\iota_p\pi_{t-1}
+&&=\btil\Pibar^{\omega}\left(\E_t\pi_{t+1}-\iota_p\pi_t\right)
+  +\kappa_p\,mc_t+\kappa_\psi\tilde\psi_t+a_t,
+\label{eq:nkpc}\\
+&\tilde\psi_t
+&&=\btil\theta_1\,\E_t\tilde\psi_{t+1}
+  +(\varepsilon_p-1)\left(\E_t\pi_{t+1}-\iota_p\pi_t\right)
+  +\E_t y_{t+1}-y_t-\left(\hat\imath_t-\E_t\pi_{t+1}\right),
+\label{eq:psi}\\
+&s_{p,t}&&=\theta_2\,s_{p,t-1}+\gamma_s\left(\pi_t-\iota_p\pi_{t-1}\right),
+\label{eq:dispersion}
+\end{alignat}
+where $a_t$ is the cost-push disturbance, real marginal cost is
+$mc_t=w_t-z_t$, $w_t$ is the real wage, $z_t$ is productivity, and output is
+\begin{equation}
+y_t=z_t+n_t-s_{p,t}.
+\label{eq:production}
+\end{equation}
+The coefficients are
+\begin{equation}
+\kappa_p=\frac{(1-\theta_1)(1-\btil\theta_2)}{\theta_1},\qquad
+\kappa_\psi=\btil(1-\theta_1)\left(\Pibar^{\omega}-1\right),\qquad
+\gamma_s=\varepsilon_p\,\frac{\theta_2-\theta_1}{1-\theta_1}.
+\label{eq:nkpc_coef}
+\end{equation}
+
+With full indexation to trend ($\chi_p=1$) we have $\omega=0$,
+$\theta_1=\theta_2=\xi_p$ and $\kappa_\psi=\gamma_s=0$, so
+\eqref{eq:nkpc} is the familiar curve with partial backward indexation. When
+$\chi_p<1$ and $\Pibar>1$, three things change together. The weight on expected
+inflation, $\btil\Pibar^{\omega}$, rises and can exceed one. For a given
+$\xi_p$, the slope $\kappa_p$ is smaller. And price dispersion lowers output to
+first order through \eqref{eq:production}.
+
+\subsection{Wage setting}
+\label{subsec:wages}
+
+Wages are staggered as in \citet{ErcegHendersonLevin2000}, with Calvo
+probability $\xi_w$ and elasticity of labour demand $\varepsilon_w$. They are
+fully indexed to trend inflation and not to past inflation:
+\begin{alignat}{2}
+&\pi^w_t &&= \pi_t+w_t-w_{t-1},
+\label{eq:wage_identity}\\
+&\pi^w_t &&= \btil\,\E_t\pi^w_{t+1}+\kappa_w\left(mrs_t-w_t\right)+u^w_t,
+\qquad
+\kappa_w=\frac{(1-\btil\xi_w)(1-\xi_w)}{\xi_w(1+\eta\varepsilon_w)},
+\label{eq:wage_pc}
+\end{alignat}
+where $u^w_t$ is a wage-push disturbance.
+
+\subsection{Base money, the money market and accommodation}
+\label{subsec:money}
+
+The central bank's instrument is the growth rate of nominal base money,
+$\mu_t$, measured as a deviation from its trend $\log(\Pibar g)$. Real base
+$b_t$ and real transaction money $m_t$ are linked by
+\begin{equation}
+b_t=b_{t-1}+\mu_t-\pi_t,
+\qquad
+m_t=b_t+v_t,
+\label{eq:base}
+\end{equation}
+where $v_t$ is a persistent disturbance to the money multiplier. Under the
+active rule,
+\begin{equation}
+\mu_t=\rho_\mu\mu_{t-1}
+      -(1-\rho_\mu)\left(\phi_\pi\pi_t+\phi_y y_t\right)+\mpol_t,
+\label{eq:rule}
+\end{equation}
+with $\rho_\mu\in[0,1)$. Given base growth, $\hat\imath_t$ adjusts until
+\eqref{eq:md} and \eqref{eq:base} hold together. Since the rule sets a quantity
+and not the return, $\phi_\pi>1$ is not the condition for determinacy, which we
+verify numerically.
+
+The term $\mpol_t$ contains a monetary policy shock and \emph{accommodation},
+the response of base growth to new cost-push pressure:
+\begin{equation}
+\mpol_t=
+\begin{cases}
+\sigma_\mu\varepsilon^{\mu}_t+\psiam\,\sigma_a\varepsilon^{a}_t,
+ & \text{incomplete information},\\[2pt]
+\sigma_\mu\varepsilon^{\mu}_t
+ +\psiam\left(\sigma_P\varepsilon^{P}_t+\sigma_T\varepsilon^{T}_t\right),
+ & \text{full information},
+\end{cases}
+\label{eq:accommodation}
+\end{equation}
+where $\sigma_a\varepsilon^a_t$ is the unexpected part of the cost-push
+disturbance defined below. A positive $\psiam$ means that base growth rises
+when cost pressure comes as a surprise. This is a reduced-form correlation
+between supply and policy innovations, in the spirit of the correlated
+disturbances studied by \citet{CurdiaReis2010}. It does not identify a fiscal
+rule.
+
+\subsection{Cost-push disturbance and learning}
+\label{subsec:learning}
+
+The cost-push disturbance has a persistent and a transitory component,
+\begin{equation}
+a_t=a^P_t+a^T_t,\qquad
+a^j_t=\rho_j a^j_{t-1}+\sigma_j\varepsilon^j_t,\quad j\in\{P,T\},
+\label{eq:cost}
+\end{equation}
+with $\rho_P>\rho_T$ and independent standard normal innovations. Under
+incomplete information, agents and the central bank observe $a_t$ but not its
+components. Their estimates follow the steady-state Kalman filter,
+\begin{equation}
+\hat a^j_{t|t}=\rho_j\hat a^j_{t-1|t-1}+L_j\,\sigma_a\varepsilon^a_t,
+\qquad j\in\{P,T\},\qquad L_P+L_T=1,
+\label{eq:kalman}
+\end{equation}
+where
+\begin{equation}
+\sigma_a\varepsilon^a_t=a_t-\rho_P\hat a^P_{t-1|t-1}
+                           -\rho_T\hat a^T_{t-1|t-1}
+\label{eq:surprise}
+\end{equation}
+is the surprise in $a_t$. The demand, technology, wage-push and multiplier
+disturbances $d_t$, $z_t$, $u^w_t$ and $v_t$ are first-order autoregressions
+with coefficients $\rho_d$, $\rho_z$, $\rho_w$, $\rho_v$ and innovation standard
+deviations $\sigma_d$, $\sigma_z$, $\sigma_w$, $\sigma_v$.
+
+The gains $L_j$ and the standard deviation $\sigma_a$
+are functions of $(\rho_P,\rho_T,\sigma_P,\sigma_T)$, not free parameters.
+Because $\hat a^P_{t|t}+\hat a^T_{t|t}=a_t$, current cost pressure in
+\eqref{eq:nkpc} is the same under both information structures. They differ in
+what agents expect it to be in the future and, when $\psiam\neq0$, in how base
+growth responds through \eqref{eq:accommodation}.
+
+\subsection{Solution and the look-through experiments}
+\label{subsec:experiments}
+
+Collect the endogenous variables in
+$X_t=(y_t,\pi_t,w_t,b_t,\mu_t,\tilde\psi_t,s_{p,t})'$ and the disturbances in
+$S_t=(\hat a^P_{t|t},\hat a^T_{t|t},d_t,z_t,u^w_t,v_t,\mpol_t)'$, with the true
+components replacing the estimates under full information. The model is
+\begin{equation}
+A\,\E_t X_{t+1}=B X_t+C X_{t-1}+D S_t,
+\qquad \E_t S_{t+1}=F S_t,
+\label{eq:system}
+\end{equation}
+and its solution under the active rule, $X_t=G X_{t-1}+V S_t$, is obtained with
+the generalised Schur decomposition \citep{Sims2002}. A unique stable solution
+requires as many generalised eigenvalues inside the unit circle as there are
+variables in $X_t$, a condition that we check numerically.
+
+A look-through design replaces \eqref{eq:rule} by one of the rows of
+Table~\ref{tab:designs} and changes the matrices to $B^{LT}$, $C^{LT}$ and
+$D^{LT}$. When $\ell$ quarters of suspension remain, including the current one,
+the law of motion is $X_t=G_\ell X_{t-1}+V_\ell S_t$, with $G_0=G$, $V_0=V$ and
+\begin{equation}
+G_\ell=\left(AG_{\ell-1}-B^{LT}\right)^{-1}C^{LT},
+\qquad
+V_\ell=\left(AG_{\ell-1}-B^{LT}\right)^{-1}
+       \left(D^{LT}-AV_{\ell-1}F\right).
+\label{eq:recursion}
+\end{equation}
+Agents therefore know how long the suspension is meant to last and that the
+active rule returns afterwards.
+
+\input{tables/tab_designs}
+
+We consider a window of $W=8$ quarters under two exit conventions. In the
+\emph{fixed window}, the suspension lasts all eight quarters. With a
+\emph{data-dependent exit}, used only under incomplete information, it starts on impact and ends for good in the first
+quarter $t\in\{2,\ldots,W\}$ in which the perceived persistent share reaches a
+threshold while the pressure has not reversed:
+\begin{equation}
+s^P_t=\frac{|\hat a^P_{t|t}|}{|\hat a^P_{t|t}|+|\hat a^T_{t|t}|}
+      \geq\bar s,
+\qquad \hat a^P_{t|t}>0,\qquad \varepsilon^a_t\geq0,
+\label{eq:exit}
+\end{equation}
+with $\bar s=0.5$. Until that quarter, agents expect the suspension to run to
+the end of the window, so an early exit comes as a revision of the announced
+policy. The exercise is therefore not the equilibrium of a fully
+state-contingent rule announced in advance.
+
+The experiments start from the balanced growth path and feed in one cost-push
+innovation: persistent, transitory or both at once (joint). Regimes are ranked
+by
+\begin{equation}
+\mathcal{L}=\frac12\sum_{t=0}^{H-1}\beta^{t}
+            \left(\pi_t^2+\lambda_y y_t^2\right),
+\label{eq:loss}
+\end{equation}
+with $H=60$ and $\lambda_y=0.25$ in the baseline. We report the ratio of this
+loss under look-through to the loss under the active rule of the same economy
+and information set. Equation
+\eqref{eq:loss} measures the stabilisation of inflation and output. It is not an
+approximation to household welfare around positive trend inflation.
+
+Each experiment is run in the estimated economy and in a counterfactual
+\emph{economy without accommodation}, which sets $\psiam=0$ and holds all
+other parameters at their posterior mode.

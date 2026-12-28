@@ -1,0 +1,219 @@
+\section{Data and estimation}
+\label{sec:estimation}
+
+\subsection{Data and measurement}
+\label{subsec:data}
+
+We use 138 quarterly observations for Iran from 1370:Q2 to 1404:Q3 in the Solar
+Hijri calendar, roughly mid-1991 to late 2025. The Iranian year begins on
+21 March, so these quarters do not coincide with Gregorian quarters, and we date
+all observations in the Iranian calendar. The four observables are quarterly log
+changes of the consumer price index, the nominal monetary base, real GDP and
+real M1, each with its sample mean removed. No trend filter is applied. Real GDP
+comes seasonally adjusted from the source database. For the other series,
+quarter fixed effects were removed from the log levels, estimated over the full
+sample together with a linear trend. This method removes a constant seasonal
+pattern around a linear trend only. A regression of the inflation rate on
+quarter dummies still gives $F=4.82$ ($p=0.003$), and
+Section~\ref{sec:robustness} returns to this point.
+\textbf{[Data source to be completed.]} Figure~\ref{fig:data} plots the four
+series.
+
+The measurement equations are
+\begin{alignat}{2}
+&obs^{\pi}_t &&= \pi_t,
+\label{eq:obs_pi}\\
+&obs^{\mu}_t &&= \mu_t+e^{b}_t-e^{b}_{t-1},
+\label{eq:obs_mu}\\
+&obs^{y}_t &&= y_t-y_{t-1}+e^{y}_t-e^{y}_{t-1},
+\label{eq:obs_dy}\\
+&obs^{m}_t &&= m_t-m_{t-1}+e^{m}_t-e^{m}_{t-1},
+\label{eq:obs_dm}
+\end{alignat}
+where each $e^{j}_t$ is an independent measurement error in the level of the
+series, with standard deviation $\sigma_{me,j}$. Inflation carries no
+measurement error in the baseline.
+
+The sample means correspond to annual rates of 24.3 per cent for inflation,
+24.1 per cent for base growth, 3.4 per cent for output growth and 1.5 per cent
+for real M1 growth. The inflation and output means set
+$\Pibar=1.0558$ and $g=1.0085$. The balanced growth path then implies base
+growth of 28.5 per cent a year, 3.5 log points above the sample mean, and a
+stationary money multiplier, whereas in the data the log multiplier drifts up by
+1.6 per cent a year. Both gaps reflect the unit income elasticity of money
+demand. Demeaning removes them from the likelihood, but it also means that the
+model describes fluctuations around a calibrated trend and does not explain the
+trend of the monetary aggregates.
+
+\subsection{Calibration and priors}
+\label{subsec:priors}
+
+Table~\ref{tab:calibration} lists the parameters that we fix. Wage-market
+parameters in particular cannot be learned from a data set without
+labour-market observables.
+
+\input{tables/tab_calibration}
+
+Twenty parameters are estimated. Table~\ref{tab:posterior} reports their priors.
+The prior for $\psiam$ is centred on zero with a unit standard deviation, so
+that neither the presence nor the sign of accommodation is imposed. The priors
+for $\rho_P$ and $\rho_T$ have disjoint supports, which prevents the two
+cost-push components from exchanging labels.
+
+We sample the posterior with a random-walk Metropolis--Hastings algorithm in
+Dynare \citep{AnSchorfheide2007}, using five chains of 500{,}000 draws and
+discarding the first half of each. The largest $\widehat{R}$ is 1.0014 and the
+smallest bulk and tail effective sample sizes are 3{,}558 and 1{,}966
+\citep{Vehtari2021}. The \citet{Geweke1992} statistic lies within $\pm2$ for 18
+of the 20 parameters, with a maximum of 2.02. Appendix~\ref{app:estimation}
+reports the diagnostics parameter by parameter.
+
+\subsection{Posterior estimates}
+\label{subsec:posterior}
+
+\input{tables/tab_posterior}
+
+\emph{Pricing.} The Calvo parameter is 0.72 at the posterior mean and backward
+indexation is modest at 0.19. At the mode, the average price duration is about
+3.6 quarters; imposing full indexation to trend raises it to 5.5 quarters. Trend
+indexation itself is weakly identified. Its mean is 0.47, the interval runs from
+0.16 to 0.79, and the posterior standard deviation is 96 per cent of the prior
+one. The weight on expected inflation is 1.009.
+
+\emph{Preferences and the rule.} External habits are 0.55 and the curvature of
+real-balance utility is 1.10. Base growth is inertial, with $\rho_\mu=0.74$. The
+response to inflation is loosely determined, and its interval, from 0.48 to
+1.94, includes values below one. Because the instrument is a quantity, this is
+not a statement about the Taylor principle.
+
+\emph{Accommodation.} The coefficient $\psiam$ is 0.70, with an interval from
+0.35 to 1.07, and its posterior standard deviation is less than a quarter of the
+prior one. In the sample, base growth has tended to rise when cost pressure
+came as a surprise.
+
+\emph{Learning.} The two components differ sharply in persistence, 0.97 against
+0.13, while innovations to the transitory one are about eight times larger. On
+impact, agents therefore attribute only about a tenth of a surprise to the
+persistent component. Figure~\ref{fig:learning} traces how this belief evolves.
+
+\begin{figure}[tbp]
+\centering
+\paperfig{01_information_problem.pdf}{0.89}
+\caption{A lasting and a fading cost-push disturbance under incomplete information}
+\label{fig:learning}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Top: the disturbance that is observed and the part attributed to the persistent component. Bottom: the perceived persistent share; the exit threshold is 50 per cent. Kalman filter at the posterior mode.\par}
+\end{figure}
+
+\subsection{Model comparison}
+\label{subsec:comparison}
+
+Table~\ref{tab:models} compares specifications on the same data.
+
+\input{tables/tab_models}
+
+Incomplete information fits better than full information by 2.67 log points,
+a Bayes factor of 14.4. The modified harmonic mean estimator
+\citep{Geweke1999} gives 11.8. On the scale of \citet{KassRaftery1995} this is
+positive but not strong evidence. Without accommodation the ranking is the same
+and the margin smaller, 0.97 log points.
+
+Removing accommodation costs 4.85 log points, and removing habits costs 2.78.
+Measurement errors matter much more. Without them the loss is 59 log points, and
+the estimate of $\rho_\mu$ falls from 0.75 to 0.16. The data do not choose
+among degrees of trend indexation. Fixing $\chi_p$ at zero or one half costs
+about 0.11 log points, and fixing it at one costs 0.90. We therefore do not read
+the estimate of $\chi_p$ as evidence of incomplete indexation. The generalised
+Phillips curve is retained because it allows for this case without imposing it.
+The parsimonious benchmark drops habits, accommodation, free trend indexation
+and measurement errors at once. The lower part of Table~\ref{tab:models}
+separates them. Restoring only the measurement errors raises the log marginal
+density by 40.4 points, from 936.92 to 977.30, which is still 16.2 points below
+the baseline. Each further ingredient, added alone to this model, raises it
+again: accommodation by 13.2 points, habits by 8.0 and free trend indexation by
+2.1. These gains overlap and do not add up to 16.2. On the scale of
+\citet{KassRaftery1995} the evidence for accommodation and for habits is very
+strong, and the evidence for free trend indexation is only positive. The
+measurement errors therefore account for the larger part of the improvement in
+fit, but they do not replace the economic ingredients.
+
+A variant with seasonal measurement errors fits better than the baseline and is
+examined in Section~\ref{sec:robustness}.
+
+\subsection{Identification, fit and sources of fluctuations}
+\label{subsec:fit}
+
+At the posterior mode, the \citet{Iskrev2010} Jacobian of the second moments has
+full column rank, so the local rank condition holds. Some parameters are
+nevertheless hard to separate. The effects of $\xi_p$ and $\chi_p$ on the
+moments are almost collinear, with a cosine of 0.998, as both act through
+$\theta_1$. Accommodation and the inflation response are also close, with a
+cosine of 0.95 and a posterior correlation of 0.45. Results that turn on
+$\psiam$ should be read with this in mind.
+
+In posterior predictive checks \citep{GelmanMengStern1996}, 12 of 18 moments
+lie inside their 90 per cent bands (Table~\ref{tab:ppc}). The most relevant
+miss is the fourth-order autocorrelation of inflation, 0.39 in the data against
+a predictive median of 0.08. The model thus understates how strongly inflation
+is related to its value a year earlier. The other misses concern the lag-four
+autocorrelations of output and money growth, the first-order autocorrelation of
+output growth, the volatility of money growth and its correlation with output
+growth. Figure~\ref{fig:ppc} shows the bands for all moments.
+
+Appendix~\ref{app:estimation} repeats the check at the posterior mode for every
+specification (Tables~\ref{tab:ppcsum} and~\ref{tab:ppcz}). The baseline
+again has 12 sample moments inside the bands. The parsimonious benchmark has
+six, with a mean absolute standardised gap of 3.58. Adding measurement errors
+lowers this gap to 2.23 but still leaves six moments inside, against 1.48 in the
+baseline. Removing them from the baseline also leaves six. Both the measurement
+errors and the economic ingredients are thus needed for the moments. Four
+moments lie outside the band in all 14 specifications: the first-order
+autocorrelation of output growth, the fourth-order autocorrelations of inflation
+and of money growth, and the correlation of output growth with money growth.
+None of the variants considered removes these misses.
+
+\input{tables/tab_fevd}
+
+Table~\ref{tab:fevd} shows that, within the model, cost-push disturbances
+account for 97 per cent of the one-quarter forecast-error variance of inflation
+and 90 per cent in the long run. Real money growth is driven mainly by
+multiplier disturbances. Measurement errors account for about three quarters of
+the variance of base growth and about half of that of output growth, so the
+model leaves much of the quarter-to-quarter movement in these two series
+unexplained by economic disturbances.
+
+\subsection{Out-of-sample forecasts}
+\label{subsec:oos}
+
+As in \citet{SmetsWouters2007}, we evaluate forecasts recursively. The first 80
+quarters form the initial sample. The posterior mode is re-estimated every four
+quarters, and the benchmark models every quarter, using only data available in
+the window, including for the means. Because the seasonal adjustment used the
+full sample, the exercise is pseudo-real-time.
+
+\input{tables/tab_oos}
+
+Figure~\ref{fig:fit} plots the observed series with the predictions.
+
+\begin{figure}[tbp]
+\centering
+\paperfig{13_model_fit.pdf}{1.33}
+\caption{Observed series and one-step predictions}
+\label{fig:fit}
+{\footnotesize\singlespacing\raggedright\textit{Notes:} Demeaned quarterly log changes, multiplied by 100: the data, in-sample one-step predictions and recursive out-of-sample forecasts.\par}
+\end{figure}
+
+For inflation the model has the lowest root mean squared error at both horizons
+and in both subsamples (Table~\ref{tab:oos}). Over the whole evaluation sample,
+its advantage at one quarter is significant against the recursive mean, the
+AR(1) and the MA(1), but not against the random walk or the VAR(1). At four
+quarters it is significant at the 5 per cent level against all benchmarks
+except the random walk, where the $p$-value is 0.071.
+
+The advantage does not carry over to the other series. The VAR(1) forecasts base
+growth significantly better at one quarter. In the late subsample, the AR(1)
+does better for output growth at one quarter, and the VAR(1) does better for
+base growth at one quarter and output growth at four. The parameters also shift
+across estimation windows, notably habits, accommodation and the inflation
+response around 1399--1400 (Table~\ref{tab:recursive}). Accommodation remains
+positive in every window, but the full-sample estimates should not be read as a
+constant description of policy.

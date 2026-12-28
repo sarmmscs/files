@@ -1,0 +1,47 @@
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[margin=1in]{geometry}
+\usepackage[fleqn]{amsmath}
+\setlength{\mathindent}{2em}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{pdflscape}
+\usepackage{xcolor}
+\usepackage{booktabs,array,tabularx}
+\usepackage[flushleft]{threeparttable}
+\usepackage{setspace}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=6pt]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\onehalfspacing
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\usepackage[section]{placeins}
+
+% ---------- table rules: never wider than the text block ----------
+% numeric tables:  tabular* stretched to \linewidth
+% text tables:     tabularx with wrapping X columns
+% notes:           threeparttable + tablenotes, \footnotesize, single spacing
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newenvironment{papertable}{\begin{table}[tbp]\centering\small\singlespacing}{\end{table}}
+
+% ---------- notation ----------
+\newcommand{\psiam}{\psi_{am}}
+\newcommand{\mpol}{mpol}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pibar}{\bar{\Pi}}
+\newcommand{\ibar}{\bar{\imath}}
+\newcommand{\btil}{\tilde{\beta}}
+
+% ---------- figures: show the file if present, else an empty box of the same shape ----------
+\newlength{\phheight}
+% \paperfig{file in figures/}{height as a share of the text width}
+\newcommand{\paperfig}[2]{%
+  \IfFileExists{figures/#1}%
+    {\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{figures/#1}}%
+    {\begingroup\setlength{\fboxsep}{0pt}%
+     \setlength{\phheight}{#2\linewidth}\ifdim\phheight>0.8\textheight\setlength{\phheight}{0.8\textheight}\fi\fbox{\parbox[c][\phheight][c]{\dimexpr\linewidth-2\fboxrule}{\centering
+       \color{gray}\footnotesize figures/\detokenize{#1}}}\endgroup}}
+\newcommand{\bb}[1]{\textbf{\boldmath #1}}
