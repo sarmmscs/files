@@ -1,0 +1,832 @@
+% !TEX program = xelatex
+% ==============================================================================
+% مجموعه جزوه‌های تسلط بر پژوهش و آمادگی دفاع — جزوه ۵ از ۶
+% عنوان: اعتبارسنجی تجربی: ۱۸ گشتاور PPC، فصل‌مندی هاروی، FEVD و مسابقه OOS
+% کامپایلر مورد نیاز: XeLaTeX (دو بار متوالی برای تکمیل فهرست مطالب و ارجاعات)
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- تنظیمات حاشیه و صفحه (عرض متن دقیقاً 16.8cm) ---
+\usepackage[top=2.5cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=40pt, headsep=10pt]{geometry}
+
+% --- بسته‌های ریاضی، گرافیک، رنگ و جدول ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table,dvipsnames,svgnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, backgrounds, fit, calc}
+\usepackage[skins,breakable]{tcolorbox}
+
+% --- پالت رنگی اختصاصی آکادمیک (یکپارچه با جزوه‌های ۱ تا ۴) ---
+\definecolor{NavyPrimary}{HTML}{16324F}   % سرمه‌ای عمیق
+\definecolor{NavySoft}{HTML}{EFF4F8}      % سرمه‌ای روشن
+\definecolor{TealAccent}{HTML}{156B63}    % سبز زمردی تیره (شهود اقتصادی)
+\definecolor{TealSoft}{HTML}{ECF7F6}      % سبز روشن
+\definecolor{AmberWarm}{HTML}{B45309}     % کهربایی گرم (مثال عددی و عملیاتی)
+\definecolor{AmberSoft}{HTML}{FEF7EC}     % کهربایی روشن
+\definecolor{BurgundyDef}{HTML}{7F1D1D}   % زرشکی رسمی (پرسش و پاسخ داور)
+\definecolor{BurgundySoft}{HTML}{FDF2F2}  % زرشکی روشن
+\definecolor{SlateMuted}{HTML}{475569}    % خاکستری متین
+\definecolor{RowStripe}{HTML}{F7FAFC}     % رنگ سطرهای یک‌درمیان
+
+% --- هایپرلینک‌ها ---
+\usepackage[colorlinks=true,
+            linkcolor=NavyPrimary,
+            citecolor=TealAccent,
+            urlcolor=NavyPrimary,
+            bookmarksnumbered=true]{hyperref}
+
+% --- بارگذاری xepersian (حتماً آخرین بسته) ---
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{IRNazanin}
+\setlatintextfont[Scale=0.90]{Times New Roman}
+\setdigitfont{IRNazanin}
+
+% --- فاصله خطوط و پاراگراف‌ها ---
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% --- طراحی تیترهای بخش‌ها و زیربخش‌ها ---
+\titleformat{\section}
+  {\Large\bfseries\color{NavyPrimary}}
+  {\colorbox{NavyPrimary}{\textcolor{white}{\;\thesection\;}}}
+  {0.6em}
+  {}
+  [\vspace{-4pt}\textcolor{NavyPrimary!40}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{TealAccent}}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{NavyPrimary}}
+  {\thesubsubsection}
+  {0.4em}
+  {}
+
+% --- سربرگ و پاورقی حرفه‌ای ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyPrimary!60}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{SlateMuted!40}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\textbf{جزوه ۵ از ۶:} اعتبارسنجی تجربی (\lr{PPC}، فصل‌مندی، \lr{FEVD} و \lr{OOS})}
+\fancyhead[L]{\footnotesize\color{NavyPrimary}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{SlateMuted} صفحه \textbf{\thepage}}
+\fancyfoot[L]{\footnotesize\color{SlateMuted}\lr{When Inflation Never Left — Study Guide}}
+\fancyfoot[R]{\footnotesize\color{SlateMuted}مجموعه تسلط بر پژوهش و آمادگی دفاع}
+
+% --- جعبه‌های رنگی تمام‌عرض و کاملاً ضدبیرون‌زدگی ---
+\tcbset{
+  commonbox/.style={
+    enhanced,
+    breakable,
+    width=\textwidth,
+    arc=3pt,
+    boxrule=0.7pt,
+    rightrule=4.2pt,
+    titlerule=0pt,
+    top=7pt, bottom=7pt, left=10pt, right=10pt,
+    toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt, righttitle=10pt,
+    before skip=10pt, after skip=10pt,
+    fonttitle=\bfseries\normalsize,
+    coltitle=white
+  }
+}
+
+\newtcolorbox{intuitionbox}[1][شهود اقتصادی و آماری به زبان ساده]{
+  commonbox,
+  colback=TealSoft,
+  colframe=TealAccent,
+  colbacktitle=TealAccent,
+  title={#1}
+}
+
+\newtcolorbox{mechbox}[1][سازوکار فنی و فرمول کلیدی]{
+  commonbox,
+  colback=NavySoft,
+  colframe=NavyPrimary,
+  colbacktitle=NavyPrimary,
+  title={#1}
+}
+
+\newtcolorbox{examplebox}[1][مثال عددی و عملیاتی از پروژه خودمان]{
+  commonbox,
+  colback=AmberSoft,
+  colframe=AmberWarm,
+  colbacktitle=AmberWarm,
+  title={#1}
+}
+
+\newtcolorbox{defensebox}[1][پرسش احتمالی داور و پاسخ استاندارد دفاع]{
+  commonbox,
+  colback=BurgundySoft,
+  colframe=BurgundyDef,
+  colbacktitle=BurgundyDef,
+  segmentation style={draw=BurgundyDef!55, dashed, line width=0.7pt},
+  title={#1}
+}
+
+\newtcolorbox{checkpointbox}[1][جمع‌بندی طلایی این بخش]{
+  enhanced, breakable,
+  width=\textwidth,
+  colback=RowStripe,
+  colframe=NavyPrimary!55,
+  colbacktitle=NavyPrimary!15,
+  coltitle=NavyPrimary,
+  boxrule=0.7pt,
+  rightrule=3.5pt,
+  arc=3pt,
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  toptitle=4pt, bottomtitle=4pt, lefttitle=10pt, righttitle=10pt,
+  before skip=8pt, after skip=10pt,
+  fonttitle=\bfseries\small,
+  title={#1}
+}
+
+% --- شکل‌ها: فایل‌ها را در پوشه figures کنار همین فایل بگذارید ---
+\newtcolorbox{figreadbox}[1][چگونه این شکل را بخوانیم]{
+	commonbox,
+	colback=white,
+	colframe=NavyPrimary!75,
+	colbacktitle=NavyPrimary!75,
+	title={#1}
+}
+\newcommand{\jfig}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{figures/#1.pdf}%
+		{\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/#1.pdf}}%
+		{\fbox{\parbox[c][3.5cm][c]{0.9\textwidth}{\centering محل شکل:\\ \lr{\texttt{\detokenize{figures/#1.pdf}}}}}}
+		\caption{#2}
+		\label{fig:#1}
+	\end{figure}%
+}
+
+\newcommand{\var}[1]{\textcolor{NavyPrimary}{\lr{\texttt{#1}}}}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+% ==============================================================================
+% صفحه جلد اختصاصی
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[NavyPrimary] (current page.north east) rectangle ([xshift=-1.4cm]current page.south east);
+  \fill[TealAccent] ([xshift=-1.4cm]current page.north east) rectangle ([xshift=-1.65cm]current page.south east);
+  \fill[NavySoft] ([xshift=-1.65cm]current page.north east) rectangle ([yshift=-4.3cm]current page.north west);
+\end{tikzpicture}
+
+\vspace*{0.6cm}
+\begin{flushright}
+  {\small\bfseries\color{TealAccent} مجموعه جزوه‌های تخصصی تسلط بر پژوهش و آمادگی دفاع (۶ جلد)}\\[0.3cm]
+  \colorbox{NavyPrimary}{\textcolor{white}{\bfseries\normalsize\quad جزوه پنجم از شش جزوه \quad}}\\[1.3cm]
+
+  {\Huge\bfseries\color{NavyPrimary} اعتبارسنجی تجربی مدل پایه:}\\[0.35cm]
+  {\Huge\bfseries\color{NavyPrimary} ۱۸ گشتاور \lr{PPC}، فصل‌مندی، \lr{FEVD} و مسابقه \lr{OOS}}\\[0.8cm]
+
+  {\large\color{SlateMuted} کالبدشکافی کارنامه آماری، تشخیص فصل‌مندی هاروی و پیش‌بینی خارج از نمونه در:}\\[0.25cm]
+  {\large\bfseries\color{TealAccent}\lr{When Inflation Never Left: Looking Through Cost-Push Shocks under Monetary-Base Rules}}
+\end{flushright}
+
+\vspace{1.0cm}
+
+\begin{tcolorbox}[
+  enhanced,
+  width=\textwidth,
+  colback=white,
+  colframe=NavyPrimary!70,
+  boxrule=0.9pt,
+  rightrule=5pt,
+  arc=4pt,
+  top=10pt, bottom=10pt, left=14pt, right=14pt
+]
+\textbf{\color{NavyPrimary}آنچه پس از مطالعه این جزوه به‌طور کامل بر آن مسلط خواهید شد:}
+\begin{enumerate}[leftmargin=*, itemsep=4pt]
+  \item کالبدشکافی تک‌تک \textbf{۱۸ گشتاور آزمون پیش‌بینی پسین (\lr{PPC})}: چرا عدد ۱۸ ربطی به ۲۰ پارامتر ندارد، تفاوت حیاتی $p$-value یک‌طرفه و دوطرفه چیست، و دقیقاً کدام ۶ گشتاور در ارتقا از \lr{V1} (۶ از ۱۸) به مدل پایه \lr{V3} (۱۲ از ۱۸) درمان شدند.
+  \item \textbf{جرم‌شناسی فصل‌مندی داده‌های ایران:} کشف «وارونگی فصلی پس از سال ۱۳۹۳» در پایه پولی و پول حقیقی با مدل ساختاری \lr{Harvey (1989)} ($\mathrm{LR}=5.64$ و $\mathrm{LR}=19.99$) و رمزگشایی از مشخصه استحکام \lr{B1}.
+  \item تسلط بر خواندن جدول \textbf{تجزیه واریانس خطای پیش‌بینی (\lr{FEVD})}: سهم $97.45\%$ تا $90.01\%$ شوک فشار هزینه در تورم، سهم $68.12\%$ ضریب فزاینده در پول حقیقی و معنای سهم $76.89\%$ خطای اندازه‌گیری در رشد پایه پولی.
+  \item آشنایی کامل با \textbf{۵ مدل رقیب} در مسابقه پیش‌بینی بازگشتی خارج از نمونه (\lr{Mean, RW, AR(1), MA(1), VAR(1)})، معنای «پنجره گسترش‌یابندهٔ شبه‌زمان‌واقعی»، شاخص \lr{RMSE} و آزمون \lr{HLN--DM}.
+  \item سنجش دقیق توان پیش‌بینی تورم روی $58$ فصل خارج از نمونه: کجا مدل بهتر است، کجا برتری معنادار نیست و کجا رقبا بهترند.
+\end{enumerate}
+\end{tcolorbox}
+
+\vfill
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\color{NavyPrimary}}r l >{\bfseries\color{NavyPrimary}}r l}
+\toprule
+کارنامه \lr{PPC} مدل پایه: & ۱۲ از ۱۸ در بازه $90\%$ (میانگین $|Z|=1.32$) & بهبود نسبت به \lr{V1}: & دو برابر شدن پوشش و افت حدود $63\%$ در $|Z|$ \\
+برتری \lr{OOS} تورم ($h=4$): & \lr{RMSE} $= 4.461$ در برابر \lr{VAR(1)} ($4.650$) & آزمون \lr{HLN--DM}: & $p = 0.018$ (فقط برای تورم) \\
+منابع محوری این جزوه: & \multicolumn{3}{l}{\lr{Gelman, Meng \& Stern (1996), Harvey (1989), Diebold \& Mariano (1995),}} \\
+ & \multicolumn{3}{l}{\lr{Harvey, Leybourne \& Newbold (1997), Newey \& West (1987), Smets \& Wouters (2007)}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% صفحه ۲: فهرست مطالب
+% ==============================================================================
+\newpage
+\setcounter{page}{2}
+\tableofcontents
+\vspace{1cm}
+
+\begin{checkpointbox}[چرا اعتبارسنجی تجربی خط قرمز ژورنال‌های معتبر است؟]
+در بسیاری از پایان‌نامه‌های \lr{DSGE}، پژوهشگر پس از گرفتن جدول برآورد پارامترها بلافاصله سراغ نمودارهای واکنش آنی (\lr{IRF}) می‌رود و هرگز از خودش نمی‌پرسد: \textbf{«آیا این مدل برآوردشده اصلاً شبیه اقتصاد ایران رفتار می‌کند و می‌تواند آینده تورم ایران را بهتر از یک مدل آماری ساده پیش‌بینی کند؟»} در پژوهش شما، سه آزمون سنگین و استاندارد بین‌المللی (آزمون \lr{PPC}، تجزیه واریانس \lr{FEVD} و مسابقه پیش‌بینی بازگشتی خارج از نمونه \lr{OOS}) دقیقا همین اعتبارسنجی را انجام داده‌اند. این جزوه به شما کمک می‌کند تک‌تک اعداد این سه آزمون را با تسلط کامل تحلیل کنید.
+\end{checkpointbox}
+
+\clearpage
+
+% ==============================================================================
+\section{آزمون پیش‌بینی پسین (\texorpdfstring{\lr{PPC}}{PPC}): کالبدشکافی هر ۱۸ گشتاور}
+\label{sec:ppc}
+% ==============================================================================
+
+پس از پایان برآورد بیزی و نگه‌داشتن $1{,}250{,}000$ کشش پسین (پنج زنجیره)، نوبت به \textbf{بررسی پیش‌بینی پسین (\lr{Posterior Predictive Check, PPC})} به روش \lr{Gelman, Meng \& Stern (1996)} می‌رسد. فلسفه \lr{PPC} شبیه تست پرواز یک هواپیما در شبیه‌ساز است: اگر مدل ما واقعاً ساختار اقتصاد ایران را درست گرفته باشد، آنگاه اگر $1{,}000$ بار از توزیع پسین پارامتر بکشیم و هر بار یک «اقتصاد ایران مصنوعی» به طول دقیقاً $138$ فصل شبیه‌سازی کنیم، آماره‌های کلیدی داده‌های واقعی ایران باید \textbf{درون طیف طبیعی ($90\%$ میانی)} این $1{,}000$ دنیای شبیه‌سازی‌شده بیفتند.
+
+\subsection{۱۸ گشتاور دقیقاً چه هستند و چگونه ساخته می‌شوند؟}
+
+همان‌طور که پیش‌تر تأکید کردیم، عدد ۱۸ از تعداد پارامترهای مدل (۲۰) نمی‌آید؛ بلکه یک «اثر انگشت آماری» ثابت از \textbf{۴ سری مشاهده‌پذیر داده‌های ایران} (\var{obs\_pi}، \var{obs\_mu}، \var{obs\_dy} و \var{obs\_dm}) است که دقیقاً در کد پایه استاد راهنما (\lr{observable\_statistics}) تعریف شده و ما آن را بدون هیچ تغییری روی همه مدل‌ها نگه داشتیم تا مقایسه کاملاً منصفانه باشد:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{۴ انحراف معیار ($\mathrm{SD}$):} میزان نوسان فصلی هر ۴ متغیر (آیا مدل به اندازه واقعیت نوسان تولید می‌کند یا بیش‌ازحد متلاطم/آرام است؟).
+  \item \textbf{۴ خودهمبستگی وقفه ۱ ($\mathrm{ACF}_1$):} حافظه کوتاه‌مدت (فصل‌به‌فصل) هر ۴ متغیر؛ مثلاً در ایران تورم حافظه مثبت قوی ($+0.523$) دارد اما رشد پایه پولی ($-0.242$) و رشد تولید ($-0.320$) برگشت به میانگین فصلی (خودهمبستگی منفی) دارند.
+  \item \textbf{۴ خودهمبستگی وقفه ۴ ($\mathrm{ACF}_4$):} حافظه سالانه (رابطه هر فصل با همان فصل سال قبل) که هم تداوم بلندمدت و هم \textbf{اثر فصلی باقی‌مانده} را آشکار می‌کند.
+  \item \textbf{۶ همبستگی متقاطع هم‌زمان ($\mathrm{Corr}$):} رابطه دوتایی هر جفت متغیر با یکدیگر (انتخاب ۲ از ۴: $\binom{4}{2} = 6$ جفت)؛ قلب مکانیزم انتقال کلان همین ۶ عدد هستند (مثلاً آیا در مدل هم مانند ایران تورم و رشد پایه پولی همبستگی مثبت $+0.176$ دارند و تورم و رشد تولید همبستگی منفی $-0.115$ دارند؟).
+\end{enumerate}
+
+\subsection{تله فنی مشهور: تفاوت \texorpdfstring{$p$-value}{p-value} یک‌طرفه با دوطرفه و نمره \texorpdfstring{$Z$}{Z}}
+
+\begin{mechbox}[چطور یک آماره \lr{PPC} را درست بخوانیم و در تله $p$-value یک‌طرفه نیفتیم؟]
+در کد اولیه استاد راهنما، ستون خروجی به شکل احتمال یک‌طرفه تعریف شده بود:
+\[
+  p_{\text{1-sided}} = \Pr\!\big(T^{\text{rep}} \ge T^{\text{obs}}\big).
+\]
+در این تعریف یک‌طرفه، بهترین عدد ممکن \textbf{$0.50$} است (یعنی داده واقعی دقیقاً وسط شبیه‌سازی‌های مدل نشسته است) و \textbf{هم عدد نزدیک به $0$ و هم عدد نزدیک به $1$ هر دو نشانه رد شدن مدل هستند!} مثلاً اگر مدل نوسان پول را دو برابر واقعیت بسازد، در $100\%$ شبیه‌سازی‌ها $T^{\text{rep}} > T^{\text{obs}}$ می‌شود و $p_{\text{1-sided}} = 1.000$ درمی‌آید که اگر به اشتباه شبیه $p$-value کلاسیک خوانده شود، ممکن است تصور کنید مدل قبول شده، در حالی که بدترین حالت رد شدن است!
+
+بنابراین برای استاندارد ژورنال و داوران، ما دو معیار استاندارد و غیرقابل‌سوءبرداشت را محاسبه کردیم:
+\begin{align*}
+  p_{\text{2-sided}} &= 2 \cdot \min\!\big(p_{\text{1-sided}},\; 1 - p_{\text{1-sided}}\big) \in [0,\, 1], \\
+  Z &= \frac{T^{\text{obs}} - \mathrm{Mean}(T^{\text{rep}})}{\mathrm{SD}(T^{\text{rep}})}.
+\end{align*}
+\textbf{قاعدهٔ خواندن:} ملاک دقیق، بودن داده بین صدک $5$ و صدک $95$ است (معادل $p_{\text{2-sided}} \ge 0.10$). قاعدهٔ $|Z|\lesssim 1.65$ فقط تقریب نرمال است. توزیع شبیه‌سازی‌ها متقارن نیست: $\mathrm{SD}(\Delta m)$ با $Z=-1.92$ و $\mathrm{ACF}_4(\Delta y)$ با $Z=1.81$ بیرون‌اند. هرچه میانگین قدرمطلق نمرات $Z$ کل ۱۸ گشتاور (Mean $|Z|$) کوچکتر باشد، شبیه‌سازی مدل به واقعیت ایران نزدیک‌تر است؛ البته پهن‌تر شدن توزیع شبیه‌سازی هم $|Z|$ را کوچک می‌کند.
+\end{mechbox}
+
+\subsection{مثال عملیاتی ۱: هر ۱۸ گشتاور در سه مشخصه}
+
+جدول \ref{tab:ppc18_full} مدل پارسیمونی اولیه (\lr{V1}؛ $6$ از $18$، میانگین $|Z|=3.58$)، مدل پایه ($12$ از $18$، $|Z|=1.32$) و \lr{B1} ($11$ از $18$، $|Z|=1.23$) را کنار هم می‌گذارد. خانهٔ رنگی یعنی داده \textbf{بیرون} از بازهٔ $90\%$ است.
+
+\begin{table}[htbp]
+\centering
+\caption{کارنامهٔ \lr{PPC} (شبیه‌سازی از توزیع پسین): پارسیمونی، پایه و \lr{B1}}
+\label{tab:ppc18_full}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l|c|cc|cc|cc|l}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{گشتاور}} & \textcolor{white}{\textbf{داده}} & \multicolumn{2}{c|}{\textcolor{white}{\textbf{پارسیمونی (\lr{V1})}}} & \multicolumn{2}{c|}{\textcolor{white}{\textbf{پایه}}} & \multicolumn{2}{c|}{\textcolor{white}{\textbf{\lr{B1}}}} & \textcolor{white}{\textbf{وضعیت}} \\
+\rowcolor{NavyPrimary}
+ & & \textcolor{white}{میانه} & \textcolor{white}{$Z$} & \textcolor{white}{میانه} & \textcolor{white}{$Z$} & \textcolor{white}{میانه} & \textcolor{white}{$Z$} & \\
+\midrule
+$\mathrm{SD}(\pi)$ & $0.037$ & $0.033$ & $1.53$ & $0.034$ & $0.86$ & $0.033$ & \cellcolor{BurgundySoft}\textbf{$1.65$} & پایه درون \\
+$\mathrm{SD}(\mu)$ & $0.048$ & $0.050$ & $-0.77$ & $0.051$ & $-0.67$ & $0.050$ & $-0.63$ & در هر سه درون \\
+$\mathrm{SD}(\Delta y)$ & $0.035$ & $0.048$ & \cellcolor{BurgundySoft}\textbf{$-4.54$} & $0.040$ & $-1.43$ & $0.039$ & \cellcolor{BurgundySoft}\textbf{$-1.74$} & تازه درون \\
+$\mathrm{SD}(\Delta m)$ & $0.043$ & $0.081$ & \cellcolor{BurgundySoft}\textbf{$-7.48$} & $0.052$ & \cellcolor{BurgundySoft}\textbf{$-1.92$} & $0.045$ & $-0.70$ & خطا بسیار کمتر \\
+\midrule
+$\mathrm{ACF}_1(\pi)$ & $0.522$ & $0.436$ & $1.03$ & $0.437$ & $0.86$ & $0.349$ & \cellcolor{BurgundySoft}\textbf{$1.86$} & در \lr{B1} بیرون \\
+$\mathrm{ACF}_1(\mu)$ & $-0.242$ & $0.095$ & \cellcolor{BurgundySoft}\textbf{$-4.00$} & $-0.202$ & $-0.42$ & $-0.256$ & $0.08$ & تازه درون \\
+$\mathrm{ACF}_1(\Delta y)$ & $-0.320$ & $-0.033$ & \cellcolor{BurgundySoft}\textbf{$-3.48$} & $-0.002$ & \cellcolor{BurgundySoft}\textbf{$-2.75$} & $-0.013$ & \cellcolor{BurgundySoft}\textbf{$-3.04$} & در هر سه بیرون \\
+$\mathrm{ACF}_1(\Delta m)$ & $0.052$ & $0.107$ & $-0.54$ & $0.200$ & $-1.37$ & $0.184$ & $-1.35$ & در هر سه درون \\
+\midrule
+$\mathrm{ACF}_4(\pi)$ & $0.389$ & $0.103$ & \cellcolor{BurgundySoft}\textbf{$2.69$} & $0.081$ & \cellcolor{BurgundySoft}\textbf{$2.60$} & $0.190$ & \cellcolor{BurgundySoft}\textbf{$2.05$} & در هر سه بیرون \\
+$\mathrm{ACF}_4(\mu)$ & $0.178$ & $-0.010$ & \cellcolor{BurgundySoft}\textbf{$2.07$} & $0.049$ & $1.37$ & $0.249$ & $-0.71$ & تازه درون \\
+$\mathrm{ACF}_4(\Delta y)$ & $0.137$ & $-0.036$ & \cellcolor{BurgundySoft}\textbf{$2.13$} & $-0.024$ & \cellcolor{BurgundySoft}\textbf{$1.81$} & $0.127$ & $0.15$ & فقط \lr{B1} \\
+$\mathrm{ACF}_4(\Delta m)$ & $0.282$ & $-0.019$ & \cellcolor{BurgundySoft}\textbf{$3.35$} & $0.038$ & \cellcolor{BurgundySoft}\textbf{$2.55$} & $0.097$ & \cellcolor{BurgundySoft}\textbf{$2.18$} & در هر سه بیرون \\
+\midrule
+$\mathrm{Corr}(\pi,\mu)$ & $0.176$ & $-0.103$ & \cellcolor{BurgundySoft}\textbf{$3.23$} & $0.197$ & $-0.19$ & $0.112$ & $0.79$ & تازه درون \\
+$\mathrm{Corr}(\pi,\Delta y)$ & $-0.115$ & $-0.251$ & $1.66$ & $-0.121$ & $0.10$ & $-0.102$ & $-0.20$ & در هر سه درون \\
+$\mathrm{Corr}(\pi,\Delta m)$ & $-0.373$ & $-0.462$ & $1.22$ & $-0.436$ & $0.71$ & $-0.313$ & $-0.72$ & در هر سه درون \\
+$\mathrm{Corr}(\mu,\Delta y)$ & $0.019$ & $0.454$ & \cellcolor{BurgundySoft}\textbf{$-6.67$} & $0.119$ & $-1.05$ & $0.129$ & $-1.13$ & تازه درون \\
+$\mathrm{Corr}(\mu,\Delta m)$ & $0.211$ & $0.648$ & \cellcolor{BurgundySoft}\textbf{$-8.81$} & $0.121$ & $0.85$ & $0.156$ & $0.70$ & تازه درون \\
+$\mathrm{Corr}(\Delta y,\Delta m)$ & $0.080$ & $0.599$ & \cellcolor{BurgundySoft}\textbf{$-9.33$} & $0.321$ & \cellcolor{BurgundySoft}\textbf{$-2.33$} & $0.288$ & \cellcolor{BurgundySoft}\textbf{$-2.49$} & در هر سه بیرون \\
+\midrule
+\rowcolor{NavySoft}
+\textbf{درون بازه} & $18$ & \multicolumn{2}{c|}{$6$} & \multicolumn{2}{c|}{$12$} & \multicolumn{2}{c|}{$11$} & \\
+\rowcolor{NavySoft}
+\textbf{میانگین $|Z|$} & & \multicolumn{2}{c|}{$3.58$} & \multicolumn{2}{c|}{$1.32$} & \multicolumn{2}{c|}{$1.23$} & \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{mechbox}[بهبود از کجا آمده است؟ (خطای اندازه‌گیری در برابر ساختار)]
+این مقایسه در \emph{مد پسین} ($500$ شبیه‌سازی) است، پس اعدادش با جدول بالا کمی فرق دارد (مدل پایه: $12$ از $18$، $|Z|=1.48$).
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item پارسیمونی: $6$ از $18$ ($|Z|=3.58$). همان مدل با خطای اندازه‌گیری: $6$ از $18$ ($|Z|=2.23$).
+  \item مدل پایه بدون خطای اندازه‌گیری: $6$ از $18$ ($|Z|=3.16$).
+  \item پس \textbf{نه خطای اندازه‌گیری به‌تنهایی و نه ساختار به‌تنهایی} کافی نیست. خطای سطح برای گشتاورهای پایهٔ پولی (مثل $\mathrm{ACF}_1(\mu)$ و $\mathrm{Corr}(\mu,\Delta m)$) نقش محوری دارد.
+  \item $\mathrm{Corr}(\pi,\mu)$ بدون همراهی پولی هم درون بازه می‌ماند. پس آن را \textbf{به‌تنهایی به $\psi_{am}$ نسبت ندهید}.
+\end{itemize}
+\end{mechbox}
+
+\jfig{15_data_vs_model_moments}{گشتاورهای داده در برابر بازهٔ پیش‌بینی پسین مدل پایه}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سه پنل (نوسان، تداوم، هم‌حرکتی). میلهٔ افقی بازهٔ $90\%$ شبیه‌سازی، خط کوچک میانه، لوزی مقدار داده و قرمز یعنی بیرون.
+  \item \textbf{خواندن:} فاصلهٔ لوزی تا بازه شدت شکست است. بازهٔ خیلی پهن یعنی مدل دربارهٔ آن گشتاور حرف دقیقی نمی‌زند.
+  \item \textbf{معنا:} کاستی‌ها در خودهمبستگی سالانه، تداوم رشد تولید و پیوند تولید با پول حقیقی است. مدل پول حقیقی را پرنوسان‌تر و هم‌حرکت‌تر با تولید می‌سازد.
+\end{itemize}
+\end{figreadbox}
+\jfig{15b_ppc_z_all_models}{نمرهٔ $Z$ هر گشتاور در همهٔ مشخصه‌ها}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سطر گشتاور، ستون مدل؛ رنگ و عدد نمرهٔ $Z$ و قاب یعنی بیرون بازه.
+  \item \textbf{سطرها را بخوانید:} سطری که در همهٔ ستون‌ها قاب دارد (مثل $\mathrm{ACF}_4(\pi)$) کاستی مشترک است که هیچ توسعه‌ای حلش نکرده.
+  \item \textbf{ستون‌ها را مقایسه کنید:} ستونی با قاب‌های بسیار (پارسیمونی، بدون خطای اندازه‌گیری) نشان می‌دهد آن جزء چه چیزی را تأمین می‌کرده است.
+\end{itemize}
+\end{figreadbox}
+\jfig{15c_ppc_summary_all_models}{تعداد پوشش و میانگین فاصله در همهٔ مشخصه‌ها}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{دو پنل را با هم بخوانید:} تعداد گشتاورهای درون بازه (بیشتر بهتر) و میانگین $|Z|$ (کمتر بهتر).
+  \item \textbf{تله:} مدلی با بازه‌های پهن‌تر می‌تواند بیشتر «پوشش» دهد بدون اینکه نزدیک‌تر شده باشد. مثلاً $\beta=0.97$ سیزده گشتاور را می‌پوشاند؛ این دلیل تغییر مدل پایه نیست.
+  \item \textbf{جای \lr{PPC}:} معیار انتخاب مدل نیست. داده دو بار به کار رفته (برآورد و ارزیابی) و آزمون رسمی با خطای نوع اول مشخص نیست؛ ابزار تشخیص کاستی است.
+\end{itemize}
+\end{figreadbox}
+
+% ==============================================================================
+\clearpage
+\section{جرم‌شناسی فصل‌مندی با مدل ساختاری هاروی (\texorpdfstring{\lr{Harvey, 1989}}{Harvey, 1989})}
+\label{sec:harvey_seasonality}
+% ==============================================================================
+
+پیش از برآورد، اثر ثابت فصل از سطح لگاریتمی تورم (شاخص قیمت)، پایهٔ پولی و پول حقیقی (همراه با روند خطی، روی کل نمونه) برداشته شده است. تولید از منبع، تعدیل‌شده آمده است. با این حال $\mathrm{ACF}_4$ تورم ($0.389$)، پول حقیقی ($0.282$) و پایه ($0.178$) بالا مانده است. چرا؟
+
+\subsection{دو نوع باقی‌ماندهٔ فصلی}
+
+\textbf{تورم:} آزمون $F$ متغیرهای مجازی فصلی روی کل نمونه هنوز معنادار است ($F=4.82$، $p=0.003$؛ میانگین زمستان بالاتر). یعنی تعدیل ثابتِ سطح، فصل‌مندی تورم را کامل برنداشته است. از ۱۳۹۳ به بعد این اثر دیگر معنادار نیست ($p=0.69$).
+
+\textbf{پایه و پول حقیقی:} روی کل نمونه چیزی دیده نمی‌شود ($p=0.69$ و $p=0.89$)، اما در زیردوره‌ها چرا:
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item رشد پایه، از \lr{1382:Q1} تا \lr{1393:Q1}: بهار $-3.61\%$ و زمستان $+3.61\%$ ($F=4.38$، $p=0.009$).
+  \item رشد پایه، از \lr{1393:Q2} تا پایان: بهار $+3.41\%$ و زمستان $-2.31\%$ ($F=7.99$، $p<0.001$). الگو جابه‌جا شده است.
+  \item پول حقیقی: دورهٔ اول معنادار نیست ($p=0.15$)؛ در دورهٔ دوم بهار $+4.67\%$ و زمستان $-3.66\%$ ($F=6.49$، $p=0.001$).
+\end{itemize}
+\textbf{هشدار:} تاریخ شکست پس از دیدن داده انتخاب شده است. پس این $p$ها توصیفی‌اند و آزمون رسمی شکست ساختاری نیستند.
+
+\begin{intuitionbox}[چرا تعدیل ثابت نتوانست این اثر را پاک کند؟]
+اگر الگوی فصلی در دو نیمهٔ نمونه مخالف هم باشد، میانگین کل نمونه برای هر فصل نزدیک صفر می‌شود. تعدیل ثابت چیزی برای برداشتن پیدا نمی‌کند و \textbf{فصل‌مندی متحرک} در داده می‌ماند.
+\end{intuitionbox}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[scale=1.0]
+  % نمودار دوپانلی میله‌ای برای مقایسه میانگین فصلی obs_mu و obs_dm در دهه 1382-92 در برابر 1393-1404
+  % محور افقی: Q1..Q4 در پنل راست (پایه پولی) و پنل چپ (پول حقیقی)
+
+  % --- پنل ۱ (راست): رشد پایه پولی (obs_mu) ---
+  \begin{scope}[xshift=7.8cm]
+    \draw[SlateMuted!20, thin] (0,-2.2) grid[xstep=1.4, ystep=0.55] (5.6,2.75);
+    \draw[NavyPrimary, line width=0.9pt] (0,0) -- (5.8,0);
+    \draw[NavyPrimary, line width=0.9pt] (0,-2.2) -- (0,2.85) node[above, font=\footnotesize\bfseries] {رشد پایه پولی (\var{obs\_mu})};
+    % مقیاس عمودی: هر 1% = 0.55 واحد
+    \foreach \v/\y in {-4\%/-2.2, -2\%/-1.1, 0\%/0, +2\%/1.1, +4\%/2.2} {
+      \draw[NavyPrimary] (0,\y) -- (-0.1,\y) node[left, font=\scriptsize] {$\v$};
+    }
+    % میله‌ها: two sub-samples
+    \foreach \q/\x/\a/\b in {Q1/0.7/-1.986/1.876, Q2/2.1/0.528/-0.352, Q3/3.5/-0.913/1.117, Q4/4.9/1.986/-1.271} {
+      \fill[NavyPrimary!75] (\x-0.34,0) rectangle (\x-0.02,\a);
+      \fill[AmberWarm!85]   (\x+0.02,0) rectangle (\x+0.34,\b);
+      \node[font=\scriptsize\bfseries, below] at (\x,-2.25) {\lr{\q}};
+    }
+    \node[font=\scriptsize\color{SlateMuted}] at (2.8,-2.85) {$F$ دورهٔ دوم: $7.99$ ($p<0.001$)};
+  \end{scope}
+
+  % --- پنل ۲ (چپ): رشد پول حقیقی (obs_dm) ---
+  \begin{scope}[xshift=0cm]
+    \draw[SlateMuted!20, thin] (0,-2.2) grid[xstep=1.4, ystep=0.55] (5.6,2.75);
+    \draw[NavyPrimary, line width=0.9pt] (0,0) -- (5.8,0);
+    \draw[NavyPrimary, line width=0.9pt] (0,-2.2) -- (0,2.85) node[above, font=\footnotesize\bfseries] {رشد پول حقیقی (\var{obs\_dm})};
+    % مقیاس عمودی: هر 1% = 0.50 واحد تا +4.67 جا شود (تا 2.34)
+    \foreach \v/\y in {-4\%/-2.0, -2\%/-1.0, 0\%/0, +2\%/1.0, +4\%/2.0} {
+      \draw[NavyPrimary] (0,\y) -- (-0.1,\y) node[left, font=\scriptsize] {$\v$};
+    }
+    % میله‌ها (مقیاس 0.50): two sub-samples
+    \foreach \q/\x/\a/\b in {Q1/0.7/-1.035/2.335, Q2/2.1/0.070/-0.480, Q3/3.5/-0.090/-0.380, Q4/4.9/0.765/-1.830} {
+      \fill[NavyPrimary!75] (\x-0.34,0) rectangle (\x-0.02,\a);
+      \fill[AmberWarm!85]   (\x+0.02,0) rectangle (\x+0.34,\b);
+      \node[font=\scriptsize\bfseries, below] at (\x,-2.25) {\lr{\q}};
+    }
+    \node[font=\scriptsize\color{SlateMuted}] at (2.8,-2.85) {$F$ دورهٔ دوم: $6.49$ ($p=0.001$)};
+  \end{scope}
+
+  % راهنمای رنگ‌ها در پایین وسط
+  \fill[NavyPrimary!75] (4.3,-3.65) rectangle (4.7,-3.40);
+  \node[font=\footnotesize, right] at (4.8,-3.52) {۱۳۸۲ فصل ۱ تا ۱۳۹۳ فصل ۱};
+  \fill[AmberWarm!85] (8.1,-3.65) rectangle (8.5,-3.40);
+  \node[font=\footnotesize, right] at (8.6,-3.52) {۱۳۹۳ فصل ۲ تا پایان نمونه};
+\end{tikzpicture}}
+\caption{تغییر الگوی فصلی رشد پایهٔ پولی و پول حقیقی: میانگین هر فصل (درصد) در دو زیردوره}
+\label{fig:seasonality_inversion}
+\end{figure}
+
+\subsection{بررسی با مدل ساختاری \lr{Harvey (1989)}}
+
+سطوح لگاریتمی از تغییرات بازسازی و مدل «روند خطی محلی + فصل تصادفی + جزء نامنظم» با فیلتر کالمن برآورد شد. آمارهٔ $\mathrm{LR}$ صفر بودن واریانس فصل تصادفی را می‌آزماید. چون فرض صفر روی مرز فضای پارامتر است، مقدار بحرانی $5\%$ حدود $2.71$ است، نه $3.84$.
+
+\begin{table}[htbp]
+\centering
+\caption{آزمون‌های فصل‌مندی باقی‌مانده (در پرانتز $p$)}
+\label{tab:harvey_j5}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{lccccc}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{متغیر}} & \textcolor{white}{\textbf{$F$ کل نمونه}} & \textcolor{white}{\textbf{$F$ از \lr{1393:Q2}}} & \textcolor{white}{\textbf{$\mathrm{LR}$}} & \textcolor{white}{\textbf{$\mathrm{ACF}_4$ قبل $\to$ بعد}} & \textcolor{white}{\textbf{تشخیص}} \\
+\midrule
+\var{obs\_pi} & $4.82$ ($0.003$) & $0.49$ ($0.69$) & $0.42$ & $0.389 \to 0.310$ & فصل ثابت باقی‌مانده و تداوم \\
+\rowcolor{TealSoft}
+\var{obs\_mu} & $0.49$ ($0.69$) & $7.99$ ($<0.001$) & $5.64$ & $0.178 \to -0.002$ & فصل متحرک \\
+\var{obs\_dy} & $0.74$ ($0.53$) & $0.15$ ($0.93$) & $0.00$ & $0.137 \to 0.127$ & شواهدی نیست \\
+\rowcolor{TealSoft}
+\var{obs\_dm} & $0.21$ ($0.89$) & $6.49$ ($0.001$) & $19.99$ & $0.282 \to 0.001$ & فصل متحرک قوی \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\jfig{34_seasonal_autocorrelation}{خودهمبستگی چهار متغیر از وقفهٔ ۱ تا ۸}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} نقشهٔ گرمایی؛ سطر متغیر، ستون وقفه. قاب‌ها وقفه‌های سالانه ($4$ و $8$) را نشان می‌دهند.
+  \item \textbf{خواندن:} اگر خانهٔ وقفهٔ $4$ از همسایه‌هایش برجسته‌تر باشد، نشانهٔ فصل است.
+  \item \textbf{تورم:} خودهمبستگی در همهٔ وقفه‌ها مثبت است (وقفهٔ $4$ برابر $0.39$ و وقفهٔ $8$ برابر $0.45$). بخشی تداوم است، نه فقط فصل.
+  \item \textbf{پایه و پول حقیقی:} پایه در وقفهٔ $2$ برابر $0.29$ و در وقفهٔ $4$ برابر $0.18$؛ پول حقیقی در وقفهٔ $4$ برابر $0.28$.
+\end{itemize}
+\end{figreadbox}
+\jfig{35_seasonality_tests}{آزمون‌های رسمی فصل‌مندی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{پنل بالا:} $p$ آزمون $F$ در مقیاس لگاریتمی؛ چپِ خط‌چین $0.05$ یعنی فصل معنادار. دایره کل نمونه و مربع از \lr{1393:Q2}.
+  \item \textbf{پنل پایین:} $\mathrm{ACF}_4$ پیش و پس از تعدیل ساختاری. خط بلند به سمت صفر (پایه و پول حقیقی) یعنی خودهمبستگی سالانه عمدتاً فصلی بوده است.
+  \item \textbf{معنا:} تورم پس از تعدیل هنوز $0.31$ است؛ این بخش را نباید فصل‌مندی نامید.
+\end{itemize}
+\end{figreadbox}
+
+\subsection{آزمون استحکام \lr{B1}: خطای اندازه‌گیری فصلی}
+
+در \lr{B1} داده عوض نمی‌شود. خطاهای اندازه‌گیری یک جزء $\mathrm{AR}(4)$ با ضریب مشترک می‌گیرند و تورم هم چنین خطایی پیدا می‌کند. مد ضریب $0.273$ است (میانگین $0.287$؛ بازهٔ $90\%$ از $0.14$ تا $0.43$). نتیجه را کامل بگویید:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item داده آن را ترجیح می‌دهد: لگاریتم \lr{MDD} (تقریب لاپلاس) از $993.5$ به $999.3$.
+  \item \lr{PPC} برابر $11$ از $18$ است (میانگین $|Z|=1.23$): فاصلهٔ متوسط کمی کمتر، ولی پوشش یکی کمتر.
+  \item \textbf{همهٔ احکام سیاستی حفظ نمی‌شوند:} یک نسبت از بالای $1$ به زیر $1$ می‌رود.
+\end{itemize}
+
+\jfig{36_seasonality_robustness_policy}{نسبت زیان خروج زودهنگام: پایه در برابر \lr{B1}}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سه پنل برای سه نوع شوک و سه طرح در سطرها. دایره پایه، لوزی \lr{B1}؛ خط‌چین قرمز نسبت $1$.
+  \item \textbf{خواندن:} فقط عبور از خط $1$ حکم را عوض می‌کند. انجماد کامل بدون همراهی زیر $1$ و با همراهی بالای $1$ می‌ماند.
+  \item \textbf{استثنا:} تعلیق واکنش تورمی با همراهی، شوک گذرا: از $1.010$ به $0.908$. حکم این خانه \emph{به فرض فصلی حساس} است.
+\end{itemize}
+\end{figreadbox}
+\jfig{37_seasonality_robustness_parameters}{جابه‌جایی برآوردها وقتی فصل‌مندی مجاز است}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{محور:} تغییر میانگین پسین بر حسب انحراف معیار پسین مدل پایه؛ نوار خاکستری یعنی درون یک انحراف معیار.
+  \item \textbf{بیشترین تغییر:} $\rho_v$ (حدود $-4.1$) و $\sigma_v$ (حدود $-3.2$) برای ضریب فزاینده؛ سپس $\sigma_{me}$ پول ($+1.9$) و $\iota_p$ ($+1.6$، از $0.19$ به $0.33$).
+  \item \textbf{سیاست:} $\psi_{am}$ تقریباً ثابت است ($0.705$ و $0.701$)، ولی بازه‌اش پهن‌تر می‌شود؛ $\phi_\pi$ از $1.24$ به $0.99$ می‌رود.
+\end{itemize}
+\end{figreadbox}
+\jfig{38_seasonality_robustness_moments}{گشتاورهای داده در برابر \lr{B1}}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{خواندن:} مانند شکل \ref{fig:15_data_vs_model_moments}؛ قرمز یعنی داده بیرون بازه.
+  \item \textbf{وارد شدند:} $\mathrm{SD}(\Delta m)$ و $\mathrm{ACF}_4(\Delta y)$. \textbf{خارج شدند:} $\mathrm{SD}(\pi)$، $\mathrm{SD}(\Delta y)$ و $\mathrm{ACF}_1(\pi)$، هر سه کمی بیرون از مرز.
+\end{itemize}
+\end{figreadbox}
+
+% ==============================================================================
+\clearpage
+\section{تجزیه واریانس خطای پیش‌بینی (\texorpdfstring{\lr{FEVD}}{FEVD}): محرک واقعی هر متغیر چیست؟}
+\label{sec:fevd}
+% ==============================================================================
+
+جدول \textbf{تجزیه واریانس خطای پیش‌بینی (\lr{Forecast Error Variance Decomposition, FEVD})} به یک پرسش اقتصادی ساده اما حیاتی پاسخ می‌دهد: \textbf{«صد درصد نوسانات غیرمنتظره هر متغیر کلان در افق کوتاه‌مدت ($h=1$)، میان‌مدت ($h=4$) و بلندمدت ($h=\infty$)، به تفکیک ناشی از کدام شوک‌های ساختاری مدل است؟»}
+
+\begin{table}[htbp]
+\centering
+\caption{تجزیه واریانس خطای پیش‌بینی (\lr{FEVD}، به درصد) در مد پسین مدل پایه نهایی (\lr{V3})}
+\label{tab:fevd_j5}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{افق}} & \textcolor{white}{\textbf{متغیر}} & \textcolor{white}{\textbf{فشار هزینه}} & \textcolor{white}{\textbf{تقاضا ($d$)}} & \textcolor{white}{\textbf{فناوری ($z$)}} & \textcolor{white}{\textbf{دستمزد ($u^w$)}} & \textcolor{white}{\textbf{سیاست پولی}} & \textcolor{white}{\textbf{ضریب فزاینده}} & \textcolor{white}{\textbf{خطای اندازه‌گیری}} \\
+\midrule
+\multirow{4}{*}{$h=1$}
+  & \var{obs\_pi} & \textbf{$97.45$} & $0.01$ & $0.01$ & $1.34$ & $1.03$ & $0.17$ & $0.00$ \\
+  & \var{obs\_mu} & $4.87$ & $0.02$ & $0.00$ & $0.05$ & \textbf{$18.14$} & $0.02$ & \textbf{$76.89$} \\
+  & \var{obs\_dy} & $1.02$ & \textbf{$41.29$} & $0.00$ & $0.49$ & $7.33$ & $4.19$ & \textbf{$45.67$} \\
+  & \var{obs\_dm} & \textbf{$22.23$} & $0.03$ & $0.01$ & $0.87$ & $6.97$ & \textbf{$68.12$} & $1.78$ \\
+\midrule
+\multirow{4}{*}{$h=4$}
+  & \var{obs\_pi} & \textbf{$92.74$} & $0.02$ & $0.02$ & $3.63$ & $3.13$ & $0.47$ & $0.00$ \\
+  & \var{obs\_mu} & $3.05$ & $0.26$ & $0.00$ & $0.35$ & $16.28$ & $0.17$ & $79.88$ \\
+  & \var{obs\_dy} & $3.81$ & $29.15$ & $0.00$ & $1.30$ & $5.92$ & $3.18$ & $56.64$ \\
+  & \var{obs\_dm} & $23.08$ & $0.37$ & $0.01$ & $3.49$ & $8.89$ & $61.03$ & $3.12$ \\
+\midrule
+\multirow{4}{*}{$h=\infty$}
+  & \var{obs\_pi} & \textbf{$90.01$} & $0.22$ & $0.02$ & $4.30$ & $4.72$ & $0.73$ & $0.00$ \\
+  & \var{obs\_mu} & $4.53$ & $0.78$ & $0.00$ & $1.21$ & \textbf{$16.29$} & $0.68$ & \textbf{$76.50$} \\
+  & \var{obs\_dy} & $4.28$ & \textbf{$31.79$} & $0.01$ & $2.03$ & $6.37$ & $3.37$ & \textbf{$52.16$} \\
+  & \var{obs\_dm} & \textbf{$22.42$} & $0.99$ & $0.02$ & $5.44$ & $9.83$ & \textbf{$58.42$} & $2.89$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{intuitionbox}[چهار پیام جدول \lr{FEVD} و حدِ هر کدام]
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item \textbf{تورم:} سهم فشار هزینه از $97.45\%$ در $h=1$ تا $90.01\%$ در بلندمدت است. این ستون همراهی پولی القاشده ($\psi_{am}\tilde e_t$) را هم دارد. شوک فشار هزینه در مدل یک \textbf{باقی‌ماندهٔ فرم‌خلاصه} است و نمی‌توان آن را جداگانه «ارز» یا «تحریم» نامید. تورم خطای اندازه‌گیری ندارد، پس هر حرکت آن ناچار به یک شوک نسبت داده می‌شود. در بلندمدت سیاست پولی $4.72\%$ و دستمزد $4.30\%$ سهم دارند.
+  \item \textbf{رشد تولید:} در $h=1$ تقاضا $41.29\%$، سیاست پولی و ضریب فزاینده روی هم $11.52\%$ و خطای اندازه‌گیری $45.67\%$. در بلندمدت خطا به $52.16\%$ می‌رسد: مدل حدود نیمی از نوسان رشد تولید را توضیح اقتصادی نمی‌دهد.
+  \item \textbf{رشد پول حقیقی:} ضریب فزاینده از $68.12\%$ تا $58.42\%$ و فشار هزینه حدود $22\%$. خطای اندازه‌گیری کوچک است (کمتر از $3.2\%$).
+  \item \textbf{رشد پایه:} خطای اندازه‌گیری از $76.50\%$ تا $79.88\%$ سهم دارد. این \textbf{محدودیت} است نه امتیاز: بخش بزرگ نوسان فصلی ابزار سیاست توضیح ساختاری ندارد. اما حذف یا محدود کردنش هم برازش را بد می‌کند (با سقف روی خطای پایه، لگاریتم \lr{MDD} حدود $35$ واحد افت می‌کند).
+\end{enumerate}
+\end{intuitionbox}
+
+\jfig{12_sources_of_fluctuations}{سهم شوک‌ها در واریانس خطای پیش‌بینی چهار متغیر}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} هر پنل یک افق ($h=1$، $h=4$، $h=8$، بلندمدت). سطر متغیر، ستون منبع نوسان و عدد هر خانه سهم درصدی است. جمع هر سطر $100$ است.
+  \item \textbf{خواندن:} خانهٔ پررنگ محرک اصلی است. یک سطر را بین افق‌ها دنبال کنید: سهم فشار هزینه در تورم در $h=8$ برابر $90.96\%$ و سیاست پولی $4.31\%$ است.
+  \item \textbf{هشدار:} این سهم‌ها در مد پسین و بدون بازهٔ عدم‌قطعیت‌اند، به فرض استقلال شوک‌ها و مقادیر کالیبره‌شده وابسته‌اند و سطح تورم مزمن را توضیح نمی‌دهند.
+\end{itemize}
+\end{figreadbox}
+
+% ==============================================================================
+\clearpage
+\section{مسابقه پیش‌بینی خارج از نمونه (\texorpdfstring{\lr{OOS}}{OOS}): ۵ مدل رقیب و آزمون \texorpdfstring{\lr{HLN--DM}}{HLN-DM}}
+\label{sec:oos_race}
+% ==============================================================================
+
+سخت‌ترین آزمون یک مدل \lr{DSGE} \textbf{پیش‌بینی بازگشتی خارج از نمونه} است (رویه‌ای که \lr{Smets \& Wouters, 2007} هم به کار برده‌اند). برازش خوب درون‌نمونه ممکن است فقط «حفظ کردن» گذشته باشد؛ اینجا مدل باید فصلی را پیش‌بینی کند که در برآوردش نبوده است.
+
+\subsection{طراحی پنجرهٔ گسترش‌یابنده (\lr{Pseudo-Real-Time})}
+
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item پنجرهٔ اول فصل‌های $1$ تا $80$ است (\lr{1370:Q2} تا \lr{1390:Q1}). میانگین‌ها فقط درون همان پنجره حساب می‌شوند. پیش‌بینی فصل $81$ ($h=1$) و فصل $84$ ($h=4$) ثبت می‌شود.
+  \item پنجره هر بار یک فصل بلندتر می‌شود. رقبا هر فصل از نو برآورد می‌شوند. برای \lr{DSGE} \textbf{مد پسین} (نه \lr{MCMC} کامل) هر چهار فصل، در ۱۵ پنجره، از نو برآورد می‌شود و بین آن‌ها ثابت می‌ماند.
+  \item حاصل: $58$ پیش‌بینی برای $h=1$ (\lr{1390:Q2} تا \lr{1404:Q3}) و $55$ پیش‌بینی برای $h=4$ (\lr{1391:Q1} تا \lr{1404:Q3}). مرز دو زیرنمونه \lr{1397:Q2} است ($28$ و $25$ فصل پیش، $30$ و $30$ فصل پس).
+  \item \textbf{محدودیت:} تعدیل فصلی و مقادیر کالیبره‌شده از کل نمونه‌اند و داده‌ها نسخهٔ نهایی‌اند، نه داده‌ای که همان زمان منتشر شده بود.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{\begin{tikzpicture}[scale=0.96]
+  % محور زمانی از 1 تا 138 -> هر 10 فصل = 1 واحد (طول 13.8)
+  % پنجره 1: 1..80 -> پیش‌بینی 81 (h=1) و 84 (h=4)
+  \node[font=\footnotesize\bfseries\color{NavyPrimary}, anchor=east] at (-0.2, 3.0) {پنجره ۱ ($t=80$):};
+  \fill[NavyPrimary!75] (0,2.75) rectangle (8.0,3.25);
+  \node[font=\scriptsize\color{white}\bfseries] at (4.0,3.0) {برآورد و میانگین‌زدایی فقط روی $1$ تا $80$};
+  \fill[TealAccent] (8.05,2.75) rectangle (8.25,3.25);
+  \fill[AmberWarm]  (8.35,2.75) rectangle (8.55,3.25);
+  \node[font=\scriptsize\color{TealAccent}, above] at (8.15,3.28) {$h=1$};
+  \node[font=\scriptsize\color{AmberWarm},  above] at (8.85,3.28) {$h=4$};
+
+  % پنجره میانی: 1..108 (آستانه 1397:Q1)
+  \node[font=\footnotesize\bfseries\color{NavyPrimary}, anchor=east] at (-0.2, 1.9) {پنجره میانی ($t=108$):};
+  \fill[NavyPrimary!75] (0,1.65) rectangle (10.8,2.15);
+  \node[font=\scriptsize\color{white}\bfseries] at (5.4,1.9) {گسترش پنجره تا آستانه ۱۳۹۷:Q1};
+  \fill[TealAccent] (10.85,1.65) rectangle (11.05,2.15);
+  \fill[AmberWarm]  (11.15,1.65) rectangle (11.35,2.15);
+
+  % پنجره پایانی: 1..134 -> پیش‌بینی 138
+  \node[font=\footnotesize\bfseries\color{NavyPrimary}, anchor=east] at (-0.2, 0.8) {پنجره پایانی ($t=137$):};
+  \fill[NavyPrimary!75] (0,0.55) rectangle (13.7,1.05);
+  \node[font=\scriptsize\color{white}\bfseries] at (6.85,0.8) {گسترش پیوسته تا پایان نمونه (۱۳۷۰ تا ۱۴۰۴)};
+  \fill[TealAccent] (13.75,0.55) rectangle (13.95,1.05);
+
+  % خط جداکننده شوک 1397:Q2 (t=109)
+  \draw[BurgundyDef, dashed, line width=1.1pt] (10.85,0.15) -- (10.85,3.65);
+  \node[font=\scriptsize\bfseries\color{BurgundyDef}, above] at (10.85,3.65) {مرز زیرنمونه: شوک ۱۳۹۷:Q2};
+
+  % آکولاد زیرنمونه‌های OOS
+  \draw[TealAccent, line width=1pt, <->] (8.05,0.1) -- (10.75,0.1) node[midway, below, font=\scriptsize\bfseries] {پیش از ۱۳۹۷ ($28$ فصل)};
+  \draw[BurgundyDef, line width=1pt, <->] (10.95,0.1) -- (13.85,0.1) node[midway, below, font=\scriptsize\bfseries] {پس از ۱۳۹۷ ($30$ فصل)};
+\end{tikzpicture}}
+\caption{ساختار پنجره‌های گسترش‌یابنده برای ارزیابی شبه‌زمان‌واقعی روی $58$ فصل}
+\label{fig:oos_windows}
+\end{figure}
+
+\subsection{معرفی ۵ مدل رقیب: هر کدام دقیقاً چه می‌کنند و چرا در مسابقه هستند؟}
+
+در مسابقهٔ پیش‌بینی، مدل پایه در برابر ۵ رقیب استاندارد قرار گرفت. \lr{MA(1)} مهم است، چون تفاضل خطای اندازه‌گیری سطح خودش ساختار میانگین متحرک می‌سازد:
+
+\begin{table}[htbp]
+\centering
+\caption{معرفی ۵ مدل رقیب در مسابقه پیش‌بینی خارج از نمونه و منطق حضور هر یک}
+\label{tab:5benchmarks}
+\renewcommand{\arraystretch}{1.24}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{NavyPrimary}}p{2.4cm} >{\centering\arraybackslash}p{4.3cm} X}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{مدل رقیب}} & \textcolor{white}{\textbf{فرمول پیش‌بینی ($y_{t+h|t}$)}} & \textcolor{white}{\textbf{شهود ساده و دلیل حضور در مسابقه}} \\
+\midrule
+۱. میانگین بازگشتی (\lr{Mean}) & $\hat{y}_{t+h|t} = \bar{y}_{1:t}$ & ساده‌ترین مبنای ممکن: فرض می‌کند متغیر همیشه به میانگین تاریخی خود تا امروز برمی‌گردد (هیچ حافظه پویایی ندارد). \\
+\rowcolor{RowStripe}
+۲. گام تصادفی (\lr{RW}) & $\hat{y}_{t+h|t} = y_t$ & مدل «بدون تغییر» (\lr{Atkeson \& Ohanian}): بهترین پیش‌بینی فصل بعد را دقیقاً همان عددِ آخرین فصل مشاهده‌شده می‌داند. در تورم‌های بسیار پایدار، شکست دادن آن کار سختی است. \\
+۳. خودرگرسیون مرتبه ۱ (\lr{AR(1)}) & $\hat{y}_{t+1|t} = \hat{c} + \hat{\phi}\, y_t$ & از حافظه یک‌فصله خودِ متغیر استفاده می‌کند تا سرعت بازگشت به میانگین را بیاموزد. در اقتصاد کلان یکی از سرسخت‌ترین رقبای تک‌متغیره است. \\
+\rowcolor{RowStripe}
+۴. میانگین متحرک مرتبه ۱ (\lr{MA(1)}) & $\hat{y}_{t+1|t} = \hat{\mu} + \hat{\theta}\,\hat{\varepsilon}_t$ & ما این رقیب را عمداً اضافه کردیم تا ببینیم آیا مزیت \lr{DSGE} فقط ناشی از ساختار \lr{MA(1)} خطاهای اندازه‌گیری است یا خیر! \textbf{نکته نظری مهم:} برای هر افق $h > 1$ (از جمله $h=4$)، پیش‌بینی \lr{MA(1)} دقیقاً برابر میانگین بازگشتی می‌شود! \\
+۵. خودرگرسیون برداری (\lr{VAR(1)}) & $\hat{\mathbf{y}}_{t+1|t} = \hat{\mathbf{c}} + \hat{\mathbf{\Phi}}\,\mathbf{y}_t$ & قوی‌ترین رقیب چندمتغیره بدون محدودیت نظری: از وقفه هر ۴ متغیر (\var{pi, mu, dy, dm}) هم‌زمان برای پیش‌بینی هر متغیر استفاده می‌کند. \lr{Smets \& Wouters (2007)} هم مدل خود را با \lr{VAR} سنجیده‌اند. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{معیار خطا (\texorpdfstring{\lr{RMSE}}{RMSE}) و آزمون معناداری آماری \texorpdfstring{\lr{HLN--DM}}{HLN-DM}}
+
+\begin{mechbox}[دو معیار داوری مسابقه پیش‌بینی: \lr{RMSE} و آزمون \lr{HLN--DM}]
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \textbf{ریشه میانگین مربعات خطا (\lr{Root Mean Squared Error, RMSE}):} برای $P$ فصل خارج از نمونه ($P=58$ در $h=1$ و $P=55$ در $h=4$) با خطای پیش‌بینی $e_{t+h} = y_{t+h} - \hat{y}_{t+h|t}$ تعریف می‌شود:
+  \[
+    \mathrm{RMSE} = \sqrt{\frac{1}{P}\sum_{t=1}^{P} e_{t+h}^2} \quad (\text{در جداول مقاله در } 100 \text{ ضرب شده تا بر حسب درصد فصلی باشد}).
+  \]
+  \item \textbf{آزمون دیبولد–ماریانو با اصلاح نمونه کوچک هاروی–لیبورن–نیوبولد (\lr{HLN--DM}):} صرفِ کمتر بودن \lr{RMSE} کافی نیست؛ داور می‌پرسد \emph{«آیا این برتری از نظر آماری معنادار است یا صرفاً شانسی بوده؟»} آزمون \lr{Diebold \& Mariano (1995)} تفاضل مجذور خطای دو مدل یعنی $d_t = e_{t,\text{DSGE}}^2 - e_{t,\text{Bench}}^2$ را می‌گیرد و با واریانس بلندمدت \lr{Newey--West (1987)} (که همبستگی خطاها را در افق چندفصله $h=4$ اصلاح می‌کند) آزمون $t$ می‌زند. از آنجا که نمونه خارج از نمونه ما $55$ تا $58$ فصل است، دقیقاً اصلاح نمونه کوچک \lr{Harvey, Leybourne \& Newbold (1997)} (\lr{HLN}) را اعمال کردیم و $p$-value \textbf{دوطرفه} را گزارش نمودیم. اگر آماره \lr{DM} منفی و $p < 0.05$ باشد، یعنی برتری مدل \lr{DSGE} ما از نظر آماری معنادار است. توجه کنید که با چندین آزمون هم‌زمان، برخی معناداری‌ها می‌تواند تصادفی باشد.
+\end{enumerate}
+\end{mechbox}
+
+\subsection{مثال عملیاتی ۲: نتایج دقیق پیش‌بینی تورم}
+
+جدول \ref{tab:oos_results_j5} پیش‌بینی تورم (\var{obs\_pi}) را در کل نمونه و دو زیرنمونه نشان می‌دهد. عدد پررنگ در بخش \lr{RMSE} کمترین خطای سطر است و در بخش $p$ یعنی $p<0.05$.
+
+\begin{table}[htbp]
+\centering
+\caption{ارزیابی شبه‌زمان‌واقعی پیش‌بینی تورم (\lr{RMSE} ضرب‌در $100$؛ $p$ دوطرفهٔ \lr{HLN--DM} مدل پایه در برابر هر رقیب)}
+\label{tab:oos_results_j5}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.24}
+\footnotesize
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{lcccccc|ccccc}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{بازه ارزیابی و افق}} & \multicolumn{6}{c|}{\textcolor{white}{\textbf{خطای \lr{RMSE} ($\times 100$) — کمتر بهتر است}}} & \multicolumn{5}{c}{\textcolor{white}{\textbf{$p$-value دوطرفه \lr{HLN--DM} (مدل پایه برابر)}}} \\
+\rowcolor{NavyPrimary}
+ & \textcolor{white}{\lr{Mean}} & \textcolor{white}{\lr{RW}} & \textcolor{white}{\lr{AR(1)}} & \textcolor{white}{\lr{MA(1)}} & \textcolor{white}{\lr{VAR(1)}} & \textcolor{white}{\textbf{پایه \lr{V3}}} & \textcolor{white}{\lr{Mean}} & \textcolor{white}{\lr{RW}} & \textcolor{white}{\lr{AR(1)}} & \textcolor{white}{\lr{MA(1)}} & \textcolor{white}{\lr{VAR(1)}} \\
+\midrule
+\rowcolor{TealSoft}
+کل، $h=1$ ($58$) & $4.574$ & $3.847$ & $3.663$ & $3.942$ & $3.603$ & \textbf{$3.538$} & \textbf{$0.001$} & $0.347$ & \textbf{$0.012$} & \textbf{$0.001$} & $0.521$ \\
+\rowcolor{TealSoft}
+کل، $h=4$ ($55$) & $4.706$ & $5.282$ & $4.628$ & $4.706$ & $4.650$ & \textbf{$4.461$} & \textbf{$0.014$} & $0.071$ & \textbf{$0.022$} & \textbf{$0.014$} & \textbf{$0.018$} \\
+\midrule
+پیش از ۱۳۹۷، $h=1$ ($28$) & $2.983$ & $2.965$ & $2.647$ & $2.717$ & $2.700$ & \textbf{$2.574$} & $0.163$ & $0.292$ & $0.219$ & $0.157$ & $0.436$ \\
+\rowcolor{RowStripe}
+پس از ۱۳۹۷، $h=1$ ($30$) & $5.670$ & $4.518$ & $4.405$ & $4.812$ & $4.277$ & \textbf{$4.245$} & \textbf{$0.001$} & $0.581$ & \textbf{$0.024$} & \textbf{$0.001$} & $0.813$ \\
+پیش از ۱۳۹۷، $h=4$ ($25$) & $3.004$ & $3.593$ & $2.986$ & $3.004$ & $2.998$ & \textbf{$2.896$} & \textbf{$0.047$} & $0.467$ & $0.059$ & \textbf{$0.047$} & $0.052$ \\
+\rowcolor{RowStripe}
+پس از ۱۳۹۷، $h=4$ ($30$) & $5.752$ & $6.355$ & $5.643$ & $5.752$ & $5.670$ & \textbf{$5.430$} & \textbf{$0.018$} & $0.118$ & \textbf{$0.039$} & \textbf{$0.018$} & \textbf{$0.032$} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{examplebox}[مثال عملیاتی ۳: از این جدول دقیقاً چه می‌توان و چه نمی‌توان گفت؟]
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{می‌توان گفت:} مدل پایه در هر شش سطر کمترین \lr{RMSE} تورم را دارد. در افق $h=4$ و کل نمونه، برتری آن در برابر همهٔ رقبا جز گام تصادفی در سطح $5\%$ معنادار است (برای گام تصادفی $p=0.071$).
+  \item \textbf{نمی‌توان گفت:} در افق $h=1$ مدل \lr{VAR(1)} و گام تصادفی را به‌طور معنادار شکست می‌دهد ($p=0.521$ و $p=0.347$).
+  \item \textbf{اندازهٔ برتری:} در $h=4$ نسبت به \lr{VAR(1)} فقط حدود $4\%$ خطای کمتر ($4.461$ در برابر $4.650$، $p=0.018$) دارد. معنادار است، ولی «قاطع» نیست.
+  \item \textbf{کیفیت مطلق:} همبستگی پیش‌بینی و واقعیت در کل نمونه برای $h=1$ برابر $0.59$ و برای $h=4$ برابر $0.33$ است. در $h=4$ پس از ۱۳۹۷ \emph{منفی} است ($-0.24$). کمترین خطا بودن به معنای گرفتن نوسان‌ها نیست.
+  \item \textbf{چرایی برتری در $h=4$:} تفکیک جزء پایدار و گذرا با فیلتر کالمن توضیحی \emph{معقول} است، ولی جداگانه آزموده نشده. آن را «فرضیه» بنامید، نه «اثبات».
+  \item \textbf{متغیرهای دیگر:} برتری تعمیم ندارد. در $h=1$ مدل \lr{VAR(1)} رشد پایه را به‌طور معنادار بهتر پیش‌بینی می‌کند (\lr{RMSE} برابر $3.653$ در برابر $4.066$، $p=0.041$). در زیرنمونهٔ دوم، در $h=4$ رشد تولید را هم بهتر پیش‌بینی می‌کند ($3.465$ در برابر $3.650$، $p=0.047$). رشد پول حقیقی در $h=4$ با مدل پایه کمترین خطا را دارد ($4.128$ پیش و $5.626$ پس از ۱۳۹۷).
+  \item \textbf{هشدار آماری:} تعداد زیادی آزمون انجام شده و تصحیح چندگانگی اعمال نشده است. $p$های نزدیک $0.05$ را با احتیاط بخوانید.
+\end{itemize}
+\end{examplebox}
+
+\jfig{14_forecast_contest}{اختلاف درصدی خطای پیش‌بینی مدل پایه با هر رقیب}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سطرها رقبا، ستون‌ها چهار متغیر؛ پنل بالا $h=1$ و پنل پایین $h=4$.
+  \item \textbf{عدد هر خانه:} درصد تفاوت \lr{RMSE}. \emph{منفی} یعنی مدل \lr{DSGE} دقیق‌تر است (رنگ سبز) و مثبت یعنی رقیب. ستاره یعنی $p<0.10$، که آستانهٔ آن با جدول بالا ($0.05$) فرق دارد.
+  \item \textbf{تفسیر:} ستون تورم سراسر منفی است. ستون‌های دیگر نزدیک صفرند، جز برتری بزرگ بر گام تصادفی. گام تصادفی برای نرخ‌های رشد پرنوسان رقیب ضعیفی است و شکست دادنش دستاورد مهمی نیست.
+\end{itemize}
+\end{figreadbox}
+\jfig{13_model_fit}{مشاهده، پیش‌بینی درون‌نمونه و پیش‌بینی خارج از نمونه}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} هر پنل یک متغیر؛ خط تیره داده، سبز پیش‌بینی یک‌گام درون‌نمونه، قرمز پیش‌بینی خارج از نمونه در ناحیهٔ سایه‌دار.
+  \item \textbf{چه ببینید:} قرمز در جهش‌ها چقدر عقب می‌افتد؛ پیش‌بینی یک‌گام معمولاً هموارتر از داده است و این خطا نیست.
+  \item \textbf{عنوان پنل‌ها:} همبستگی خارج از نمونه برای تورم $0.59$، پایه $0.13$، تولید $0.31$ و پول حقیقی $0.12$. مدل در رشد پایه و پول حقیقی توان پیش‌بینی ناچیزی دارد.
+\end{itemize}
+\end{figreadbox}
+\jfig{33_forecasts_before_after}{نسبت خطای مدل پایه به بهترین رقیب، پیش و پس از ۱۳۹۷}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{خواندن:} نسبت کمتر از $1$ یعنی مدل از \emph{بهترین} رقیب همان خانه هم بهتر است.
+  \item \textbf{تورم:} پیش و پس از ۱۳۹۷ در $h=1$ برابر $0.97$ و $0.99$ و در $h=4$ برابر $0.97$ و $0.96$.
+  \item \textbf{ضعف:} رشد پایه در $h=1$ برابر $1.20$ و $1.12$؛ رشد تولید پس از ۱۳۹۷ برابر $1.15$.
+  \item \textbf{نکته:} بهترین رقیب پس از دیدن نتایج انتخاب شده، پس این معیاری سخت‌گیرانه‌تر از مقایسه با یک رقیب ثابت است.
+\end{itemize}
+\end{figreadbox}
+\jfig{32_parameter_stability_1}{برآورد بازگشتی پارامترها (بخش اول)}
+\jfig{32_parameter_stability_2}{برآورد بازگشتی پارامترها (بخش دوم)}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} محور افقی فصل پایان پنجره (از $80$ تا $136$)، خط مد پسین هر پنجره، نوار سبز بازهٔ $90\%$ برآورد کل نمونه.
+  \item \textbf{تغییرات مهم:} $\chi_p$ از $0.57$ به $0.45$؛ $\xi_p$ از $0.68$ به $0.72$؛ عادت از $0.21$ به $0.57$ (جهش حوالی $t=116$، تقریباً ۱۳۹۹).
+  \item \textbf{قاعدهٔ پول:} $\rho_\mu$ از $0.69$ به $0.77$؛ $\phi_\pi$ از $1.44$ به $1.11$؛ همراهی $\psi_{am}$ از $0.93$ به $0.62$ (افت حوالی $t=120$، تقریباً ۱۴۰۰).
+  \item \textbf{معنا:} علامت همراهی پایدار است، ولی \emph{اندازه‌اش} نه. ادعای ثبات ساختاری کامل نکنید. بیرون بودن مقادیر اولیه از نوار کل نمونه هم عادی است، چون نوار عدم‌قطعیت همان پنجره نیست.
+\end{itemize}
+\end{figreadbox}
+
+% ==============================================================================
+\clearpage
+\section{اگر داور این سوال را پرسید چه بگویم؟ (بانک دفاع جزوه ۵)}
+\label{sec:defense_j5}
+% ==============================================================================
+
+\begin{defensebox}[پرسش داور ۱ — چرا هنوز ۶ گشتاور بیرون از بازهٔ $90\%$ است؟]
+\textbf{\color{BurgundyDef}سوال داور:} آیا بیرون ماندن ۶ گشتاور از ۱۸ نشانهٔ تصریح نادرست مدل نیست؟
+\tcblower
+\textbf{پاسخ استاندارد:} نشانهٔ کاستی هست و باید گفت کجا. شش مورد: $\mathrm{SD}(\Delta m)$، $\mathrm{ACF}_1(\Delta y)$، سه گشتاور $\mathrm{ACF}_4$ (تورم، رشد تولید، پول حقیقی) و $\mathrm{Corr}(\Delta y,\Delta m)$. در مقابل، نوسان و تداوم فصل‌به‌فصل تورم و پایه و همبستگی تورم با سه متغیر دیگر درون بازه‌اند. خطای فصلی \lr{B1} فقط \emph{بخشی} از مشکل را حل می‌کند: $\mathrm{SD}(\Delta m)$ و $\mathrm{ACF}_4(\Delta y)$ وارد بازه می‌شوند، ولی $\mathrm{ACF}_4$ تورم و پول حقیقی همچنان بیرون می‌مانند و دو گشتاور دیگر خارج می‌شوند. پس نمی‌توان همهٔ شکست‌ها را گردن فصل‌مندی انداخت.
+\end{defensebox}
+\begin{defensebox}[پرسش داور ۲ — چرا پس از دیدن فصل‌مندی متحرک، داده را دوباره تعدیل نکردید؟]
+\textbf{\color{BurgundyDef}سوال داور:} چرا سری‌ها را با روشی که فصل متغیر را می‌پذیرد تعدیل نکردید و مدل را از نو برآورد نکردید؟
+\tcblower
+\textbf{پاسخ استاندارد:} تعدیل مدل پایه (برای تورم، پایه و پول حقیقی) حذف اثر ثابت فصل از سطح لگاریتمی همراه با روند خطی روی کل نمونه بوده است. تولید از منبع، تعدیل‌شده آمده است. این روش فقط الگوی فصلی \emph{ثابت} را برمی‌دارد. به‌جای عوض کردن داده، فصل‌مندی را \emph{درون مدل} (مشخصهٔ \lr{B1}) آزمودیم و اثرش را بر نتایج گزارش کردیم. تعدیل مجدد سری‌ها با روشی مانند \lr{X-13ARIMA-SEATS} و برآورد دوباره، گام طبیعی بعدی و یک محدودیت فعلی است.
+\end{defensebox}
+\begin{defensebox}[پرسش داور ۳ — آیا در ارزیابی خارج از نمونه هیچ نشت اطلاعاتی نیست؟]
+\textbf{\color{BurgundyDef}سوال داور:} بسیاری از مقالات داده را یک بار روی کل نمونه میانگین‌زدایی می‌کنند. شما چه کردید؟
+\tcblower
+\textbf{پاسخ استاندارد:} میانگین‌ها و برآوردها بازگشتی‌اند: در هر مبدأ فقط از داده تا همان فصل استفاده شده است (مد پسین \lr{DSGE} هر چهار فصل و رقبا هر فصل). اما ادعای «صفر نشت» درست نیست. تعدیل فصلی روی کل نمونه انجام شده، مقادیر وضعیت پایدار کالیبره‌شده (مانند تورم روند) از کل نمونه می‌آیند و داده‌ها نسخهٔ نهایی‌اند. عبارت درست، همان عبارت مقاله است: \textbf{شبه‌زمان‌واقعی} (\lr{pseudo-real-time}).
+\end{defensebox}
+\begin{defensebox}[پرسش داور ۴ — چرا در جدول \lr{A4} پیوست، در افق $h=4$ خطای مدل \lr{MA(1)} دقیقاً برابر مدل \lr{Mean} شده است؟]
+\textbf{\color{BurgundyDef}سوال داور:} در جدول زیرنمونه‌های پیوست برای افق $h=4$، عدد \lr{RMSE} ستون \lr{MA(1)} با ستون \lr{Mean} تا سه رقم اعشار یکسان است ($3.004$ و $5.752$)؛ آیا اشتباه کدنویسی رخ داده است؟
+\tcblower
+\textbf{پاسخ استاندارد:} خیر، این یک ویژگی ریاضی دقیق فرآیندهای میانگین متحرک مرتبه اول است! در مدل $y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1}$، حافظه شوک $\varepsilon_t$ دقیقاً فقط \textbf{یک فصل} است. بنابراین پیش‌بینی بهینه یک فصل جلوتر برابر $\mu + \theta\varepsilon_t$ است (که در $h=1$ با میانگین فرق دارد: $4.812$ در برابر $5.670$)، اما برای هر افق $h \ge 2$ (از جمله $h=4$) داریم $\mathbb{E}_t[\varepsilon_{t+4}] = \mathbb{E}_t[\varepsilon_{t+3}] = 0$ و پیش‌بینی بهینه \lr{MA(1)} دقیقاً برابر میانگین بازگشتی $\hat{\mu}_{1:t}$ می‌شود. یکسان بودن این دو ستون در $h=4$ با نظریه سازگار است و خطای کدنویسی نیست.
+\end{defensebox}
+\begin{defensebox}[پرسش داور ۵ — چرا سهم شوک فناوری ($z$) در \lr{FEVD} تقریباً صفر است؟]
+\textbf{\color{BurgundyDef}سوال داور:} در الگوهای کلاسیک، فناوری محرک مهم تولید است؛ چرا سهم آن در مدل شما عملاً صفر است؟
+\tcblower
+\textbf{پاسخ استاندارد:} این بیشتر \textbf{نتیجهٔ کالیبراسیون است تا یک یافته}. انحراف معیار نوآوری فناوری $\sigma_z=0.003$ و پایداری آن $\rho_z=0.80$ \emph{کالیبره} شده‌اند و از داده برآورد نشده‌اند. افزون بر آن، داده‌ای از ساعات کار و سرمایه نداریم که عرضه را از تقاضا بهتر جدا کند. پس از این جدول نباید نتیجه گرفت که «فناوری در اقتصاد ایران اهمیتی ندارد».
+\end{defensebox}
+\begin{defensebox}[پرسش داور ۶ — سهم فشار هزینه در تورم بالای $90\%$ است؛ مگر تورم ایران پولی نیست؟]
+\textbf{\color{BurgundyDef}سوال داور:} شوک سیاست پولی فقط از $1\%$ تا $4.7\%$ سهم دارد. آیا این انکار ماهیت پولی تورم ایران نیست؟
+\tcblower
+\textbf{پاسخ استاندارد:} خیر، و سه نکته باید گفته شود. یک: \lr{FEVD} فقط \textbf{نوسان حول روند} را تجزیه می‌کند. تورم روند (حدود $24.3\%$ در سال) کالیبره شده و مدل \emph{سطح} آن را توضیح نمی‌دهد. حتی رشد پایه‌ای که مسیر رشد متوازن مدل می‌طلبد ($28.5\%$) با میانگین داده ($24.1\%$) یکی نیست. دو: ستون «فشار هزینه» همراهی پولی القاشده را هم در خود دارد، پس «غیرپولی» خالص نیست. سه: شوک «سیاست پولی» فقط بخش \emph{برون‌زای مستقل} رشد پایه است و همهٔ نقش پول را نشان نمی‌دهد.
+\end{defensebox}
+\begin{defensebox}[پرسش داور ۷ — مشخصهٔ فصلی \lr{B1} چگالی داده بالاتری دارد؛ چرا مدل پایه نیست؟]
+\textbf{\color{BurgundyDef}سوال داور:} اگر داده‌ها \lr{B1} را ترجیح می‌دهند، چرا نتایج اصلی را با مدلی گزارش می‌کنید که داده کمتر می‌پسندد؟
+\tcblower
+\textbf{پاسخ استاندارد:} صریح بگویید: داده‌ها \lr{B1} را ترجیح می‌دهند (لگاریتم \lr{MDD} برابر $999.3$ در برابر $993.5$). \lr{B1} پس از عارضه‌یابی فصلی و برای آزمودن حساسیت ساخته شده است. نسبت‌های انجماد کامل علامتشان را حفظ می‌کنند و حداکثر $0.03$ جابه‌جا می‌شوند، اما \textbf{یک حکم عوض می‌شود}: در تعلیق واکنش تورمی با همراهی، نسبت شوک گذرا از $1.01$ به $0.91$ می‌رود. این را پنهان نکنید. مقاله هم آن را گزارش کرده است.
+\end{defensebox}
+
+% ==============================================================================
+\section{منابع مرجع کلیدی جزوه پنجم}
+\label{sec:refs_j5}
+% ==============================================================================
+
+\begin{latin}
+\footnotesize
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item Atkeson, A., \& Ohanian, L. E. (2001). Are Phillips curves useful for forecasting inflation? \textit{Federal Reserve Bank of Minneapolis Quarterly Review}, 25(1), 2--11.
+  \item Diebold, F. X., \& Mariano, R. S. (1995). Comparing predictive accuracy. \textit{Journal of Business \& Economic Statistics}, 13(3), 253--263.
+  \item Gelman, A., Meng, X.-L., \& Stern, H. (1996). Posterior predictive assessment of model fitness via realized discrepancies. \textit{Statistica Sinica}, 6(4), 733--760.
+  \item Harvey, A. C. (1989). \textit{Forecasting, Structural Time Series Models and the Kalman Filter}. Cambridge University Press, Cambridge.
+  \item Harvey, D., Leybourne, S., \& Newbold, P. (1997). Testing the equality of prediction mean squared errors. \textit{International Journal of Forecasting}, 13(2), 281--291.
+  \item Newey, W. K., \& West, K. D. (1987). A simple, positive semi-definite, heteroskedasticity and autocorrelation consistent covariance matrix. \textit{Econometrica}, 55(3), 703--708.
+  \item Smets, F., \& Wouters, R. (2007). Shocks and frictions in US business cycles: A Bayesian DSGE approach. \textit{American Economic Review}, 97(3), 586--606.
+\end{itemize}
+\end{latin}
+
+\end{document}

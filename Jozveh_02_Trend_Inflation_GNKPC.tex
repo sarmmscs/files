@@ -1,0 +1,827 @@
+% !TEX program = xelatex
+% ==============================================================================
+% مجموعه جزوه‌های تسلط بر پژوهش و آمادگی دفاع — جزوه ۲ از ۶ (نسخه اصلاح‌شده)
+% عنوان: تورم روندی بالا و منحنی فیلیپس نیوکنزیان تعمیم‌یافته (GNKPC عسکری)
+% کامپایلر مورد نیاز: XeLaTeX (دو بار متوالی برای تکمیل فهرست مطالب و ارجاعات)
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- تنظیمات حاشیه و صفحه (عرض متن دقیقاً 16.8cm) ---
+\usepackage[top=2.5cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=40pt, headsep=10pt]{geometry}
+
+% --- بسته‌های ریاضی، گرافیک، رنگ و جدول ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table,dvipsnames,svgnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, backgrounds, fit, calc}
+\usepackage[skins,breakable]{tcolorbox}
+
+% --- پالت رنگی اختصاصی آکادمیک (یکپارچه با جزوه ۱) ---
+\definecolor{NavyPrimary}{HTML}{16324F}   % سرمه‌ای عمیق
+\definecolor{NavySoft}{HTML}{EFF4F8}      % سرمه‌ای روشن
+\definecolor{TealAccent}{HTML}{156B63}    % سبز زمردی تیره (شهود اقتصادی)
+\definecolor{TealSoft}{HTML}{ECF7F6}      % سبز روشن
+\definecolor{AmberWarm}{HTML}{B45309}     % کهربایی گرم (مثال عددی و هشدار)
+\definecolor{AmberSoft}{HTML}{FEF7EC}     % کهربایی روشن
+\definecolor{BurgundyDef}{HTML}{7F1D1D}   % زرشکی رسمی (پرسش و پاسخ داور)
+\definecolor{BurgundySoft}{HTML}{FDF2F2}  % زرشکی روشن
+\definecolor{SlateMuted}{HTML}{475569}    % خاکستری متین
+\definecolor{RowStripe}{HTML}{F7FAFC}     % رنگ سطرهای یک‌درمیان
+
+% --- هایپرلینک‌ها ---
+\usepackage[colorlinks=true,
+            linkcolor=NavyPrimary,
+            citecolor=TealAccent,
+            urlcolor=NavyPrimary,
+            bookmarksnumbered=true]{hyperref}
+
+% --- بارگذاری xepersian (حتماً آخرین بسته) ---
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{IRNazanin}
+\setlatintextfont[Scale=0.90]{Times New Roman}
+\setdigitfont{IRNazanin}
+
+% --- فاصله خطوط و پاراگراف‌ها ---
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% --- طراحی تیترهای بخش‌ها و زیربخش‌ها ---
+\titleformat{\section}
+  {\Large\bfseries\color{NavyPrimary}}
+  {\colorbox{NavyPrimary}{\textcolor{white}{\;\thesection\;}}}
+  {0.6em}
+  {}
+  [\vspace{-4pt}\textcolor{NavyPrimary!40}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{TealAccent}}
+  {\thesubsection}
+  {0.5em}
+  {}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{NavyPrimary}}
+  {\thesubsubsection}
+  {0.4em}
+  {}
+
+% --- سربرگ و پاورقی حرفه‌ای ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyPrimary!60}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{SlateMuted!40}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\textbf{جزوه ۲ از ۶:} تورم روندی بالا و \lr{GNKPC} عسکری}
+\fancyhead[L]{\footnotesize\color{NavyPrimary}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{SlateMuted} صفحه \textbf{\thepage}}
+\fancyfoot[L]{\footnotesize\color{SlateMuted}\lr{When Inflation Never Left — Study Guide}}
+\fancyfoot[R]{\footnotesize\color{SlateMuted}مجموعه تسلط بر پژوهش و آمادگی دفاع}
+
+% --- جعبه‌های رنگی تمام‌عرض و کاملاً ضدبیرون‌زدگی ---
+\tcbset{
+  commonbox/.style={
+    enhanced,
+    breakable,
+    width=\textwidth,
+    arc=3pt,
+    boxrule=0.7pt,
+    rightrule=4.2pt,
+    titlerule=0pt,
+    top=7pt, bottom=7pt, left=10pt, right=10pt,
+    toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt, righttitle=10pt,
+    before skip=10pt, after skip=10pt,
+    fonttitle=\bfseries\normalsize,
+    coltitle=white
+  }
+}
+
+\newtcolorbox{intuitionbox}[1][شهود اقتصادی به زبان ساده]{
+  commonbox,
+  colback=TealSoft,
+  colframe=TealAccent,
+  colbacktitle=TealAccent,
+  title={#1}
+}
+
+\newtcolorbox{mechbox}[1][سازوکار ساختاری و محاسبه عددی]{
+  commonbox,
+  colback=NavySoft,
+  colframe=NavyPrimary,
+  colbacktitle=NavyPrimary,
+  title={#1}
+}
+
+\newtcolorbox{examplebox}[1][مثال عددی و عملیاتی از پروژه خودمان]{
+  commonbox,
+  colback=AmberSoft,
+  colframe=AmberWarm,
+  colbacktitle=AmberWarm,
+  title={#1}
+}
+
+\newtcolorbox{defensebox}[1][پرسش احتمالی داور و پاسخ استاندارد دفاع]{
+  commonbox,
+  colback=BurgundySoft,
+  colframe=BurgundyDef,
+  colbacktitle=BurgundyDef,
+  segmentation style={draw=BurgundyDef!55, dashed, line width=0.7pt},
+  title={#1}
+}
+
+\newtcolorbox{checkpointbox}[1][جمع‌بندی طلایی این بخش]{
+  enhanced, breakable,
+  width=\textwidth,
+  colback=RowStripe,
+  colframe=NavyPrimary!55,
+  colbacktitle=NavyPrimary!15,
+  coltitle=NavyPrimary,
+  boxrule=0.7pt,
+  rightrule=3.5pt,
+  arc=3pt,
+  top=6pt, bottom=6pt, left=10pt, right=10pt,
+  toptitle=4pt, bottomtitle=4pt, lefttitle=10pt, righttitle=10pt,
+  before skip=8pt, after skip=10pt,
+  fonttitle=\bfseries\small,
+  title={#1}
+}
+
+% --- شکل‌ها: فایل‌ها را در پوشه figures کنار همین فایل بگذارید ---
+\newtcolorbox{figreadbox}[1][چگونه این شکل را بخوانیم]{
+	commonbox,
+	colback=white,
+	colframe=NavyPrimary!75,
+	colbacktitle=NavyPrimary!75,
+	title={#1}
+}
+\newcommand{\jfig}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{figures/#1.pdf}%
+		{\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/#1.pdf}}%
+		{\fbox{\parbox[c][3.5cm][c]{0.9\textwidth}{\centering محل شکل:\\ \lr{\texttt{\detokenize{figures/#1.pdf}}}}}}
+		\caption{#2}
+		\label{fig:#1}
+	\end{figure}%
+}
+
+\newcommand{\var}[1]{\textcolor{NavyPrimary}{\lr{\texttt{#1}}}}
+
+% ==============================================================================
+\begin{document}
+% ==============================================================================
+
+% ==============================================================================
+% صفحه جلد اختصاصی
+% ==============================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[NavyPrimary] (current page.north east) rectangle ([xshift=-1.4cm]current page.south east);
+  \fill[TealAccent] ([xshift=-1.4cm]current page.north east) rectangle ([xshift=-1.65cm]current page.south east);
+  \fill[NavySoft] ([xshift=-1.65cm]current page.north east) rectangle ([yshift=-4.3cm]current page.north west);
+\end{tikzpicture}
+
+\vspace*{0.6cm}
+\begin{flushright}
+  {\small\bfseries\color{TealAccent} مجموعه جزوه‌های تخصصی تسلط بر پژوهش و آمادگی دفاع (۶ جلد)}\\[0.3cm]
+  \colorbox{NavyPrimary}{\textcolor{white}{\bfseries\normalsize\quad جزوه دوم از شش جزوه \quad}}\\[1.3cm]
+
+  {\Huge\bfseries\color{NavyPrimary} تورم روندی بالا و منحنی فیلیپس}\\[0.35cm]
+  {\Huge\bfseries\color{NavyPrimary} نیوکنزیان تعمیم‌یافته (\lr{GNKPC})}\\[0.8cm]
+
+  {\large\color{SlateMuted} کالبدشکافی قیمت‌گذاری کالو، شاخص‌بندی ناقص، پراکندگی قیمت و مثال‌های عملیاتی از:}\\[0.25cm]
+  {\large\bfseries\color{TealAccent}\lr{When Inflation Never Left: Looking Through Cost-Push Shocks under Monetary-Base Rules}}
+\end{flushright}
+
+\vspace{1.0cm}
+
+\begin{tcolorbox}[
+  enhanced,
+  width=\textwidth,
+  colback=white,
+  colframe=NavyPrimary!70,
+  boxrule=0.9pt,
+  rightrule=5pt,
+  arc=4pt,
+  top=10pt, bottom=10pt, left=14pt, right=14pt
+]
+\textbf{\color{NavyPrimary}آنچه پس از مطالعه این جزوه به‌طور کامل بر آن مسلط خواهید شد:}
+\begin{enumerate}[leftmargin=*, itemsep=4pt]
+  \item چرا \textbf{منحنی فیلیپس استاندارد (\lr{NKPC})} در اقتصادهای با تورم ۲۴ درصدی مثل ایران دچار سوگیری پنهان است و چطور فرض شاخص‌بندی کامل ($\chi_p=1$) در \lr{V2} چسبندگی قیمت را به‌طور مصنوعی به ۵٫۵ فصل می‌رساند.
+  \item شهود عملیاتی قیمت‌گذاری بنگاه ایرانی در تورم ۲۴٫۲۵٪: \textbf{فرسایش قیمت نسبی}، انفجار تقاضای بنگاهِ عقب‌مانده، و رفتار \textbf{پیش‌دستانه (\lr{Front-Loading})} هنگام تعدیل قیمت.
+  \item آشنایی خط‌به‌خط و عددی با \textbf{هر ۷ کمیت مشتق‌شده \lr{GNKPC}} در مدل پایه خودتان ($\omega, \theta_1, \theta_2, \tilde{\beta}\bar{\Pi}^\omega = 1/011, \kappa_p = 0/040, \kappa_\psi, \gamma_s$) و معنای دو متغیر جدید $\tilde{\psi}_t$ و $s_{p,t}$.
+  \item فهم اینکه تورم روندی بالا \textbf{حکم تعلیق سیاست} را چگونه جابه‌جا می‌کند، و چرا این به معنی برتری یک ابزار بر دیگری نیست.
+  \item رمزگشایی از \textbf{مرز وجود وضعیت پایدار ($\theta_2 < 1$)}، همبستگی مثبت پسین $(\xi_p, \chi_p)$ ($r=+0/67$) و دلیل جهش جریمه اطلاعاتی تا بیش از $+3000\%$ در حساسیت تک‌متغیره.
+\end{enumerate}
+\end{tcolorbox}
+
+\vfill
+
+\begin{center}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{>{\bfseries\color{NavyPrimary}}r l >{\bfseries\color{NavyPrimary}}r l}
+\toprule
+تورم روندی ایران: & $\bar{\Pi} = 1/0558085$ ($24/25\%$ سالانه) & ضریب شاخص‌بندی روند: & $\chi_p = 0/4405$ (مد)؛ $0/474$ (میانگین) \\
+چسبندگی کالو (\lr{V3}): & $\xi_p = 0/7184$ (ماندگاری $\approx 3/6$ فصل) & ضریب انتظارات \lr{GNKPC}: & $\tilde{\beta}\bar{\Pi}^\omega = 1/0110 > 1$ \\
+منابع محوری این جزوه: & \multicolumn{3}{l}{\lr{Calvo (1983), Erceg et al. (2000), Ascari (2004), Cogley \& Sbordone (2008),}} \\
+ & \multicolumn{3}{l}{\lr{Ascari \& Ropele (2009), Ascari \& Sbordone (2014), Costain et al. (2022)}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{center}
+\end{titlepage}
+
+% ==============================================================================
+% صفحه ۲: فهرست مطالب
+% ==============================================================================
+\newpage
+\setcounter{page}{2}
+\tableofcontents
+\vspace{1cm}
+
+\begin{checkpointbox}[جایگاه جزوه دوم در استدلال اصلی مقاله شما]
+اگر بپرسند \textbf{«\lr{GNKPC} چه چیزی به مقاله اضافه کرد؟»}، پاسخ دقیق این است: تورم روندی $24/25\%$ را از بخش تقاضای پول به \textbf{قیمت‌گذاری بنگاه‌ها} هم آورد. بهبود برازش نسبت به \lr{V2} ناچیز است (کمتر از یک واحد \lr{MDD}) و داده درباره $\chi_p$ تقریباً چیزی نمی‌گوید. ارزش \lr{GNKPC} در این است که فرض «شاخص‌بندی کامل» را تحمیل نمی‌کند و اجازه می‌دهد حساسیت نتایج سیاستی به قیمت‌گذاری دیده شود.
+\end{checkpointbox}
+
+\clearpage
+
+% ==============================================================================
+\section{از قیمت‌گذاری کالو تا خطای پنهان مدل‌های تورم صفر در اقتصاد ایران}
+\label{sec:calvo_problem}
+% ==============================================================================
+
+برای آنکه بفهمیم \lr{Ascari (2004)} و \lr{Ascari \& Sbordone (2014)} دقیقاً چه ایرادی به منحنی فیلیپس نیوکنزیان استاندارد (\lr{NKPC}) گرفتند، باید برای چند دقیقه خودمان را جای مدیر یک کارخانه یا تولیدکننده ایرانی بگذاریم که در بازار رقابت انحصاری فعالیت می‌کند.
+
+\subsection{سازوکار قیمت‌گذاری کالو (\texorpdfstring{\lr{Calvo, 1983}}{Calvo, 1983}) به زبان ساده}
+
+در دنیای واقعی، بنگاه‌ها هر روز و هر ساعت قیمت محصولاتشان را تغییر نمی‌دهند؛ تغییر لیست قیمت، چاپ کاتالوگ، مذاکره با پخش‌کنندگان، نگرانی از واکنش مشتریان و قیمت‌گذاری‌های دستوری و نظارتی هزینه دارد. \lr{Calvo (1983)} برای مدل‌سازی این واقعیت بدون درگیر شدن در حسابداری پیچیده سن قیمت‌ها، یک فرض هوشمندانه گذاشت:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item در هر فصل $t$، به هر بنگاه به‌طور تصادفی با احتمال \textbf{$1 - \xi_p$} اجازه (یا فرصت) داده می‌شود که قیمت خود را به‌طور بهینه و از نو تعیین کند ($P_t^*$ — \lr{Reset Price}).
+  \item با احتمال \textbf{$\xi_p$}، بنگاه در این فصل نمی‌تواند قیمت خود را به‌طور بهینه بازنگری کند و مجبور است از قیمت فصل قبل (یا یک قاعده شاخص‌بندی مکانیکی) پیروی کند.
+\end{itemize}
+
+بر اساس توزیع هندسی این فرآیند، \textbf{میانگین مدت زمانی که یک قیمت بهینه بدون بازنگری جدید باقی می‌ماند} برابر است با:
+\[
+  \text{میانگین ماندگاری قیمت (بر حسب فصل)} = \frac{1}{1 - \xi_p}.
+\]
+برای نمونه، در مدل \lr{V2} ما که $\xi_p = 0/8172$ برآورد شده بود، میانگین ماندگاری قیمت برابر $\frac{1}{1 - 0/8172} = \mathbf{5/47}$ فصل (یعنی حدود \textbf{۱۶٫۵ ماه}) می‌شد — رقمی که برای اقتصاد پرتورم ایران طولانی به نظر می‌رسد (این داوری شهودی است؛ داده خرد قیمت نداریم). اما در مدل نهایی \lr{V3} که شاخص‌بندی ناقص عسکری وارد شد، برآورد به $\xi_p = 0/7184$ کاهش یافت که میانگین ماندگاری قیمت را به \textbf{$\frac{1}{1 - 0/7184} = 3/55$ فصل} (حدود ۱۰٫۵ ماه) رساند. چرا؟ پاسخ در «قاعده شاخص‌بندی» نهفته است.
+
+\subsection{تله «شاخص‌بندی کامل به تورم روندی» (\texorpdfstring{$\chi_p = 1$}{chi\_p = 1}) در مدل‌های متعارف}
+
+در اکثر مقالات \lr{DSGE} (از جمله \lr{Smets \& Wouters, 2007} و نسخه میانی \lr{V2} خودمان)، برای آنکه معادلات ساده بمانند، پژوهشگران فرض می‌کنند آن دسته از بنگاه‌هایی که در فصل $t$ فرصت بهینه‌سازی ندارند (بخش $\xi_p$ از اقتصاد)، قیمت خود را به‌طور خودکار با این قاعده به‌روزرسانی می‌کنند:
+\[
+  P_t(j) = P_{t-1}(j) \cdot \Pi_{t-1}^{\iota_p} \cdot \bar{\Pi}^{\,1 - \iota_p}
+  \qquad (\text{حالت خاص } \chi_p = 1).
+\]
+نگاه کنید چه اتفاق پنهانی در وضعیت پایدار ($\Pi_{t-1} = \bar{\Pi}$) می‌افتد! وقتی نرخ تورم برابر تورم روندی باشد، داریم:
+\[
+  \Pi_{t-1}^{\iota_p} \cdot \bar{\Pi}^{\,1 - \iota_p} = \bar{\Pi}^{\iota_p + 1 - \iota_p} = \bar{\Pi}^{\,1} = \bar{\Pi}.
+\]
+یعنی فرض کرده‌ایم \textbf{حتی بنگاه‌هایی که اجازه تغییر قیمت ندارند، در وضعیت پایدار ۱۰۰ درصد به‌اندازه تورم ۲۴٫۲۵ درصدی قیمت خود را هر فصل بالا می‌برند!} در چنین دنیای تخیلی، قیمت نسبی هیچ بنگاهی هرگز در اثر تورم ۲۴ درصدی فرسوده نمی‌شود، تمام بنگاه‌ها در وضعیت پایدار دقیقاً یک قیمت یکسان دارند، و تورم روندی ۲۴ درصدی از منحنی فیلیپس \textbf{کاملاً حذف می‌شود} — انگار که تورم روندی ایران صفر است!
+
+\begin{examplebox}[مثال عملیاتی ۱: سرنوشت سه کارخانه ایرانی طی یک سال در تورم ۲۴٫۲۵٪]
+فرض کنید در ابتدای سال، سطح عمومی قیمت‌ها در اقتصاد ایران برابر $100$ است و نرخ تورم روندی دقیقاً برابر میانگین نمونه ما یعنی \textbf{$24/25\%$ در سال} ($5/58085\%$ در هر فصل؛ $\bar{\Pi} = 1/0558085$) است. سه کارخانه تولیدکننده لوازم خانگی (الف، ب و ج) امروز قیمت بهینه خود را روی \textbf{$100$ هزار تومان} تنظیم می‌کنند و به مدت \textbf{۴ فصل (یک سال)} — که بسیار نزدیک به میانگین ماندگاری برآوردی مدل ما ($3/55$ فصل) است — فرصت بهینه‌سازی مجدد پیدا نمی‌کنند. کشش جانشینی تقاضا در مدل ما $\varepsilon_p = \frac{1+\theta_p}{\theta_p} = 6$ است (یعنی اگر قیمت نسبی کارخانه $10\%$ ارزان‌تر از بازار شود، تقاضا برای کالایش حدود $(0/9)^{-6} \approx 1/88$ برابر می‌شود!).
+
+در پایان سال (پس از ۴ فصل)، سطح عمومی قیمت‌ها در بازار به $100 \times (1/0558085)^4 = \mathbf{124/25}$ هزار تومان رسیده است. حالا ببینید چه بر سر قیمت و فروش این سه کارخانه می‌آید:
+
+\begin{enumerate}[leftmargin=*, itemsep=4pt]
+  \item \textbf{کارخانه الف — دنیای تخیلی \lr{V2} (شاخص‌بندی کامل $\chi_p = 1$):}
+  قیمتش هر فصل خودکار $5/58\%$ بالا می‌رود و پایان سال دقیقاً برابر \textbf{$124/25$} است. قیمت نسبی او $124/25 \div 124/25 = \mathbf{1/000}$ است. نه ذره‌ای از سودش آب رفته و نه هجوم غیرعادی مشتری دارد. برای این کارخانه، تورم ۲٪ سوئیس با تورم ۲۴٫۲۵٪ ایران هیچ فرقی در قیمت‌گذاری ندارد!
+
+  \item \textbf{کارخانه ب — دنیای بدون شاخص‌بندی ($\chi_p = 0,\; \iota_p = 0$):}
+  قیمتش روی همان \textbf{$100$} قفل مانده است. در پایان سال، قیمت نسبی حقیقی او به $100 \div 124/25 = \mathbf{0/8048}$ سقوط کرده (نزدیک به ۲۰٪ ارزان‌تر از بازار!). با کشش تقاضای $\varepsilon_p = 6$، تقاضای مشتریان برای کالای او به $(0/8048)^{-6} = \mathbf{3/69}$ \textbf{برابر حالت عادی منفجر می‌شود!} از آن بدتر، چون حاشیه سود اولیه فقط ۲۰٪ بود ($\theta_p = 0/20$، یعنی هزینه نهایی در ابتدای سال $83/3$ بود و حالا با تورم بازار به $83/3 \times 1/2425 = \mathbf{103/5}$ رسیده)، این کارخانه مجبور است ۳٫۷ برابر ظرفیت عادی تولید کند و روی هر واحد کالا \textbf{ضرر خالص} بدهد ($100 < 103/5$)!
+
+  \item \textbf{کارخانه ج — دنیای واقعی مدل پایه ما \lr{V3} ($\chi_p = 0/4405,\; \iota_p = 0/169$):}
+  در مدل پایه ما، سهم شاخص‌بندی‌نشده برابر $\omega = (1-0/4405)(1-0/169) = 0/4649$ است؛ پس بنگاه‌های غیربهینه‌ساز در هر فصل تنها $53/51\%$ از تورم روندی را مکانیکی تعدیل می‌کنند ($(1/0558)^{0/5351} = 1/0295$ در فصل؛ معادل $12/3\%$ در سال). پایان سال قیمت کارخانه ج به \textbf{$112/33$} می‌رسد (در برابر قیمت بازار $124/25$). قیمت نسبی او به \textbf{$0/9041$} کاهش می‌یابد و تقاضایش \textbf{$(0/9041)^{-6} = 1/83$ برابر} می‌شود. هزینه نهایی‌اش به $103/5$ رسیده و حاشیه سودش از ۲۰٪ به زیر ۸٫۵٪ آب رفته است!
+\end{enumerate}
+
+\textbf{نتیجه کلیدی مثال:} مدیر کارخانه ج (بنگاه واقعی در مدل \lr{V3} ما) باهوش است و می‌داند اگر امروز فرصت تغییر قیمت به دست آورده، ممکن است ۳ تا ۴ فصل دیگر دستش بسته باشد و تورم ۲۴ درصدی قیمت او را از زیر پایش خالی کند. پس چه می‌کند؟ دو واکنش کاملاً عقلایی نشان می‌دهد:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{قیمت‌گذاری پیش‌دستانه (\lr{Front-Loading}):} همین امروز قیمت خود را بالاتر از حاشیه سود عادی می‌گذارد تا فرسایش ماه‌های آینده را پیش‌خور کند؛
+  \item \textbf{حساسیت شدید به آینده (تورم و تقاضای آتی):} چون بیشترین فروش و بیشترین خطر ضررش در فصل‌های سوم و چهارمِ قفل‌بودن قیمت رخ می‌دهد، وزنِ \textbf{انتظارات آینده} در تصمیم قیمت‌گذاری‌اش به‌شدت بالا می‌رود و وزنِ هزینه نهایی امروز (شیب منحنی فیلیپس $\kappa_p$) به‌شدت کم می‌شود!
+\end{itemize}
+\end{examplebox}
+
+% ==============================================================================
+\section{کالبدشکافی کامل \texorpdfstring{\lr{GNKPC}}{GNKPC} عسکری و سبوردونه در مدل پایه (\texorpdfstring{\lr{V3}}{V3})}
+\label{sec:gnkpc_anatomy}
+% ==============================================================================
+
+برای ترجمه دقیق همان مثال کارخانه ج به زبان ریاضی، دقیقاً همان قاعده شاخص‌بندی ناقصِ \lr{Ascari \& Sbordone (2014)} و \lr{Cogley \& Sbordone (2008)} را وارد کردیم:
+\begin{equation}
+  \Gamma_{p,t} = \Pi_{t-1}^{\iota_p}\,\bar{\Pi}^{\,\chi_p(1-\iota_p)},
+  \qquad \iota_p \in [0,1), \quad \chi_p \in [0,1].
+  \label{eq:idx_j2}
+\end{equation}
+این معادله دو پارامتر کاملاً متمایز دارد که در جلسه دفاع هرگز نباید آن‌ها را با هم اشتباه بگیرید:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{$\iota_p$ (شاخص‌بندی به تورم دوره قبل $\Pi_{t-1}$):} نشان می‌دهد بنگاه چقدر به «نوسان تورم فصل گذشته» واکنش مکانیکی نشان می‌دهد. در مدل پایه ما برآورد آن کوچک است ($\iota_p = 0/169$ در مد)؛ یعنی بنگاه‌های ایرانی بخش عمده تعدیل خود را به‌صورت آینده‌نگر انجام می‌دهند نه گذشته‌نگر.
+  \item \textbf{$\chi_p$ (شاخص‌بندی به تورم روندی $\bar{\Pi}$):} نشان می‌دهد از بخشِ باقی‌مانده ($1-\iota_p$)، چه کسری به‌طور خودکار با تورم بلندمدت ۲۴٫۲۵٪ همگام می‌شود. اگر $\chi_p = 1$ باشد، به مدل \lr{V2} (شاخص‌بندی کامل) برمی‌گردیم؛ اگر $\chi_p = 0$ باشد، هیچ شاخص‌بندی روندی وجود ندارد؛ و اگر $0 < \chi_p < 1$ باشد، \textbf{شاخص‌بندی ناقص به تورم روندی} داریم.
+\end{itemize}
+
+\subsection{گوه شاخص‌بندی‌نشده (\texorpdfstring{$\omega$}{omega}) و محاسبه عددی ۷ کمیت مشتق‌شده مدل پایه ما}
+
+قلب تپنده کل \lr{GNKPC} یک عدد واحد به نام \textbf{گوه شاخص‌بندی‌نشده تورم روندی ($\omega$)} است:
+\[
+  \omega \equiv (1 - \chi_p)(1 - \iota_p) \ge 0.
+\]
+در وضعیت پایدار، نسبت تعدیل مکانیکی بنگاه غیربهینه‌ساز به تورم واقعی بازار دقیقاً برابر $\bar{\Gamma}_p / \bar{\Pi} = \bar{\Pi}^{-\omega}$ است. به عبارت ساده، $\omega$ نشان می‌دهد در هر فصل چه نسبتی از تورم روندی ۲۴٫۲۵٪ بدون جبران باقی می‌ماند و قیمت نسبی بنگاه‌ها را می‌ساید. اگر $\chi_p = 1$ باشد، $\omega = 0$ می‌شود و تمام اثرات عسکری ناپدید می‌گردند.
+
+\begin{mechbox}[مثال عملیاتی ۲: محاسبه گام‌به‌گام تمام ۷ عدد \lr{GNKPC} در مد پسین مدل پایه (\lr{V3})]
+بیایید با ماشین‌حساب، دقیقاً اعداد مد پسین مدل پایه خودمان را داخل فرمول‌ها بگذاریم تا ببینید تمام اعداد جدول‌های مقاله دقیقاً از کجا آمده‌اند:
+
+\textbf{ورودی‌های مدل پایه (\lr{V3 Mode}):}
+\begin{align*}
+  \bar{\Pi} &= 1/0558085 \;(\ln\bar{\Pi} = 0/054307), & \tilde{\beta} &= 0/98583, & \varepsilon_p &= 6, \\
+  \xi_p &= 0/7184, & \iota_p &= 0/1690, & \chi_p &= 0/4405.
+\end{align*}
+
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \textbf{گوه شاخص‌بندی‌نشده ($\omega$) و عامل فرسایش فصلی ($\bar{\Pi}^\omega$):}
+  \begin{align*}
+    \omega &= (1 - 0/4405)(1 - 0/1690) = 0/5595 \times 0/8310 = \mathbf{0/4649}, \\
+    \bar{\Pi}^\omega &= (1/0558085)^{0/4649} = \mathbf{1/0256}.
+  \end{align*}
+  \item \textbf{ضریب انتظارات تورمی در \lr{GNKPC} ($\tilde{\beta}\bar{\Pi}^\omega$):}
+  \[
+    \tilde{\beta}\bar{\Pi}^\omega = 0/98583 \times 1/02557 = \mathbf{1/0110} > 1 \quad \text{(عبور از مرز یک!)}.
+  \]
+  \item \textbf{اوزان بقای کالو تعدیل‌شده با تورم روندی ($\theta_1$ و $\theta_2$):}
+  \begin{align*}
+    \theta_1 &= \xi_p \bar{\Pi}^{\omega(\varepsilon_p - 1)} = 0/7184 \times (1/02557)^5 = \mathbf{0/8151}, \\
+    \theta_2 &= \xi_p \bar{\Pi}^{\omega \varepsilon_p} = 0/7184 \times (1/02557)^6 = \mathbf{0/8359} < 1 \quad \text{(شرط وجود \lr{BGP} برقرار است)}.
+  \end{align*}
+  \item \textbf{اوزان تنزیل‌شده درآمد و هزینه در مسئله بنگاه ($\alpha_1$ و $\alpha_2$):}
+  \[
+    \alpha_1 = \tilde{\beta}\theta_1 = 0/98583 \times 0/8151 = \mathbf{0/8035},
+    \qquad
+    \alpha_2 = \tilde{\beta}\theta_2 = 0/98583 \times 0/8359 = \mathbf{0/8241}.
+  \]
+  \item \textbf{شیب منحنی فیلیپس نسبت به هزینه نهایی ($\kappa_p$):}
+  \[
+    \kappa_p = \frac{(1 - \theta_1)(1 - \alpha_2)}{\theta_1}
+             = \frac{(1 - 0/8151)(1 - 0/8241)}{0/8151}
+             = \frac{0/1849 \times 0/1759}{0/8151} = \mathbf{0/0399}.
+  \]
+  \item \textbf{ضریب متغیر کمکی آینده‌نگر درآمدها ($\kappa_\psi$):}
+  \[
+    \kappa_\psi = \tilde{\beta}(1 - \theta_1)(\bar{\Pi}^\omega - 1)
+                = 0/98583 \times 0/1849 \times 0/02557 = \mathbf{0/0047}.
+  \]
+  \item \textbf{ضریب اثر تورم بر پراکندگی قیمت‌ها ($\gamma_s$):}
+  \[
+    \gamma_s = \varepsilon_p \frac{\theta_2 - \theta_1}{1 - \theta_1}
+             = 6 \times \frac{0/8359 - 0/8151}{0/1849} = \mathbf{0/676}.
+  \]
+\end{enumerate}
+\textbf{دقت کنید:} $\theta_1 = 0/815$ در \lr{V3} تقریباً همان $\xi_p = 0/817$ در \lr{V2} است. یعنی داده \textbf{وزن مؤثر ماندگاری} را خوب تعیین می‌کند، ولی تقسیم آن به «چسبندگی قیمت» و «اثر تورم روندی» به $\chi_p$ بستگی دارد که داده درباره‌اش کم‌اطلاع است. پس $0/718$ را «برآورد مدل پایه» بنامید، نه «چسبندگی واقعی اثبات‌شده».
+\end{mechbox}
+
+\subsection{سه معادله کلیدی \texorpdfstring{\lr{GNKPC}}{GNKPC} و شهود هر جزء آن‌ها}
+
+در مدل پایه نهایی ما، بلوک قیمت‌گذاری به‌جای یک معادله ساده، شامل \textbf{سه معادله درهم‌تنیده} است (به‌علاوه اصلاح تابع تولید):
+
+\begin{align}
+  \pi_t - \iota_p\pi_{t-1} &= \underbrace{\tilde{\beta}\bar{\Pi}^{\omega}}_{1/0110}\left(\mathbb{E}_t\pi_{t+1} - \iota_p\pi_t\right) + \underbrace{\kappa_p}_{0/0399}\,mc_t + \underbrace{\kappa_\psi}_{0/0047}\,\tilde{\psi}_t + \hat{a}_{t|t}, \label{eq:gnkpc_j2} \\
+  \tilde{\psi}_t &= \underbrace{\alpha_1}_{0/8035}\mathbb{E}_t\tilde{\psi}_{t+1} + (\varepsilon_p-1)\left(\mathbb{E}_t\pi_{t+1}-\iota_p\pi_t\right) \nonumber \\
+                 &\quad + \left(\mathbb{E}_t y_{t+1}-y_t\right) - \left(\widetilde{i}_t^R-\mathbb{E}_t\pi_{t+1}\right), \label{eq:psi_j2} \\
+  s_{p,t} &= \underbrace{\theta_2}_{0/8359} s_{p,t-1} + \underbrace{\gamma_s}_{0/676}\left(\pi_t - \iota_p\pi_{t-1}\right), \qquad y_t = z_t + n_t - s_{p,t}. \label{eq:sp_j2}
+\end{align}
+
+\begin{intuitionbox}[چرا این دو متغیر جدید ($\tilde{\psi}_t$ و $s_{p,t}$) در تورم صفر وجود نداشتند اما در ایران ظاهر شدند؟]
+\textbf{۱. متغیر کمکی $\tilde{\psi}_t$ (کانال انتظارات بلندمدت و تقاضای آتی):}\\
+قیمت بهینه بنگاه برابر نسبتی از «ارزش حال هزینه‌های آتی ($X_{1,t}$)» تقسیم بر «ارزش حال درآمدهای آتی ($X_{2,t}$)» است. در تورم صفر، ضریب تنزیل هزینه‌ها ($\alpha_2$) و درآمدها ($\alpha_1$) دقیقاً برابرند ($\alpha_1 = \alpha_2 = \tilde{\beta}\xi_p$)؛ بنابراین هنگام خطی‌سازی، جمله درآمدهای آتی و نرخ تنزیل بین‌دوره‌ای دقیقاً با هم ساده و حذف می‌شوند! اما وقتی تورم روندی مثبت و شاخص‌بندی ناقص است، چون هزینه تولید با توان $-\varepsilon_p$ به قیمت نسبی وابسته است و درآمد با توان $1-\varepsilon_p$، نرخ فرسایش آن‌ها متفاوت می‌شود ($\alpha_2 = 0/8241 > \alpha_1 = 0/8035$). در نتیجه این دو جمله دیگر یکدیگر را خنثی نمی‌کنند و تفاضل آن‌ها ($\kappa_\psi \tilde{\psi}_t$) در منحنی فیلیپس ظاهر می‌شود! معنای اقتصادی آن بسیار جالب است: \textbf{در تورم ۲۴ درصدی، تورم امروز دیگر فقط به انتظارات تورمی فصل بعد ($\mathbb{E}_t\pi_{t+1}$) وابسته نیست، بلکه از طریق $\tilde{\psi}_t$ به کل مسیر انتظارات تورمی، رشد تولید آتی و نرخ بهره حقیقی در فصل‌های دورتر نیز حساس می‌شود.}
+
+\vspace{4pt}
+\textbf{۲. متغیر پراکندگی قیمت $s_{p,t}$ (هزینه واقعی و مرتبه اول تورم روی تولید):}\\
+در مدل‌های استاندارد حول تورم صفر، بنگاه‌ها در وضعیت پایدار همگی قیمت یکسانی دارند ($\bar{\Delta}_p = 1$) و به همین دلیل پراکندگی قیمت یک اثر «مرتبه دوم» است و در مدل خطی‌شده ناپدید می‌شود ($y_t = z_t + n_t$). اما در تورم روندی ۲۴ درصدی با شاخص‌بندی ناقص، حتی در وضعیت پایدار نیز بنگاه‌هایی که امروز قیمت عوض کرده‌اند بسیار گران‌تر از بنگاه‌هایی هستند که ۴ فصل پیش قیمت گذاشته‌اند ($\bar{\Delta}_p > 1$). در نتیجه، \textbf{پراکندگی قیمت از مرتبه دوم به مرتبه اول ارتقا می‌یابد!} وقتی تورم بالا می‌رود ($\pi_t > 0$)، طبق معادله \eqref{eq:sp_j2} شکاف قیمتی میان بنگاه‌ها ($s_{p,t}$) بیشتر می‌شود؛ مصرف‌کنندگان به سمت بنگاه‌های ارزان‌تر هجوم می‌برند و ترکیب تولید اقتصاد از نقطه کارا منحرف می‌شود، به‌طوری که برای تولید همان مقدار کالا نیروی کار بیشتری هدر می‌رود ($y_t = z_t + n_t - s_{p,t}$). این دقیقاً همان \textbf{کانال اتلاف بهره‌وری کل ناشی از تورم بالا} است که در \lr{Ascari \& Sbordone (2014)} برجسته شده است.
+\end{intuitionbox}
+
+\subsection{نقشه بصری چهار کانال اثرگذاری تورم روندی ۲۴٫۲۵٪ در \texorpdfstring{\lr{GNKPC}}{GNKPC}}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.85cm and 0.6cm,
+  hub/.style={
+    rectangle, rounded corners=5pt, draw=NavyPrimary, fill=NavyPrimary,
+    text=white, align=center, text width=9.6cm, minimum height=1.2cm,
+    font=\small\bfseries, drop shadow={opacity=0.16}
+  },
+  chan/.style={
+    rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+    line width=1.1pt, align=center, text width=3.55cm, minimum height=2.35cm,
+    font=\footnotesize, drop shadow={opacity=0.10}
+  },
+  impact/.style={
+    rectangle, rounded corners=4pt, draw=BurgundyDef, fill=BurgundySoft,
+    line width=1.1pt, align=center, text width=14.8cm, minimum height=1.2cm,
+    font=\footnotesize
+  },
+  arr/.style={-{Stealth[length=2.4mm]}, line width=0.95pt, draw=NavyPrimary}
+]
+
+\node[hub] (top) {تورم روندی بالای ایران ($\bar{\Pi} = 24/25\%$) + شاخص‌بندی ناقص ($\chi_p = 0/4405$)\\$\Longrightarrow\quad \omega = 0/4649 > 0 \quad,\quad \bar{\Pi}^\omega = 1/0256$};
+
+\node[chan=TealAccent, below=1.0cm of top, xshift=-5.85cm] (c1)
+  {\textbf{کانال ۱: تخت‌شدن شیب}\\[3pt]
+   $\kappa_p$ از $0/106$ (در تورم ۲٪) به \textbf{$0/040$} سقوط می‌کند\\[2pt]
+   {\scriptsize \color{SlateMuted}کاهش کارایی ضدتورمی رکود و افزایش نسبت فداکاری}};
+
+\node[chan=NavyPrimary, below=1.0cm of top, xshift=-1.95cm] (c2)
+  {\textbf{کانال ۲: جهش انتظارات}\\[3pt]
+   $\tilde{\beta}\bar{\Pi}^\omega$ از $0/988$ عبور کرده و به \textbf{$1/011 > 1$} می‌رسد\\[2pt]
+   {\scriptsize \color{SlateMuted}وزن بیشتر آینده در قیمت‌گذاری امروز}};
+
+\node[chan=AmberWarm, below=1.0cm of top, xshift=1.95cm] (c3)
+  {\textbf{کانال ۳: افق بلندتر ($\tilde{\psi}_t$)}\\[3pt]
+   فعال‌شدن $\kappa_\psi = 0/0047$ و ورود درآمد و بهره آتی\\[2pt]
+   {\scriptsize \color{SlateMuted}افزایش حساسیت تورم امروز به شوک‌های آینده}};
+
+\node[chan=BurgundyDef, below=1.0cm of top, xshift=5.85cm] (c4)
+  {\textbf{کانال ۴: اتلاف تولید ($s_{p,t}$)}\\[3pt]
+   پراکندگی قیمت مرتبه اول ($\gamma_s=0/676,\;\theta_2=0/836$)\\[2pt]
+   {\scriptsize \color{SlateMuted}تورم جدید مستقیماً بهره‌وری را می‌کاهد ($y_t = z_t+n_t-s_{p,t}$)}};
+
+\node[impact, below=1.05cm of $(c2.south)!0.5!(c3.south)$] (bot)
+  {\textbf{\color{BurgundyDef}پیامد سیاستی:} تورم روندی می‌تواند حکم را برگرداند. برای شوک گذرا زیر قاعده تیلور ($\phi_\pi=1/5$) تعلیق زیان را زیاد می‌کند ($R=1/10$) و زیر قاعده پایه پولی کم ($R=0/86$). با $\phi_\pi=2$ قاعده تیلور نیز زیر یک است؛ پس این رتبه‌بندی ابزارها \textbf{نیست}.};
+
+\draw[arr] (top.south) -- ++(0,-0.40) -| (c1.north);
+\draw[arr] (top.south) -- ++(0,-0.40) -| (c2.north);
+\draw[arr] (top.south) -- ++(0,-0.40) -| (c3.north);
+\draw[arr] (top.south) -- ++(0,-0.40) -| (c4.north);
+
+\draw[arr] (c1.south) -- ++(0,-0.40) -| ([xshift=-3.6cm]bot.north);
+\draw[arr] (c2.south) -- ++(0,-0.40) -| ([xshift=-1.2cm]bot.north);
+\draw[arr] (c3.south) -- ++(0,-0.40) -| ([xshift=1.2cm]bot.north);
+\draw[arr] (c4.south) -- ++(0,-0.40) -| ([xshift=3.6cm]bot.north);
+
+\end{tikzpicture}
+\caption{چهار کانال انتقال ساختاری تورم روندی بالا در \lr{GNKPC} مدل پایه (\lr{V3}) و پیامد آن برای انتخاب ابزار سیاست پولی}
+\label{fig:gnkpc_channels}
+\end{figure}
+
+% ==============================================================================
+\section{مقایسه عملیاتی دو دنیا: ایران ۲۴٫۲۵٪ در برابر اقتصاد پیشرفته ۲٪}
+\label{sec:two_worlds}
+% ==============================================================================
+
+برای آنکه قدرت تبیینی \lr{GNKPC} عسکری در پژوهش خودتان را به‌وضوح لمس کنید، بیایید دو آزمون عددی واقعی را که در پروژه اجرا کردیم کنار هم بگذاریم: نخست، تغییر دادنِ صرفِ نرخ تورم روندی روی مدل پایه ثابت؛ و دوم، مقایسه چهار نسخه متفاوت شاخص‌بندی که در گام سوم پژوهش برآورد کردیم.
+
+\subsection{مثال عملیاتی ۳: اگر همین اقتصاد \texorpdfstring{\lr{V3}}{V3} ما تورم ۲٪ داشت چه می‌شد؟}
+
+تمامی پارامترهای ساختاری مدل پایه خودمان ($\xi_p = 0/7184$، $\chi_p = 0/4405$، $\iota_p = 0/169$، $h = 0/5836$ و یادگیری کالمن) را دقیقاً ثابت نگه می‌داریم و \textbf{فقط و فقط} نرخ تورم روندی وضعیت پایدار ($\bar{\Pi}$) را از ۲۴٫۲۵٪ ایران به ۲٫۰۰٪ یک اقتصاد پیشرفته ($\bar{\Pi} = 1/0050$) تغییر می‌دهیم. جدول \ref{tab:two_worlds} نتیجه این مقایسه کنترل‌شده را نشان می‌دهد ($R$ هر قاعده نسبت به \emph{رژیم فعال همان قاعده} است):
+
+\begin{table}[htbp]
+\centering
+\caption{مقایسه کنترل‌شده دو دنیای تورمی روی دقیقاً همان پارامترهای برآوردشده مدل پایه (\lr{V3 Mode})}
+\label{tab:two_worlds}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.24}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccc}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{شاخص ساختاری یا سیاستی}} & \textcolor{white}{\textbf{اقتصاد پیشرفته ($2/00\%$ سالانه)}} & \textcolor{white}{\textbf{اقتصاد ایران ($24/25\%$ سالانه)}} & \textcolor{white}{\textbf{تفسیر اقتصادی تغییر}} \\
+\midrule
+تورم ناخالص فصلی ($\bar{\Pi}$) & $1/0050$ & $1/0558$ & تفاوت ۱۲ برابری تورم سالانه \\
+\rowcolor{RowStripe}
+ضریب انتظارات \lr{GNKPC} ($\tilde{\beta}\bar{\Pi}^\omega$) & \textbf{$0/9881 < 1$} & \textbf{$1/0110 > 1$} & بالای یک؛ بازه پسین زیر یک را هم دارد \\
+اوزان بقای کالو ($\theta_1 \; / \; \theta_2$) & $0/7268 \; / \; 0/7285$ & $0/8151 \; / \; 0/8359$ & جهش شدید وزن ماندگاری مؤثر \\
+\rowcolor{RowStripe}
+شیب منحنی فیلیپس ($\kappa_p$) & \textbf{$0/1059$} & \textbf{$0/0399$} & \textbf{تخت‌تر شدن ۶۲٫۳ درصدی شیب!} \\
+ضریب متغیر آینده‌نگر ($\kappa_\psi$) & $0/0006$ (تقریباً صفر) & $0/0047$ (۸ برابر) & فعال‌شدن افق بلندمدت بنگاه‌ها \\
+\rowcolor{RowStripe}
+ضریب پراکندگی قیمت ($\gamma_s$) & $0/037$ (ناچیز) & $0/676$ (۱۸ برابر) & هزینه‌زا شدن تورم روی تولید \\
+\midrule
+نگاه‌گذرای \textbf{تیلور} ($\phi_\pi^{\text{TR}}=1/50$) — \lr{P / T / J} & $0/819 \; / \; 0/898 \; / \; 0/854$ & $0/932 \; / \; \mathbf{1/100} \; / \; 0/993$ & \textbf{حکم شوک گذرا برمی‌گردد} \\
+تعلیق \textbf{تیلور} ($\phi_\pi^{\text{TR}}=2$) — \lr{P / T / J} & $0/752 \; / \; 0/802 \; / \; 0/746$ & $0/857 \; / \; 0/668 \; / \; 0/814$ & همه زیر یک \\
+\rowcolor{RowStripe}
+جریمه اطلاعاتی شوک گذرا زیر \textbf{تیلور} & $+56/2\%$ & \textbf{$+386/1\%$} & تقریباً ۷ برابر شدن جریمه خطا \\
+نگاه‌گذرای \textbf{پایه پولی خالص} ($\hat{\phi}_\pi=1/02$) — \lr{P / T / J} & $0/813 \; / \; 0/932 \; / \; 0/787$ & \textbf{$0/897 \; / \; 0/858 \; / \; 0/834$} & \textbf{زیر یک در هر سه شوک} \\
+\rowcolor{RowStripe}
+جریمه اطلاعاتی شوک گذرا زیر \textbf{پایه پولی} & $+45/5\%$ & \textbf{$+178/8\%$} & کمتر از نصف جریمه قاعده تیلور \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{intuitionbox}[از این جدول چه می‌شود گفت و چه نمی‌شود گفت]
+\textbf{می‌شود گفت:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item در تورم $2\%$ همه نسبت‌ها زیر یک‌اند. در تورم $24/25\%$ تعلیق زیر قاعده تیلور با $\phi_\pi=1/5$ برای شوک گذرا زیان را زیاد می‌کند ($1/10$؛ بدون عادت مصرفی $1/076$ و برای شوک مشترک $1/042$).
+  \item اگر شاخص‌بندی کامل باشد ($\chi_p=1$، $\omega=0$) تورم روندی اصلاً وارد منحنی فیلیپس نمی‌شود؛ پس این تفاوت فقط با \lr{GNKPC} می‌تواند دیده شود.
+  \item جریمه اطلاعاتی شوک گذرا در تورم بالا بسیار بزرگ‌تر است.
+\end{itemize}
+\textbf{نمی‌شود گفت:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item «قاعده پایه پولی بهتر از قاعده تیلور است». با $\phi_\pi=2$ تعلیق زیر تیلور هم در هر سه شوک زیر یک است؛ و هر نسبت با قاعده فعال خودش سنجیده شده است.
+  \item «علت شکست، عبور $\tilde{\beta}\bar{\Pi}^\omega$ از یک است». این عدد سازگار با نتیجه است ولی سازوکار آن جداگانه آزموده نشده و بازه پسینش مقدار کمتر از یک را هم در بر دارد.
+\end{itemize}
+\end{intuitionbox}
+
+\jfig{09_instrument_and_trend}{تعلیق کامل بدون همراهی: ابزار سیاستی و تورم روندی}
+
+\begin{figreadbox}
+\textbf{ساختار شکل:} قاب بالا تورم روندی برآوردی $24/25\%$ و قاب پایین $2\%$ با همان برآوردهای دیگر. هر سطر یک قاعده است: پایه پولی، تیلور با $\phi=1/5$، تیلور با $\phi=2$ و تیلور بدون عادت. سه نشانه هر سطر: \textbf{دایره قرمز} شوک پایدار، \textbf{مربع سبز} گذرا، \textbf{لوزی سیاه} مشترک. خط‌چین عمودی $R=1$ است؛ چپ آن یعنی تعلیق بهتر از رژیم فعال.
+
+\textbf{ترتیب خواندن:} ۱) کدام نشانه‌ها راست خط‌چین‌اند؟ ۲) همان سطر در قاب پایین کجاست؟ ۳) فاصله سه نشانه (طول نوار) نشان می‌دهد حکم چقدر به نوع شوک وابسته است.
+
+\textbf{چه می‌بینیم:}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item قاب پایین: همه نشانه‌ها چپ خط (از $0/75$ تا $0/93$).
+  \item قاب بالا: فقط سطرهای تیلور $1/5$ از خط رد می‌شوند (گذرا $1/10$؛ بدون عادت گذرا $1/08$ و مشترک $1/04$).
+  \item قاعده پایه پولی از $2\%$ به $24\%$: پایدار $0/81 \to 0/90$، گذرا $0/93 \to 0/86$، مشترک $0/79 \to 0/83$. یعنی تورم روندی روی هر شوک اثر یک‌جهت ندارد.
+\end{itemize}
+
+\textbf{معنای اقتصادی:} با تورم روندی بالا و شاخص‌بندی ناقص، قیمت‌گذار وزن بیشتری به آینده می‌دهد؛ پس وعده و انتظار از رفتار سیاست پس از خروج مهم‌تر می‌شود و حکم تعلیق به شدت واکنش قاعده حساس می‌گردد (تفسیر سازگار با نتایج، نه آزمون جدا).
+
+\textbf{تله دفاع:} سطرها را با هم مقایسه نکنید تا ابزار برتر را انتخاب کنید.
+\end{figreadbox}
+
+\subsection{مقایسه چهار نسخه برآوردشده \texorpdfstring{\lr{GNKPC}}{GNKPC} در گام سوم پژوهش}
+
+برای آنکه ببینیم داده‌های ایران چقدر درباره شاخص‌بندی حرف می‌زنند، در گام سوم پژوهش چهار نسخه از منحنی فیلیپس را روی داده‌های ایران برآورد و با هم مقایسه کردیم (جدول \ref{tab:gnkpc_4specs}):
+
+\begin{table}[htbp]
+\centering
+\caption{مقایسه چهار نسخه شاخص‌بندی تورم روندی برآوردشده روی داده‌های ایران (گام سوم پژوهش)}
+\label{tab:gnkpc_4specs}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.24}
+\footnotesize
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{مدل}} & \textcolor{white}{\textbf{$\chi_p$}} & \textcolor{white}{\textbf{\lr{Laplace MDD}}} & \textcolor{white}{\textbf{$\Delta\text{\lr{MDD}}$}} & \textcolor{white}{\textbf{\lr{Kalman LL}}} & \textcolor{white}{\textbf{$\xi_p$}} & \textcolor{white}{\textbf{ماندگاری}} & \textcolor{white}{\textbf{$\theta_2$}} & \textcolor{white}{\textbf{$\tilde{\beta}\bar{\Pi}^\omega$}} & \textcolor{white}{\textbf{$\kappa_p$}} & \textcolor{white}{\textbf{میانگین $|Z|$}} \\
+\midrule
+\lr{V2\_FullIdx} (شاخص‌بندی کامل) & $1/000$ (ثابت) & $992/64$ & $0/00$ & $1026/95$ & $0/817$ & $5/47$ فصل & $0/817$ & $0/9858$ & $0/0435$ & $1/52$ \\
+\rowcolor{RowStripe}
+\lr{GNKPC\_HalfIdx} (شاخص‌بندی نیمه) & $0/500$ (ثابت) & $993/43$ & $+0/79$ & $1028/36$ & $0/730$ & $3/70$ فصل & $0/835$ & $1/0083$ & $0/0398$ & $1/48$ \\
+\rowcolor{TealSoft}
+\textbf{\lr{GNKPC\_FreeChi} (مدل پایه \lr{V3})} & \textbf{$0/441$ (آزاد)} & \textbf{$993/54$} & \textbf{$+0/90$} & \textbf{$1028/53$} & \textbf{$0/718$} & \textbf{$3/55$ فصل} & \textbf{$0/836$} & \textbf{$1/0110$} & \textbf{$0/0399$} & \textbf{$1/48$} \\
+\rowcolor{RowStripe}
+\lr{GNKPC\_ZeroIdx} (بدون شاخص‌بندی) & $0/000$ (ثابت) & $993/42$ & $+0/78$ & $1029/66$ & $0/638$ & $2/76$ فصل & $0/839$ & $1/0316$ & $0/0429$ & $1/45$ \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{3pt}
+{\scriptsize\color{SlateMuted}\textit{یادداشت:} میانگین $|Z|$ در این جدول برای مقایسه هم‌تراز، بر اساس ۵۰۰ شبیه‌سازی در نقطه مد گزارش شده است (هر چهار نسخه ۱۲ گشتاور از ۱۸ را پوشش می‌دهند). ستون \lr{Kalman LL} از اجرای قبلی است.}
+\end{table}
+
+سه نکته جدول \ref{tab:gnkpc_4specs}:
+\begin{enumerate}[leftmargin=*, itemsep=2pt]
+  \item اختلاف \lr{MDD} چهار نسخه کمتر از یک واحد است: داده میان آن‌ها \textbf{تقریباً بی‌تفاوت} است. «بالاترین بودن» نسخه آزاد را شاهد تأیید شاخص‌بندی ناقص نگیرید.
+  \item با کاهش $\chi_p$، $\xi_p$ یکنواخت از $0/817$ به $0/638$ می‌رود ولی $\theta_2$ میان $0/817$ و $0/839$ می‌ماند (در سه نسخه ناقص حدود $0/836$). داده ترکیب را می‌شناسد، نه اجزا را.
+  \item \lr{PPC} و میانگین $|Z|$ نیز عملاً تفاوتی نشان نمی‌دهند.
+\end{enumerate}
+
+% ==============================================================================
+\clearpage
+\section{مرز وجود وضعیت پایدار (\texorpdfstring{$\theta_2 < 1$}{theta\_2 < 1})، هم‌خطی \texorpdfstring{$(\xi_p, \chi_p)$}{(xip, chip)} و معمای \texorpdfstring{\lr{HPD}}{HPD}}
+\label{sec:bgp_boundary}
+% ==============================================================================
+
+این بخش یکی از حرفه‌ای‌ترین و عمیق‌ترین مباحث کل پژوهش شماست. اگر این بخش را خوب بفهمید، در جلسه دفاع می‌توانید پاسخ سوالاتی را بدهید که حتی بسیاری از دانشجویان دکترا از توضیح آن عاجزند.
+
+\subsection{شرط ریاضی وجود وضعیت پایدار (\texorpdfstring{$\theta_2 < 1$}{theta\_2 < 1}) چیست و چرا مهم است؟}
+
+در بخش اول دیدیم که در تورم ۲۴٫۲۵٪ بدون شاخص‌بندی، هرچه بنگاهی بیشتر قفل بماند، قیمت نسبی آن ارزان‌تر می‌شود و تقاضایش به‌صورت نمایی با توان $\varepsilon_p = 6$ رشد می‌کند. حالا فرض کنید احتمال قفل ماندن بنگاه‌ها ($\xi_p$) خیلی زیاد باشد و هم‌زمان شاخص‌بندی ($\chi_p$) خیلی کم باشد؛ در این صورت مجموع وزنی تقاضاها و پراکندگی قیمت‌ها در کل اقتصاد ($\bar{\Delta}_p = \frac{(1-\xi_p)(\bar{p}^*)^{-\varepsilon_p}}{1 - \theta_2}$) به \textbf{بی‌نهایت میل می‌کند} و اصلاً تعادل وضعیت پایدار وجود نخواهد داشت!
+
+بنابراین، شرط لازم و کافی ریاضی برای وجود یک مسیر رشد متوازن خوش‌تعریف در \lr{GNKPC} عسکری عبارت است از:
+\begin{equation}
+  \theta_2 \equiv \xi_p \, \bar{\Pi}^{\,(1-\chi_p)(1-\iota_p)\varepsilon_p} < 1
+  \quad \Longleftrightarrow \quad
+  \xi_p < \bar{\Pi}^{\,-(1-\chi_p)(1-\iota_p)\varepsilon_p}.
+  \label{eq:bgp_bound}
+\end{equation}
+
+\begin{examplebox}[مثال عملیاتی ۴: چرا $\chi_p = 0$ با $\xi_p$ مدل \lr{V2} منفجر می‌شد و چرا تست تک‌متغیره \lr{HPD} عدد $+3145\%$ داد؟]
+بیایید سه نقطه واقعی از پروژه خودتان را در فرمول \eqref{eq:bgp_bound} آزمایش کنیم (با $\bar{\Pi} = 1/0558085$ و $\varepsilon_p = 6$):
+
+\begin{enumerate}[leftmargin=*, itemsep=4pt]
+  \item \textbf{آزمون ۱ — شکستن مرز با پارامترهای \lr{V2}:} اگر چسبندگی قیمت \lr{V2} ($\xi_p = 0/8172, \iota_p = 0/1978$) را نگه داریم و بخواهیم شاخص‌بندی روندی را صفر کنیم ($\chi_p = 0$)، داریم:
+  \begin{align*}
+    \omega &= 0/8022 \;\Longrightarrow\; \theta_2 = 0/8172 \times (1/0558085)^{6 \times 0/8022} \\
+           &= 0/8172 \times 1/2987 = \mathbf{1/0613 > 1}!
+  \end{align*}
+  وضعیت پایدار اصلاً وجود ندارد و کد خطای عدم‌وجود تعادل می‌دهد! در نسخه \lr{GNKPC\_ZeroIdx} ($\chi_p = 0$) برآورد $\xi_p$ برابر $0/638$ است و $\theta_2 = 0/838 < 1$.
+
+  \item \textbf{آزمون ۲ — کران بالای ۹۰٪ چسبندگی ($\xi_p = 0/804$):} وقتی $\chi_p$ و $\iota_p$ در مد بمانند و فقط $\xi_p$ به کران بالا برود:
+  \begin{align*}
+    \theta_2 &= 0/804 \times 1/1636 = \mathbf{0/936}, \qquad
+    \theta_1 = 0/804 \times 1/1346 = \mathbf{0/912}, \\
+    \kappa_p &= \frac{(0/088)(0/078)}{0/912} = \mathbf{0/0075}.
+  \end{align*}
+  $\theta_2$ به مرز $1$ نزدیک و منحنی فیلیپس تقریباً تخت می‌شود. جریمه اطلاعاتی شوک گذرا به حدود $+3145\%$ می‌رسد و نسبت زیان تعلیق (بدون همراهی) از یک می‌گذرد ($1/077 / 1/071 / 1/083$).
+
+  \item \textbf{آزمون ۳ — کران پایین ۹۰٪ شاخص‌بندی ($\chi_p = 0/158$):} $\omega$ به $0/70$ و $\theta_2$ به $0/902$ می‌رسد؛ جریمه اطلاعاتی گذرا $+843\%$ و نسبت‌های تعلیق $1/022 / 0/959 / 1/021$.
+\end{enumerate}
+
+\textbf{پس چرا در نمونه‌های پسین، تعلیق کامل بدون همراهی در حدود $99\%$ موارد زیر یک است؟}
+به‌خاطر \textbf{همبستگی مثبت پسین ($r = +0/67$)}: $\xi_p$ و $\chi_p$ مستقل حرکت نمی‌کنند. وقتی $\xi_p$ بالاست معمولاً $\chi_p$ هم بالاست و $\theta_2$ از مرز دور می‌ماند. نقطه‌های خطرناک بالا بیشتر در تغییر «یک پارامتر در هر بار» پدیدار می‌شوند. توجه: این $99\%$ مربوط به اقتصاد \textbf{بدون همراهی} است؛ با همراهی، سهم برد تعلیق کامل فقط حدود $4$ تا $5\%$ است.
+\end{examplebox}
+
+\subsection{حکم‌ها چقدر به تک‌تک پارامترها حساس‌اند؟ سه شکل حساسیت}
+
+\begin{figreadbox}[قاعده خواندن هر سه شکل]
+سه قاب زیر هم: شوک پایدار، گذرا و مشترک؛ عنوان هر قاب نسبت زیان در مد را می‌گوید. هر سطر یک پارامتر است که \textbf{به‌تنهایی} به دو سر بازه ۹۰٪ برده شده و بقیه در مد مانده‌اند: \textbf{دایره توخالی} کران پایین (۵٪) و \textbf{دایره سیاه} کران بالا (۹۵٪). خط طلایی مقدار مد و خط سیاه $R=1$ است (زمینه سبز: تعلیق بهتر؛ قرمز: بدتر). سطرها از اثرگذارترین به کم‌اثرترین مرتب شده‌اند، پس ترتیب سطرها در قاب‌ها فرق دارد. \textbf{حکم برمی‌گردد} وقتی دایره‌ای در سمت دیگر خط سیاه نسبت به خط طلایی باشد.
+
+بازه‌ها: $\chi_p \in [0/16, 0/79]$، $\xi_p \in [0/64, 0/80]$، $h \in [0/37, 0/74]$، $\phi_\pi \in [0/48, 1/94]$، $\sigma_T/\sigma_P \in [4/7, 11/4]$، $\psi_{am} \in [0/35, 1/07]$.
+\end{figreadbox}
+
+\jfig{07_sensitivity_P1}{حساسیت تعلیق کامل در اقتصاد بدون همراهی}
+
+\begin{figreadbox}
+\textbf{چه می‌بینیم:} در مد هر سه زیر یک‌اند ($0/90$، $0/86$، $0/83$). دو پارامتر حکم را برمی‌گردانند:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item $\chi_p$ پایین: پایدار $1/02$ و مشترک $1/02$ (گذرا زیر یک می‌ماند).
+  \item $\xi_p$ بالا: هر سه بالای یک ($1/08$، $1/07$، $1/08$).
+\end{itemize}
+$\phi_\pi$ بالا سود تعلیق را بیشتر می‌کند (تا $0/73$ برای گذرا). $h$ تقریباً بی‌اثر است و $\psi_{am}$ اصلاً تکان نمی‌خورد، چون در این اقتصاد همراهی صفر است.
+
+\textbf{معنای اقتصادی:} سود تعلیق به \textbf{قیمت‌گذاری} وابسته است: قیمت‌ها چند وقت یک‌بار عوض و چقدر شاخص‌بندی می‌شوند. قیمت چسبنده‌تر یا شاخص‌بندی کمتر، $\theta_2$ را بالا می‌برد و تعلیق را پرهزینه می‌کند.
+\end{figreadbox}
+
+\jfig{07_sensitivity_A1}{حساسیت تعلیق کامل در اقتصاد با همراهی}
+
+\begin{figreadbox}
+\textbf{چه می‌بینیم:} در مد هر سه بالای یک‌اند ($1/06$، $1/08$، $1/09$). حکم «تعلیق پرهزینه است» در این حالت‌ها کنار می‌رود:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item $\psi_{am}$ پایین: هر سه کمی زیر یک ($0/99$، $1/00$، $0/98$).
+  \item $\phi_\pi$ بالا: هر سه بین $0/95$ و $0/97$.
+  \item دو مورد مرزی، فقط برای گذرا و عملاً برابر یک: $\sigma_T/\sigma_P$ پایین و $\chi_p$ پایین.
+\end{itemize}
+در مقابل $\psi_{am}$ بالا نسبت را تا $1/18$ و $\chi_p$ بالا تا $1/27$ می‌برد. (شکل چهار پارامتر را برگرداننده می‌شمارد، ولی برخی در حد سومِ اعشارند.)
+
+\textbf{معنای اقتصادی:} همراهی ضعیف یعنی تعلیق کامل چیز کمی را کنار می‌گذارد. واکنش قوی $\phi_\pi$ یعنی قاعده فعال بخش بیشتری از همراهی را خنثی می‌کند و کنار گذاشتن موقت آن دیگر پرهزینه نیست.
+\end{figreadbox}
+
+\jfig{07_sensitivity_A2}{حساسیت تعلیق واکنش به تورم در اقتصاد با همراهی}
+
+\begin{figreadbox}
+\textbf{چه می‌بینیم:} در مد نسبت‌ها نزدیک یک‌اند ($0/93$، $1/01$، $0/98$) و پنج پارامتر می‌توانند حکم را برگردانند. برای $\xi_p$ و $\chi_p$ حتی هر دو سر بازه می‌تواند نسبت پایدار را بالای یک ببرد؛ یعنی رابطه یکنواخت نیست.
+
+\textbf{معنای اقتصادی و جمله دفاعی:} این طرح نه سود روشن دارد و نه زیان روشن؛ بگویید «\textbf{نزدیک یک و شکننده}». غیریکنواختی را تعبیر اقتصادی قطعی نکنید (ممکن است به تغییر گسسته فصل خروج مربوط باشد؛ جداگانه بررسی نشده).
+\end{figreadbox}
+
+\subsection{نمودار بصری مرز حیات وضعیت پایدار (\texorpdfstring{$\theta_2 = 1$}{theta\_2 = 1}) و تیغه پسین \texorpdfstring{$(\chi_p, \xi_p)$}{(chip, xip)}}
+
+نمودار \ref{fig:bgp_frontier} تمام داستان بخش‌های ۳ و ۴ را در یک نگاه به تصویر می‌کشد: ناحیه قرمز بالای منحنی، \textbf{منطقه ممنوعه} (نبود وضعیت پایدار؛ $\theta_2 \ge 1$) است؛ منحنی سبز-سرمه‌ای مسیر مدل‌های برآوردشده ما ($\theta_2 \approx 0/836$) است که همبستگی مثبت $+0/67$ بین $\chi_p$ و $\xi_p$ را توضیح می‌دهد؛ و دو ستاره کهربایی نشان می‌دهند چرا تست تک‌متغیره \lr{HPD} به دیوار قرمز نزدیک می‌شود!
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.08]
+  % رنگ‌آمیزی منطقه ممنوعه بالای منحنی theta2 = 1
+  \fill[BurgundySoft] (0,3.405) -- (2,4.085) -- (4,4.802) -- (6,5.558) -- (8,6.357) -- (10,7.200) -- (0,7.200) -- cycle;
+  % رنگ‌آمیزی منطقه امن پایین منحنی
+  \fill[TealSoft!60] (0,0) -- (10,0) -- (10,7.200) -- (8,6.357) -- (6,5.558) -- (4,4.802) -- (2,4.085) -- (0,3.405) -- cycle;
+
+  % شبکه کمکی
+  \draw[SlateMuted!20, thin] (0,0) grid[xstep=2, ystep=0.8] (10,7.2);
+
+  % محورها
+  \draw[-{Stealth[length=2.8mm]}, line width=1pt, NavyPrimary] (0,0) -- (10.6,0) node[right, font=\small\bfseries] {$\chi_p$};
+  \draw[-{Stealth[length=2.8mm]}, line width=1pt, NavyPrimary] (0,0) -- (0,7.7) node[above, font=\small\bfseries] {$\xi_p$};
+
+  % درجه‌بندی محور افقی
+  \foreach \c/\x in {0/0, 0.2/2, 0.4/4, 0.6/6, 0.8/8, 1.0/10} {
+    \draw[NavyPrimary] (\x,0) -- (\x,-0.12) node[below, font=\footnotesize] {\lr{\c}};
+  }
+  % درجه‌بندی محور عمودی
+  \foreach \val/\y in {0.55/0, 0.60/0.8, 0.65/1.6, 0.70/2.4, 0.75/3.2, 0.80/4.0, 0.85/4.8, 0.90/5.6, 0.95/6.4, 1.00/7.2} {
+    \draw[NavyPrimary] (0,\y) -- (-0.12,\y) node[left, font=\footnotesize] {\lr{\val}};
+  }
+
+  % خط مرز بحرانی theta_2 = 1
+  \draw[BurgundyDef, line width=1.6pt]
+    plot[smooth] coordinates {(0,3.405) (2,4.085) (4,4.802) (6,5.558) (8,6.357) (10,7.200)};
+  \node[font=\footnotesize\bfseries\color{BurgundyDef}, rotate=21] at (3.2,5.65) {منطقه ممنوعه: نبود وضعیت پایدار ($\theta_2 \ge 1$)};
+  \node[font=\scriptsize\color{BurgundyDef}, rotate=21] at (6.7,6.25) {مرز وجود \lr{BGP}: $\theta_2 = 1$};
+
+  % تیغه هم‌ارز theta_2 = 0.836
+  \draw[TealAccent, line width=1.4pt, dashed]
+    plot[smooth] coordinates {(0,1.403) (2,1.971) (4.405,2.694) (6,3.168) (8,3.870) (10,4.576)};
+  \node[font=\scriptsize\bfseries\color{TealAccent}, rotate=18] at (7.3,3.05) {تیغه پسین ($\theta_2 \approx 0/836,\; r=+0/67$)};
+
+  % بیضی تقریبی ناحیه ۹۰٪ پسین مشترک حول V3
+  \draw[TealAccent!70, fill=TealAccent!15, fill opacity=0.45, line width=0.9pt, rotate around={18:(4.405,2.694)}]
+    (4.405,2.694) ellipse (3.0cm and 0.58cm);
+
+  % نقاط کلیدی مدل‌ها
+  \fill[SlateMuted] (0,1.424) circle (3.2pt);
+  \node[font=\scriptsize, anchor=north west] at (0.12,1.38) {\lr{ZeroIdx} ($0,\;0/639$)};
+
+  \fill[NavyPrimary] (4.405,2.694) circle (4.5pt);
+  \node[font=\footnotesize\bfseries\color{NavyPrimary}, anchor=north west] at (4.55,2.55) {مد پایه \lr{V3} ($0/441,\;0/718$)};
+
+  \fill[SlateMuted] (10,4.275) circle (3.5pt);
+  \node[font=\scriptsize, anchor=east] at (9.85,4.15) {\lr{V2 FullIdx} ($1/0,\;0/817$)};
+
+  % دو نقطه خطرناک تست تک‌متغیره HPD
+  \draw[AmberWarm, dotted, line width=1pt] (4.405,2.694) -- (4.405,4.064);
+  \node[star, star points=5, star point ratio=2.2, fill=AmberWarm, draw=white, scale=0.55] at (4.405,4.064) {};
+  \node[font=\scriptsize\bfseries\color{AmberWarm}, anchor=south east] at (4.35,4.10) {\lr{HPD95} $\xi_p$ ($\theta_2=0/936$, \lr{IC} $+3145\%$)};
+
+  \draw[AmberWarm, dotted, line width=1pt] (4.405,2.694) -- (1.58,2.694);
+  \node[star, star points=5, star point ratio=2.2, fill=AmberWarm, draw=white, scale=0.55] at (1.58,2.694) {};
+  \node[font=\scriptsize\bfseries\color{AmberWarm}, anchor=south east] at (1.58,2.78) {\lr{HPD05} $\chi_p$ ($\theta_2=0/902$)};
+
+  % نقطه منفجرشونده V2 با chi=0 (ضربدر تمیز بدون کتابخانه اضافی)
+  \draw[BurgundyDef, line width=1.6pt] (-0.12,4.155) -- (0.12,4.395) (-0.12,4.395) -- (0.12,4.155);
+  \node[font=\scriptsize\color{BurgundyDef}, anchor=west] at (0.20,4.35) {\lr{V2} با $\chi_p=0$: $\theta_2=1/061$ (عدم‌وجود تعادل)};
+\end{tikzpicture}
+\caption{مرز وجود وضعیت پایدار ($\theta_2 = 1$) در صفحه $(\chi_p, \xi_p)$، تیغه همبستگی پسین مدل پایه (\lr{V3}) و نقاط بحرانی تست تک‌متغیره \lr{HPD}}
+\label{fig:bgp_frontier}
+\end{figure}
+
+\subsection{نقش همراهی چسبندگی دستمزد (\texorpdfstring{\lr{WNKPC}}{WNKPC}) در تخت نگه داشتن فشار هزینه}
+
+در کنار \lr{GNKPC} قیمت‌ها، یک ستون مکمل دیگر در بخش عرضه مدل ما وجود دارد که نباید در جلسه دفاع از قلم بیفتد: \textbf{چسبندگی دستمزد اسمی} به سبک \lr{Erceg, Henderson \& Levin (2000)}. در مدل پایه ما با کالیبراسیون استاندارد $\xi_w = 0/75$ (تعدیل سالانه دستمزدها در ایران؛ بسیار سازگار با رویه تعیین سالانه حداقل دستمزد در شورای عالی کار) و $\theta_w = 0/20$ ($\varepsilon_w = 6$) و $\eta = 1/50$، شیب منحنی فیلیپس دستمزد بسیار تخت است:
+\[
+  \kappa_w = \frac{(1 - \tilde{\beta}\xi_w)(1 - \xi_w)}{\xi_w(1 + \eta\varepsilon_w)}
+           = \frac{(1 - 0/9858 \times 0/75)(0/25)}{0/75 \times (1 + 1/5 \times 6)}
+           = \frac{0/2606 \times 0/25}{0/75 \times 10} = \mathbf{0/0087}.
+\]
+\textbf{هزینه رکودی مهار تورم} بالا می‌رود. شاهد سازگار در بازپخش تاریخی \lr{1397Q2--1404Q3}: تقویت $1/5$ برابری واکنش به تورم، میانگین تورم را از $47/4$ به $43/5$ می‌آورد ولی میانگین شکاف تولید را از $-7/3$ به $-9/9$ و کف آن را از $-11/4$ به $-13/7$ می‌برد و زیان $15\%$ بیشتر می‌شود.
+
+% ==============================================================================
+\clearpage
+\section{اگر داور این سوال را پرسید چه بگویم؟ (بانک دفاع جزوه ۲)}
+\label{sec:defense_j2}
+% ==============================================================================
+
+\begin{defensebox}[پرسش داور ۱ — عبور ضریب انتظارات ($\tilde{\beta}\bar{\Pi}^\omega = 1/011$) از عدد یک]
+\textbf{\color{BurgundyDef}سوال داور:} در مدل \lr{V3} شما، ضریب انتظارات تورمی در منحنی فیلیپس برابر $1/011 > 1$ شده است! مگر در معادلات تفاضلی آینده‌نگر، بزرگ‌تر شدن ضریب انتظارات از یک باعث ناپایداری یا عدم‌تعین نمی‌شود؟
+\tcblower
+\textbf{پاسخ استاندارد:} خود این عدد ناپایداری نمی‌سازد. ادبیات (\lr{Ascari \& Ropele, 2009}) نشان می‌دهد تورم روندی مثبت ناحیه تعین را تنگ‌تر می‌کند و اصل تیلور ساده دیگر کافی نیست. در مدل ما حل در مد پسین و در بازه محاسبه‌شده $\phi_\pi$ از $0/2$ تا $3$ به دست می‌آید. توجه کنید که بازه پسین این ضریب ($0/99$ تا $1/02$) مقدار کمتر از یک را هم دارد.
+\end{defensebox}
+
+\begin{defensebox}[پرسش داور ۲ — هم‌خطی بالای $\xi_p$ و $\chi_p$ در آزمون ایس‌کِرو]
+\textbf{\color{BurgundyDef}سوال داور:} در جدول شناسایی پیوست دیدم که بیشینه کسینوس محلی بین $\xi_p$ و $\chi_p$ برابر $0/998$ و همبستگی پسین آن‌ها $+0/67$ است. پس از کجا مطمئن هستید برآورد $\chi_p = 0/44$ از داده‌ها آمده و نه صرفاً از توزیع پیشین؟
+\tcblower
+\textbf{پاسخ استاندارد:} مطمئن نیستیم و ادعا هم نمی‌کنیم. $\chi_p$ ضعیف شناسایی می‌شود: بازه ۹۰٪ آن $[0/16,\,0/79]$ است، کسینوس آن با $\xi_p$ برابر $0/998$ و \lr{MDD} نسخه‌های $\chi_p=0$، $0/5$، $1$ و آزاد کمتر از یک واحد تفاوت دارد. رتبه کامل ژاکوبین (۲۰ از ۲۰) فقط شناسایی موضعی صوری است، نه اطلاعات قوی. به همین دلیل حساسیت حکم‌ها به دو سر بازه را گزارش کرده‌ایم. جداسازی تیزتر داده خرد قیمت می‌خواهد.
+\end{defensebox}
+
+\begin{defensebox}[پرسش داور ۳ — چرا در تورم بالای ۴۰٪ سال‌های اخیر، $\bar{\Pi}$ را ثابت گرفتید؟]
+\textbf{\color{BurgundyDef}سوال داور:} شما تورم روندی را روی میانگین ۳۴ ساله یعنی ۲۴٫۲۵٪ ثابت گرفته‌اید؛ در حالی که از ۱۳۹۷ به بعد میانگین تورم ایران حدود ۴۷٪ بوده است. آیا ثابت گرفتن $\bar{\Pi}$ به نتایجتان ضربه نمی‌زند؟
+\tcblower
+\textbf{پاسخ استاندارد:} تورم روندی ثابت یک فرض ساده‌کننده استاندارد در مدل‌های خطی‌شده حول \lr{BGP} است و یک محدودیت واقعی ماست. دوره پس از \lr{1397} در مدل با دنباله شوک‌های فشار هزینه توضیح داده می‌شود. بازتولید دقیق تورم آن دوره \textbf{شاهد اعتبار نیست}: تورم خطای اندازه‌گیری ندارد و شوک‌های هموارشده آن را به‌ناچار بازمی‌سازند. تورم روندی متغیر یا تغییررژیمی گام پژوهش آینده است.
+\end{defensebox}
+
+\begin{defensebox}[پرسش داور ۴ — نقد قیمت‌گذاری وابسته به زمان (کالو) در برابر وابسته به وضعیت (هزینه منو)]
+\textbf{\color{BurgundyDef}سوال داور:} در ادبیات جدید (مثل \lr{Costain, Nakov \& Petit, 2022}) گفته می‌شود در تورم بالا، بنگاه‌ها دفعات تغییر قیمت خود را بیشتر می‌کنند (\lr{State-Dependent Pricing})؛ یعنی $\xi_p$ خودش تابعی از $\bar{\Pi}$ است. چرا شما کالو ثابت گرفتید؟
+\tcblower
+\textbf{پاسخ استاندارد:} درست است و این یک محدودیت است: در مدل ما $\xi_p$ ثابت است و دفعات تغییر قیمت به تورم یا سیاست واکنش نمی‌دهد. حتی در مقایسه $2\%$ و $24/25\%$ همین $\xi_p$ نگه داشته شده تا فقط اثر تورم روندی از مسیر شاخص‌بندی ناقص دیده شود؛ پس آن مقایسه اثر کامل تغییر رژیم تورمی نیست. کاهش $\xi_p$ از \lr{V2} به \lr{V3} را هم شاهد قیمت‌گذاری وابسته به وضعیت نگیرید.
+\end{defensebox}
+
+\begin{defensebox}[پرسش داور ۵ — چرا در منحنی فیلیپس دستمزد (\lr{WNKPC}) شاخص‌بندی ناقص عسکری نگذاشتید؟]
+\textbf{\color{BurgundyDef}سوال داور:} شما برای قیمت‌ها \lr{GNKPC} با شاخص‌بندی ناقص نوشتید، اما برای دستمزدها همان شاخص‌بندی کامل به روند رشد اسمی ($\bar{\Pi} g_Y$) را حفظ کردید. چرا؟
+\tcblower
+\textbf{پاسخ استاندارد:} به دو دلیل نهادی و اقتصادسنجی. از نظر نهادی در ایران، حداقل دستمزد رسمی هر سال به‌طور متمرکز با ارجاع مستقیم به نرخ تورم رسمی تعدیل می‌شود که به شاخص‌بندی روندی نزدیک‌تر است. از نظر اقتصادسنجی نیز ما در مجموعه داده چهارمتغیره خود، سری فصلی دستمزد اسمی نداریم و به همین دلیل $\xi_w = 0/75$ و $\theta_w = 0/20$ را کالیبره کرده‌ایم؛ افزودن یک پارامتر آزاد شاخص‌بندی دستمزد ($\chi_w$) و دو معادله کمکی پراکندگی دستمزد بدون داشتن داده دستمزد، به‌کلی شناسایی‌ناپذیر می‌بود و فقط بعد فضای حالت را بدون افزودن اطلاعات تجربی افزایش می‌داد.
+\end{defensebox}
+
+\begin{defensebox}[پرسش داور ۶ — چرا در مدل پایه \lr{V3}، شیب منحنی فیلیپس ($\kappa_p = 0/040$) باز هم از \lr{V2} ($0/0435$) کمی تخت‌تر شد؟]
+\textbf{\color{BurgundyDef}سوال داور:} وقتی $\xi_p$ از $0/817$ به $0/718$ پایین آمد، انتظار داشتیم منحنی فیلیپس پرشیب‌تر شود! چرا برعکس، $\kappa_p$ از $0/0435$ به $0/0399$ کمی تخت‌تر هم شد؟
+\tcblower
+\textbf{پاسخ استاندارد:} به فرمول دقیق $\kappa_p = \frac{(1-\theta_1)(1-\alpha_2)}{\theta_1}$ در \lr{GNKPC} نگاه کنیم. درست است که خود $\xi_p$ کاهش یافته، اما در تورم روندی ۲۴٫۲۵٪، عاملِ $\bar{\Pi}^{\omega\varepsilon_p} = 1/1636$ آن را ضرب می‌کند و $\theta_2 = 0/8359$ (و $\alpha_2 = 0/8241$) را از مقدار متناظرش در \lr{V2} ($0/8172$ و $0/8056$) بزرگ‌تر می‌سازد! به بیان شهودی، در تورم بالا بنگاه‌ها وزن بسیار بیشتری به هزینه‌ها و تورم فصل‌های آینده می‌دهند و کمتر به هزینه نهایی جاری واکنش نشان می‌دهند؛ بنابراین همان‌طور که \lr{Ascari (2004)} نشان داده است، تورم روندی بالا با وجود پایین‌تر بودن چسبندگی فیزیکی $\xi_p$، شیب منحنی فیلیپس نسبت به هزینه نهایی جاری ($\kappa_p$) را تخت‌تر می‌کند.
+\end{defensebox}
+
+% ==============================================================================
+\section{منابع مرجع کلیدی جزوه دوم}
+\label{sec:refs_j2}
+% ==============================================================================
+
+\begin{latin}
+\footnotesize
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item Ascari, G. (2004). Staggered prices and trend inflation: Some nuisances. \textit{Review of Economic Dynamics}, 7(3), 642--667.
+  \item Ascari, G., \& Ropele, T. (2009). Trend inflation, Taylor principle, and indeterminacy. \textit{Journal of Money, Credit and Banking}, 41(8), 1557--1584.
+  \item Ascari, G., \& Sbordone, A. M. (2014). The macroeconomics of trend inflation. \textit{Journal of Economic Literature}, 52(3), 679--739.
+  \item Calvo, G. A. (1983). Staggered prices in a utility-maximizing framework. \textit{Journal of Monetary Economics}, 12(3), 383--398.
+  \item Cogley, T., \& Sbordone, A. M. (2008). Trend inflation, indexation, and inflation persistence in the New Keynesian Phillips curve. \textit{American Economic Review}, 98(5), 2101--2126.
+  \item Costain, J., Nakov, A., \& Petit, B. (2022). Flattening of the Phillips curve with state-dependent prices and wages. \textit{The Economic Journal}, 132(642), 546--581.
+  \item Erceg, C. J., Henderson, D. W., \& Levin, A. T. (2000). Optimal monetary policy with staggered wage and price contracts. \textit{Journal of Monetary Economics}, 46(2), 281--313.
+  \item Smets, F., \& Wouters, R. (2007). Shocks and frictions in US business cycles: A Bayesian DSGE approach. \textit{American Economic Review}, 97(3), 586--606.
+\end{itemize}
+\end{latin}
+
+\end{document}

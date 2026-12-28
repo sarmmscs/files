@@ -1,0 +1,851 @@
+% !TEX program = xelatex
+% ==============================================================================
+% مجموعه جزوه‌های تسلط بر پژوهش و آمادگی دفاع — جزوه ۴ از ۶
+% عنوان: اقتصادسنجی بیزی، الگوریتم MCMC، چگالی حاشیه‌ای و آزمون شناسایی ایس‌کِرو
+% کامپایلر مورد نیاز: XeLaTeX (دو بار متوالی برای تکمیل فهرست مطالب و ارجاعات)
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- تنظیمات حاشیه و صفحه (عرض متن دقیقاً 16.8cm) ---
+\usepackage[top=2.5cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=40pt, headsep=10pt]{geometry}
+
+% --- بسته‌های ریاضی، گرافیک، رنگ و جدول ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table,dvipsnames,svgnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, backgrounds, fit, calc}
+\usepackage[skins,breakable]{tcolorbox}
+
+% --- پالت رنگی اختصاصی آکادمیک (یکپارچه با جزوه‌های ۱ تا ۳) ---
+\definecolor{NavyPrimary}{HTML}{16324F}   % سرمه‌ای عمیق
+\definecolor{NavySoft}{HTML}{EFF4F8}      % سرمه‌ای روشن
+\definecolor{TealAccent}{HTML}{156B63}    % سبز زمردی تیره (شهود اقتصادی)
+\definecolor{TealSoft}{HTML}{ECF7F6}      % سبز روشن
+\definecolor{AmberWarm}{HTML}{B45309}     % کهربایی گرم (مثال عددی و عملیاتی)
+\definecolor{AmberSoft}{HTML}{FEF7EC}     % کهربایی روشن
+\definecolor{BurgundyDef}{HTML}{7F1D1D}   % زرشکی رسمی (پرسش و پاسخ داور)
+\definecolor{BurgundySoft}{HTML}{FDF2F2}  % زرشکی روشن
+\definecolor{SlateMuted}{HTML}{475569}    % خاکستری متین
+\definecolor{RowStripe}{HTML}{F7FAFC}     % رنگ سطرهای یک‌درمیان
+
+% --- هایپرلینک‌ها ---
+\usepackage[colorlinks=true,
+linkcolor=NavyPrimary,
+citecolor=TealAccent,
+urlcolor=NavyPrimary,
+bookmarksnumbered=true]{hyperref}
+
+% --- بارگذاری xepersian (حتماً آخرین بسته) ---
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{IRNazanin}
+\setlatintextfont[Scale=0.90]{Times New Roman}
+\setdigitfont{IRNazanin}
+
+% --- فاصله خطوط و پاراگراف‌ها ---
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% --- طراحی تیترهای بخش‌ها و زیربخش‌ها ---
+\titleformat{\section}
+{\Large\bfseries\color{NavyPrimary}}
+{\colorbox{NavyPrimary}{\textcolor{white}{\;\thesection\;}}}
+{0.6em}
+{}
+[\vspace{-4pt}\textcolor{NavyPrimary!40}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+{\large\bfseries\color{TealAccent}}
+{\thesubsection}
+{0.5em}
+{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{NavyPrimary}}
+{\thesubsubsection}
+{0.4em}
+{}
+
+% --- سربرگ و پاورقی حرفه‌ای ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyPrimary!60}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{SlateMuted!40}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\textbf{جزوه ۴ از ۶:} اقتصادسنجی بیزی، \lr{MCMC} و شناسایی ایس‌کِرو}
+\fancyhead[L]{\footnotesize\color{NavyPrimary}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{SlateMuted} صفحه \textbf{\thepage}}
+\fancyfoot[L]{\footnotesize\color{SlateMuted}\lr{When Inflation Never Left — Study Guide}}
+\fancyfoot[R]{\footnotesize\color{SlateMuted}مجموعه تسلط بر پژوهش و آمادگی دفاع}
+
+% --- جعبه‌های رنگی تمام‌عرض و کاملاً ضدبیرون‌زدگی ---
+\tcbset{
+	commonbox/.style={
+		enhanced,
+		breakable,
+		width=\textwidth,
+		arc=3pt,
+		boxrule=0.7pt,
+		rightrule=4.2pt,
+		titlerule=0pt,
+		top=7pt, bottom=7pt, left=10pt, right=10pt,
+		toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt, righttitle=10pt,
+		before skip=10pt, after skip=10pt,
+		fonttitle=\bfseries\normalsize,
+		coltitle=white
+	}
+}
+
+\newtcolorbox{intuitionbox}[1][شهود اقتصادی و آماری به زبان ساده]{
+	commonbox,
+	colback=TealSoft,
+	colframe=TealAccent,
+	colbacktitle=TealAccent,
+	title={#1}
+}
+
+\newtcolorbox{mechbox}[1][سازوکار فنی و فرمول کلیدی]{
+	commonbox,
+	colback=NavySoft,
+	colframe=NavyPrimary,
+	colbacktitle=NavyPrimary,
+	title={#1}
+}
+
+\newtcolorbox{examplebox}[1][مثال عددی و عملیاتی از پروژه خودمان]{
+	commonbox,
+	colback=AmberSoft,
+	colframe=AmberWarm,
+	colbacktitle=AmberWarm,
+	title={#1}
+}
+
+\newtcolorbox{defensebox}[1][پرسش احتمالی داور و پاسخ استاندارد دفاع]{
+	commonbox,
+	colback=BurgundySoft,
+	colframe=BurgundyDef,
+	colbacktitle=BurgundyDef,
+	segmentation style={draw=BurgundyDef!55, dashed, line width=0.7pt},
+	title={#1}
+}
+
+\newtcolorbox{checkpointbox}[1][جمع‌بندی طلایی این بخش]{
+	enhanced, breakable,
+	width=\textwidth,
+	colback=RowStripe,
+	colframe=NavyPrimary!55,
+	colbacktitle=NavyPrimary!15,
+	coltitle=NavyPrimary,
+	boxrule=0.7pt,
+	rightrule=3.5pt,
+	arc=3pt,
+	top=6pt, bottom=6pt, left=10pt, right=10pt,
+	toptitle=4pt, bottomtitle=4pt, lefttitle=10pt, righttitle=10pt,
+	before skip=8pt, after skip=10pt,
+	fonttitle=\bfseries\small,
+	title={#1}
+}
+
+% --- شکل‌ها: فایل‌ها را در پوشه figures کنار همین فایل بگذارید ---
+\newtcolorbox{figreadbox}[1][چگونه این شکل را بخوانیم]{
+	commonbox,
+	colback=white,
+	colframe=NavyPrimary!75,
+	colbacktitle=NavyPrimary!75,
+	title={#1}
+}
+\newcommand{\jfig}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{figures/#1.pdf}%
+		{\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/#1.pdf}}%
+		{\fbox{\parbox[c][3.5cm][c]{0.9\textwidth}{\centering محل شکل:\\ \lr{\texttt{\detokenize{figures/#1.pdf}}}}}}
+		\caption{#2}
+		\label{fig:#1}
+	\end{figure}%
+}
+
+\newcommand{\var}[1]{\textcolor{NavyPrimary}{\lr{\texttt{#1}}}}
+
+% ==============================================================================
+\begin{document}
+	% ==============================================================================
+	
+	% ==============================================================================
+	% صفحه جلد اختصاصی
+	% ==============================================================================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture, overlay]
+			\fill[NavyPrimary] (current page.north east) rectangle ([xshift=-1.4cm]current page.south east);
+			\fill[TealAccent] ([xshift=-1.4cm]current page.north east) rectangle ([xshift=-1.65cm]current page.south east);
+			\fill[NavySoft] ([xshift=-1.65cm]current page.north east) rectangle ([yshift=-4.3cm]current page.north west);
+		\end{tikzpicture}
+		
+		\vspace*{0.6cm}
+		\begin{flushright}
+			{\small\bfseries\color{TealAccent} مجموعه جزوه‌های تخصصی تسلط بر پژوهش و آمادگی دفاع (۶ جلد)}\\[0.3cm]
+			\colorbox{NavyPrimary}{\textcolor{white}{\bfseries\normalsize\quad جزوه چهارم از شش جزوه \quad}}\\[1.3cm]
+			
+			{\Huge\bfseries\color{NavyPrimary} اقتصادسنجی بیزی، الگوریتم \lr{MCMC}}\\[0.35cm]
+			{\Huge\bfseries\color{NavyPrimary} و آزمون شناسایی محلی ایس‌کِرو}\\[0.8cm]
+			
+			{\large\color{SlateMuted} کالبدشکافی متروپولیس–هستینگز، چگالی حاشیه‌ای، تشخیص همگرایی و ژاکوبین ممان‌ها در:}\\[0.25cm]
+			{\large\bfseries\color{TealAccent}\lr{When Inflation Never Left: Looking Through Cost-Push Shocks under Monetary-Base Rules}}
+		\end{flushright}
+		
+		\vspace{1.0cm}
+		
+		\begin{tcolorbox}[
+			enhanced,
+			width=\textwidth,
+			colback=white,
+			colframe=NavyPrimary!70,
+			boxrule=0.9pt,
+			rightrule=5pt,
+			arc=4pt,
+			top=10pt, bottom=10pt, left=14pt, right=14pt
+			]
+			\textbf{\color{NavyPrimary}آنچه پس از مطالعه این جزوه به‌طور کامل بر آن مسلط خواهید شد:}
+			\begin{enumerate}[leftmargin=*, itemsep=4pt]
+				\item چرا روش‌های کلاسیک (مثل حداکثر درست‌نمایی \lr{MLE}) روی الگوهای \lr{DSGE} به دردسر می‌افتند و \textbf{برآورد بیزی} چگونه پیشین‌ها و فیلتر کالمن را به هم وصل می‌کند.
+				\item درک شهودی و عملیاتی \textbf{الگوریتم متروپولیس–هستینگز گام تصادفی (\lr{RWMH})}، نقش ماتریس هسین، فلسفه دورریز ($50\%$ \lr{Burn-in}) و چرایی اجرای ۵ زنجیره و نگه‌داشتن $1{,}250{,}000$ نمونه.
+\item خواندن نمودارهای همگرایی: خودهمبستگی، آماره \lr{Geweke (1992)} و معیارهای \lr{Vehtari et al. (2021)} با $\max \widehat{R} = 1.0014$، کمینه \lr{Bulk-ESS} برابر $3{,}558$ و کمینه \lr{Tail-ESS} برابر $1{,}966$.
+\item تسلط بر \textbf{چگالی حاشیه‌ای داده‌ها (\lr{MDD})} (لاپلاس در برابر \lr{MHM})، \textbf{فاکتور بیز} $14.4$ و اینکه نردبان مدل‌ها چه می‌گوید و چه نمی‌گوید.
+				\item کالبدشکافی دقیق \textbf{آزمون شناسایی محلی \lr{Iskrev (2010)}}: عدد ۷۴ گشتاور از کجا می‌آید، رتبه کامل ۲۰ از ۲۰ و عدد شرطی $1.36 \times 10^3$ یعنی چه، و ۷ زوج همبسته برتر پسین چه می‌گویند.
+			\end{enumerate}
+		\end{tcolorbox}
+		
+		\vfill
+		
+		\begin{center}
+			\resizebox{\textwidth}{!}{%
+				\renewcommand{\arraystretch}{1.25}
+				\begin{tabular}{>{\bfseries\color{NavyPrimary}}r l >{\bfseries\color{NavyPrimary}}r l}
+					\toprule
+					نمونه‌گیری نهایی (\lr{V3}): & ۵ زنجیره $\times$ $500{,}000$ ($1{,}250{,}000$ معتبر) & تشخیص \lr{Vehtari}: & $\max\widehat{R} = 1.0014$ | $\min\text{\lr{Tail-ESS}} = 1{,}966$ \\
+					چگالی حاشیه‌ای (\lr{V3}): & \lr{Laplace} $= 993.54$ | \lr{MHM} $= 993.53$ & شناسایی ایس‌کِرو: & ژاکوبین $74 \times 20$ | رتبه کامل ۲۰ از ۲۰ \\
+					منابع محوری این جزوه: & \multicolumn{3}{l}{\lr{An \& Schorfheide (2007), Juillard (2018), Kass \& Raftery (1995), Geweke (1992, 1999),}} \\
+					& \multicolumn{3}{l}{\lr{Roberts \& Rosenthal (2001), Iskrev (2010), Fern\'{a}ndez-Villaverde (2010), Vehtari et al. (2021)}} \\
+					\bottomrule
+				\end{tabular}%
+			}
+		\end{center}
+	\end{titlepage}
+	
+	% ==============================================================================
+	% صفحه ۲: فهرست مطالب
+	% ==============================================================================
+	\newpage
+	\setcounter{page}{2}
+	\tableofcontents
+	\vspace{1cm}
+	
+	\begin{checkpointbox}[چرا این جزوه ستون فقرات فنی دفاع شماست؟]
+		در جلسات دفاع \lr{DSGE} در ایران — به‌ویژه در حضور داوران مسلط به اقتصادسنجی کلان — بخش زیادی از سوالات فنی دقیقاً درباره \textbf{«جعبه‌سیاه برآورد»} است: \emph{متروپولیس–هستینگز دقیقاً چه می‌کند؟ از کجا مطمئن هستید زنجیره همگرا شده؟ چرا افزودن یک پارامتر می‌تواند \lr{MDD} را پایین بیاورد؟ و وقتی در آزمون ایس‌کِرو رتبه ۲۰ از ۲۰ می‌گویید دقیقاً چه چیزی را آزموده‌اید؟} پس از خواندن این جزوه، هیچ‌یک از این مفاهیم برایتان جعبه‌سیاه نخواهد ماند و می‌توانید هر کدام را در سه جمله شفاف، دقیق و مستند به منبع توضیح دهید.
+	\end{checkpointbox}
+	
+	\clearpage
+	
+	% ==============================================================================
+	\section{فلسفه اقتصادسنجی بیزی در الگوهای \texorpdfstring{\lr{DSGE}}{DSGE}}
+	\label{sec:bayes_philosophy}
+	% ==============================================================================
+	
+	پس از آنکه مدل ساختاری را نوشتیم و آن را حول مسیر رشد متوازن خطی‌سازی کردیم، پرسش بزرگ اقتصادسنجی آغاز می‌شود: \textbf{مقدار عددی ۲۰ پارامتر مجهول مدل ($\boldsymbol{\theta}$) را چگونه از ۱۳۸ فصل داده ایران ($Y$) برآورد کنیم؟} در تاریخ اقتصاد کلان سه رویکرد برای این کار وجود داشته است: کالیبراسیون محض (\lr{Kydland \& Prescott, 1982})، برآورد حداکثر درست‌نمایی کلاسیک (\lr{MLE}) و \textbf{برآورد بیزی تمام‌اطلاعات (\lr{Full-Information Bayesian Estimation})} که از زمان مقالات \lr{Smets \& Wouters (2007)} و \lr{An \& Schorfheide (2007)} استاندارد طلایی بانک‌های مرکزی و ژورنال‌های بین‌المللی شده است.
+	
+	\subsection{چرا حداکثر درست‌نمایی کلاسیک (\texorpdfstring{\lr{MLE}}{MLE}) برای \texorpdfstring{\lr{DSGE}}{DSGE} کافی نیست؟}
+	
+	در روش کلاسیک \lr{MLE}، پژوهشگر فقط به دنبال نقطه‌ای از پارامترها می‌گردد که تابع درست‌نمایی داده‌ها $p(Y \mid \boldsymbol{\theta})$ را بیشینه کند. اما روی مدل‌های \lr{DSGE} و نمونه‌های محدود (مثل $138$ فصل داده ایران)، روش \lr{MLE} دچار سه بیماری مزمن می‌شود (\lr{Fern\'{a}ndez-Villaverde \& Guerr\'{o}n-Quintana, 2020; Pfeifer, 2013}):
+	\begin{enumerate}[leftmargin=*, itemsep=2pt]
+		\item \textbf{دشت‌های تخت و قله‌های متعدد:} تابع درست‌نمایی یک مدل \lr{DSGE} در فضای ۲۰ بعدی بسیار پیچیده و گاهی در برخی جهات (مثل تفکیک دقیق $\xi_p$ از $\chi_p$) بسیار تخت است؛ بنابراین بهینه‌ساز \lr{MLE} به راحتی در یک قله محلی گیر می‌افتد یا پارامترها را به مقادیر بی‌معنی اقتصادی (مثلاً چسبندگی قیمت $0.999$ یا منفی!) پرتاب می‌کند (\lr{Dilemma of Absurd Parameter Estimates}).
+		\item \textbf{نادیده گرفتن دانش پیشین اقتصادی:} ما از ده‌ها مطالعه خرد و کلان می‌دانیم که احتمال ثابت ماندن قیمت کالو ($\xi_p$) عددی بین $0$ و $1$ و معمولاً حول $0.6$ تا $0.8$ است؛ \lr{MLE} این دانش علمی را دور می‌ریزد.
+		\item \textbf{ناتوانی در مقایسه مدل‌های غیرتودرتو (\lr{Non-Nested}):} اگر بخواهید مدل اطلاعات ناقص را با همتای اطلاعات کاملش مقایسه کنید، آزمون نسبت درست‌نمایی کلاسیک کارایی دقیق ندارد، اما چارچوب بیزی با «فاکتور بیز» این مقایسه را به‌طور دقیق و منصفانه انجام می‌دهد.
+	\end{enumerate}
+	
+	\subsection{قضیه بیز و پیوند فیلتر کالمن با تابع درست‌نمایی}
+	
+	اساس اقتصادسنجی بیزی یک تساوی ساده و زیبا به نام \textbf{قضیه بیز} است:
+	\begin{equation}
+		\underbrace{p(\boldsymbol{\theta} \mid Y)}_{\text{توزیع پسین}}
+		\;=\;
+		\frac{\overbrace{p(Y \mid \boldsymbol{\theta})}^{\text{تابع درست‌نمایی (از فیلتر کالمن)}} \;\times\; \overbrace{p(\boldsymbol{\theta})}^{\text{توزیع پیشین}}}{\underbrace{p(Y)}_{\text{چگالی حاشیه‌ای داده‌ها (\lr{MDD})}}}
+		\;\propto\;
+		p(Y \mid \boldsymbol{\theta}) \cdot p(\boldsymbol{\theta}).
+		\label{eq:bayes_rule}
+	\end{equation}
+	از آنجا که مخرج $p(Y)$ به $\boldsymbol{\theta}$ وابسته نیست (یک عدد ثابت برای یک مدل مشخص است)، برای برآورد پارامترها کافی است صورت کسر، یعنی \textbf{هسته پسین} ($p(Y \mid \boldsymbol{\theta}) p(\boldsymbol{\theta})$) را بررسی کنیم. اما در اینجا یک سوال کلیدی پیش می‌آید: \textbf{مگر در مدل \lr{DSGE} ما متغیرهای پرشمار مشاهده‌ناپذیر (مثل شکاف تولید، هزینه نهایی، باورهای کالمن و شوک‌ها) نداریم؟ پس تابع درست‌نمایی $p(Y \mid \boldsymbol{\theta})$ برای ۴ متغیر مشاهده‌پذیر چگونه محاسبه می‌شود؟}
+	
+	پاسخ در \textbf{فیلتر کالمن خطی} (در سطح اقتصادسنجی، نه فقط درون مدل!) نهفته است. به ازای هر بردار آزمایشی از ۲۰ پارامتر $\boldsymbol{\theta}$، نرم‌افزار \lr{Dynare} پنج مرحله زیر را در چند میلی‌ثانیه اجرا می‌کند:
+	
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+			node distance=0.55cm and 0.45cm,
+			stepbox/.style={
+				rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+				line width=1.05pt, align=center, text width=2.85cm, minimum height=2.05cm,
+				font=\scriptsize, drop shadow={opacity=0.10}
+			},
+			arr/.style={-{Stealth[length=2.3mm]}, line width=0.95pt, draw=NavyPrimary}
+			]
+			
+			\node[stepbox=NavyPrimary] (s1)
+			{\textbf{گام ۱: حل مدل}\\[3pt]
+				تبدیل معادلات به فرم فضای حالت\\
+				بررسی شرط یکتایی و پایداری \lr{QZ}};
+			
+			\node[stepbox=TealAccent, left=0.52cm of s1] (s2)
+			{\textbf{گام ۲: فیلتر کالمن}\\[3pt]
+				پیش‌بینی مرحله‌به‌مرحله ۱۳۸ فصل داده\\
+				محاسبه خطاهای پیش‌بینی $\mathbf{v}_t$ و کوواریانس $\mathbf{F}_t$};
+			
+			\node[stepbox=AmberWarm, left=0.52cm of s2] (s3)
+			{\textbf{گام ۳: درست‌نمایی}\\[3pt]
+				تجزیه خطای پیش‌بینی:\\
+				$\ln p(Y\mid\boldsymbol{\theta}) = \sum_{t=1}^{138} \ln p(\mathbf{y}_t \mid \mathbf{y}_{1:t-1})$};
+			
+			\node[stepbox=NavyPrimary, left=0.52cm of s3] (s4)
+			{\textbf{گام ۴: ترکیب با پیشین}\\[3pt]
+				جمع با لگاریتم پیشین:\\
+				$\ln \mathcal{K}(\boldsymbol{\theta}) = \ln p(Y\mid\boldsymbol{\theta}) + \ln p(\boldsymbol{\theta})$};
+			
+			\node[stepbox=BurgundyDef, left=0.52cm of s4] (s5)
+			{\textbf{گام ۵: \lr{MCMC}}\\[3pt]
+				ارسال نمره به متروپولیس–هستینگز\\
+				تصمیم پذیرش یا رد نقطه $\boldsymbol{\theta}^*$};
+			
+			\draw[arr] (s1.west) -- (s2.east);
+			\draw[arr] (s2.west) -- (s3.east);
+			\draw[arr] (s3.west) -- (s4.east);
+			\draw[arr] (s4.west) -- (s5.east);
+			
+			% فلش بازگشت حلقه
+			\draw[arr, dashed, SlateMuted] (s5.south) -- ++(0,-0.55) -| node[below, font=\scriptsize\color{SlateMuted}, pos=0.25] {تکرار $2{,}500{,}000$ بار (۵ زنجیره $\times$ $500{,}000$) برای ترسیم کل توزیع پسین!} (s1.south);
+			
+		\end{tikzpicture}}
+		\caption{خط لوله ۵ مرحله‌ای ارزیابی یک نقطه پارامتری $\boldsymbol{\theta}$ در برآورد بیزی \lr{DSGE} در \lr{Dynare}}
+		\label{fig:bayes_pipeline}
+	\end{figure}
+	
+	\subsection{منطق انتخاب ۴ خانواده توزیع پیشین در مدل پایه ما}
+	
+	توزیع‌های پیشین در جدول ۱ مقاله ما تصادفی انتخاب نشده‌اند؛ بلکه هر خانواده توزیع دقیقاً متناسب با \textbf{دامنه ریاضی مجاز آن پارامتر} انتخاب شده است (\lr{An \& Schorfheide, 2007; Juillard, 2018}):
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item \textbf{توزیع بتا (\lr{Beta}):} محدود به بازه $(0, 1)$؛ برای تمام پارامترهای چسبندگی، شاخص‌بندی، عادت، هموارسازی و پایداری ($\xi_p$، $\iota_p$، $\chi_p$، $h$، $\rho_\mu$، $\rho_v$، $\rho_P$، $\rho_T$). یادآوری: برای جلوگیری از جابه‌جایی برچسب، تکیه‌گاه $\rho_P$ از $0.60$ تا $0.995$ و تکیه‌گاه $\rho_T$ از $0.001$ تا $0.50$ قفل شده است.
+		\item \textbf{توزیع گاما (\lr{Gamma}):} محدود به اعداد اکیداً مثبت $(0, \infty)$؛ برای پارامترهای مثبتی مثل انحنای تقاضای پول ($\nu$)، ضرایب واکنش قاعده پولی ($\phi_\pi, \phi_y$) و نسبت نوسان شوک‌ها ($\mathrm{ratio}_T$ دست‌کم $1.1$).
+		\item \textbf{توزیع معکوس‌گاما (\lr{Inverse-Gamma}):} استاندارد جهانی برای انحراف معیار شوک‌های ساختاری و خطاهای اندازه‌گیری ($\sigma_P$، $\sigma_d$، $\sigma_\mu$، $\sigma_v$، $\sigma_{me,y}$، $\sigma_{me,m}$، $\sigma_{me,h}$) که باید اکیداً مثبت و دارای دم راست منعطف باشند تا در صورت وجود شوک‌های بزرگ در داده‌های ایران، دست داده را نبندند.
+\item \textbf{توزیع نرمال (\lr{Normal}):} برای \textbf{همراهی پولی $\psi_{am}$} توزیع نرمال با میانگین صفر و انحراف معیار $1$ (محدود به بازه $-3$ تا $3$) گذاشتیم. این انتخاب بی‌طرف (\lr{Agnostic}) است: علامت از پیش تحمیل نشده است. پسین به میانگین $0.705$ (مد $0.641$) رسید و بازه $90\%$ \lr{HPD} آن از $0.345$ تا $1.069$، یعنی کاملاً مثبت، است. پس درون این مدل، داده‌ها درباره علامت همراهی روشن حرف می‌زنند.
+	\end{itemize}
+	
+	% ==============================================================================
+	\section{درون موتور \texorpdfstring{\lr{MCMC}}{MCMC}: الگوریتم متروپولیس–هستینگز چگونه کار می‌کند؟}
+	\label{sec:mh_algorithm}
+	% ==============================================================================
+	
+	چرا پس از نوشتن قضیه بیز \eqref{eq:bayes_rule} به یک الگوریتم شبیه‌سازی مثل \textbf{متروپولیس–هستینگز (\lr{Metropolis--Hastings})} نیاز داریم؟ چون در یک مدل \lr{DSGE} با ۲۰ پارامتر، شکل توزیع پسین $p(\boldsymbol{\theta} \mid Y)$ هیچ فرمول تحلیلی بسته‌ای (مثل نرمال یا تی‌استیودنت) ندارد و نمی‌توانیم میانگین، واریانس یا بازه $90\%$ \lr{HPD} آن را با انتگرال‌گیری دستی در فضای ۲۰ بعدی حساب کنیم!
+	
+	راه‌حل هوشمندانه روش‌های \textbf{مونت‌کارلو با زنجیره مارکوف (\lr{MCMC})} آن است که به‌جای انتگرال‌گیری مستقیم، یک «نمونه تصادفی بسیار بزرگ» (در کار ما $1{,}250{,}000$ بردار ۲۰ عددی) تولید می‌کنند به‌گونه‌ای که چگالی نقاط در هر ناحیه دقیقاً متناسب با ارتفاع توزیع پسین واقعی در آن ناحیه باشد. سپس میانگین نمونه، هیستوگرام نمونه و بازه $90\%$ نمونه دقیقاً همان میانگین، چگالی و بازه پسین ما خواهند بود!
+	
+	\subsection{استعاره «کوهنورد در مه» و گام‌های دقیق الگوریتم \texorpdfstring{\lr{RWMH}}{RWMH}}
+	
+	\begin{intuitionbox}[شهود الگوریتم متروپولیس–هستینگز: استعاره کوهنورد در کوهستان مه‌آلود]
+		تصور کنید در یک کوهستان ۲۰ بعدی و کاملاً مه‌آلود هستید؛ ارتفاع هر نقطه دقیقاً برابر «احتمال پسین» آن نقطه است ($\mathcal{K}(\boldsymbol{\theta}) = p(Y\mid\boldsymbol{\theta}) p(\boldsymbol{\theta})$). نقشه کل کوهستان را ندارید، فقط یک ارتفاع‌سنج دقیق (فیلتر کالمن + پیشین) دستتان است که هر کجا پا بگذارید، ارتفاع همان یک نقطه را به شما می‌گوید. هدفتان این است که آن‌قدر در کوهستان قدم بزنید که ردپاهایتان نقشه دقیق قله‌ها و دامنه‌ها را بسازد.
+		
+		\textbf{قانون قدم زدن متروپولیس–هستینگز (\lr{Random-Walk MH}):}
+		\begin{enumerate}[leftmargin=*, itemsep=2pt]
+			\item \textbf{مرحله صفر (پیدا کردن قله و شیب کوه):} اول با یک الگوریتم بهینه‌سازی عددی (در کد ما گزینه \var{mode\_compute=5} داینر، و در صورت خطا گزینه $1$) به بالاترین قله یعنی \textbf{مد پسین ($\hat{\boldsymbol{\theta}}_{\text{mode}}$)} می‌روید و میزان انحنای کوه در اطراف قله یعنی \textbf{معکوس ماتریس هسین ($\mathbf{\Sigma}_{\text{mode}} = -\mathbf{H}^{-1}$)} را اندازه می‌گیرید تا بفهمید در کدام جهت کوه تیز است و در کدام جهت پهن.
+			\item \textbf{مرحله ۱ (پیشنهاد گام تصادفی):} از مکان فعلی‌تان ($\boldsymbol{\theta}^{(i-1)}$)، یک گام تصادفی به نقطه کاندیدا ($\boldsymbol{\theta}^*$) پیشنهاد می‌دهید:
+			\[
+			\boldsymbol{\theta}^* = \boldsymbol{\theta}^{(i-1)} + c \cdot \boldsymbol{\eta}_i,
+			\qquad \boldsymbol{\eta}_i \sim \mathcal{N}\!\left(\mathbf{0},\; \mathbf{\Sigma}_{\text{mode}}\right).
+			\]
+			\item \textbf{مرحله ۲ (محاسبه نسبت ارتفاع و تصمیم پذیرش):} ارتفاع نقطه جدید را با ارتفاع نقطه فعلی مقایسه می‌کنید:
+			\[
+			r = \frac{\mathcal{K}(\boldsymbol{\theta}^*)}{\mathcal{K}(\boldsymbol{\theta}^{(i-1)})}
+			= \exp\!\Big(\ln\mathcal{K}(\boldsymbol{\theta}^*) - \ln\mathcal{K}(\boldsymbol{\theta}^{(i-1)})\Big).
+			\]
+			\begin{itemize}[leftmargin=*, itemsep=1pt]
+				\item \textbf{اگر نقطه جدید بالاتر بود ($r \ge 1$):} \textbf{حتماً} به آنجا می‌روید!
+				\item \textbf{اگر نقطه جدید پایین‌تر بود ($r < 1$):} با احتمال $r$ (مثلاً با انداختن یک تاس یا تولید عدد تصادفی یکنواخت $u \sim U(0,1)$ و چک کردن $u \le r$) باز هم به آن نقطه پایین‌تر می‌روید، و با احتمال $1-r$ سر جای قبلی خود می‌مانید ($\boldsymbol{\theta}^{(i)} = \boldsymbol{\theta}^{(i-1)}$)!
+			\end{itemize}
+		\end{enumerate}
+		\textbf{چرا گاهی باید به پایین هم برویم؟} اگر همیشه فقط بالا بروید، روی نوک قله (مد) گیر می‌کنید و هرگز نمی‌فهمید دامنه کوه (واریانس و بازه $90\%$ \lr{HPD}) چقدر پهن است! پذیرش احتمالیِ گام‌های روبه‌پایین دقیقاً همان رازی است که باعث می‌شود کوهنورد هم قله را بگردد و هم دامنه‌ها را دقیقاً به نسبت ارتفاعشان کاوش کند!
+	\end{intuitionbox}
+	
+	\subsection{مثال ۱ (اعداد فرضی): سه گام متروپولیس–هستینگز روی پارامتر \texorpdfstring{$\psi_{am}$}{psi\_am}}
+	
+	\begin{examplebox}[سه تکرار نمونه برای فهم سازوکار؛ اعداد فرضی‌اند، نه خروجی اجرا]
+		فرض کنید زنجیره شماره ۱ ما در تکرار $i=10{,}000$ در نزدیکی مد قرار دارد، جایی که $\psi_{am} = 0.64$ و لگاریتم هسته پسین برابر $\ln\mathcal{K} = 1049.20$ است. ببینید در سه تکرار بعدی چه می‌تواند رخ دهد:
+		\begin{enumerate}[leftmargin=*, itemsep=3pt]
+			\item \textbf{تکرار اول (گام روبه‌بالا — پذیرش قطعی):} نقطه کاندیدای $\psi_{am}^* = 0.68$ پیشنهاد می‌شود و فیلتر کالمن لگاریتم پسین آن را $1049.55$ می‌دهد. تفاوت برابر $+0.35 > 0$ است، پس $r = e^{0.35} = 1.42 \ge 1$. \textbf{گام با احتمال $100\%$ پذیرفته می‌شود} و زنجیره به $0.68$ می‌رود.
+			\item \textbf{تکرار دوم (گام کمی روبه‌پایین — آزمون شانس):} نقطه کاندیدای $\psi_{am}^* = 0.89$ (در دامنه راست توزیع) پیشنهاد می‌شود و لگاریتم پسین به $1048.86$ افت می‌کند. تفاوت برابر $-0.69$ است، پس نسبت پذیرش برابر $r = e^{-0.69} = \mathbf{0.50}$ است. کامپیوتر یک عدد تصادفی یکنواخت می‌کشد؛ فرض کنید $u = 0.31$ بیاید. چون $0.31 \le 0.50$ است، \textbf{این گام روبه‌پایین پذیرفته می‌شود!} به همین دلیل زنجیره دامنه‌های توزیع را نیز می‌بیند.
+			\item \textbf{تکرار سوم (پرش خیلی پرت — رد قطعی):} نقطه کاندیدای $\psi_{am}^* = -0.10$ (مخالف داده‌های ایران) پیشنهاد می‌شود و لگاریتم پسین به $1041.00$ سقوط می‌کند! تفاوت برابر $-7.86$ و نسبت پذیرش برابر $r = e^{-7.86} = \mathbf{0.00039}$ (کمتر از چهار صدم درصد) است. عدد تصادفی $u = 0.44$ می‌آید؛ چون $0.44 > 0.00039$ است، \textbf{گام رد می‌شود} و زنجیره همان نقطه قبلی ($0.89$) را یک بار دیگر ثبت می‌کند.
+		\end{enumerate}
+	\end{examplebox}
+	
+\subsection{نرخ پذیرش هدف و دوره گرمایش}
+
+در گام ۱ الگوریتم، عدد مقیاس‌گذار $c$ (در داینر \var{mh\_jscale}) اندازه گام را کنترل می‌کند. نتیجه نظری \lr{Roberts, Gelman \& Gilks (1997)} و \lr{Roberts \& Rosenthal (2001)} آن است که در ابعاد بالا نرخ پذیرش بهینه حدود $23.4\%$ است. در کد ما هدف $25\%$ تعیین شده و داینر مقدار $c$ را خودکار با همین هدف تنظیم می‌کند.
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+\item \textbf{اگر $c$ خیلی کوچک باشد:} تقریباً همه گام‌ها پذیرفته می‌شوند، اما حرکت بسیار کند است و خودهمبستگی نزدیک $1$ می‌شود.
+\item \textbf{اگر $c$ خیلی بزرگ باشد:} تقریباً همه گام‌ها رد می‌شوند و زنجیره مدت‌ها روی یک نقطه می‌ماند.
+\end{itemize}
+بخش اول هر زنجیره صرف رسیدن به ناحیه اصلی پسین می‌شود؛ پس \textbf{$50\%$ ابتدایی هر زنجیره} ($250{,}000$ تکرار از هر $500{,}000$) دور ریخته شد و جدول‌ها و نمودارها روی \textbf{$1{,}250{,}000$ نمونه باقی‌مانده} ($5 \times 250{,}000$) ساخته شدند.
+	
+	% ==============================================================================
+	\clearpage
+\section{تشخیص همگرایی \texorpdfstring{\lr{MCMC}}{MCMC}: جدول و شکل‌های زنجیره}
+\label{sec:convergence}
+	% ==============================================================================
+	
+چطور نشان دهیم که پنج کوهنورد ما به یک نقشه واحد و پایدار رسیده‌اند و با اجرای طولانی‌تر، میانگین‌ها تغییر معناداری نمی‌کرد؟ هیچ آزمونی همگرایی را «اثبات» نمی‌کند، اما چهار معیار مکمل کنار هم شواهد محکمی می‌دهند:
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{کارنامه کامل تشخیص همگرایی \lr{MCMC} مدل پایه نهایی (۵ زنجیره موازی)}
+		\label{tab:mcmc_diag_j4}
+		\resizebox{\textwidth}{!}{%
+			\renewcommand{\arraystretch}{1.24}
+			\footnotesize
+			\setlength{\tabcolsep}{5pt}
+			\begin{tabular}{llccc}
+				\toprule
+				\rowcolor{NavyPrimary}
+				\textcolor{white}{\textbf{شاخص همگرایی}} & \textcolor{white}{\textbf{منبع و نمونه مبنا}} & \textcolor{white}{\textbf{آستانه استاندارد}} & \textcolor{white}{\textbf{مقدار مدل پایه \lr{V3}}} & \textcolor{white}{\textbf{تفسیر علمی}} \\
+				\midrule
+خودهمبستگی وقفه ۱۰ & رقیق‌شده $100{,}000$ & هرچه کمتر، بهتر & میانگین $0.162$؛ بیشینه $0.452$ & حافظه کوتاه \\
+\rowcolor{RowStripe}
+خودهمبستگی وقفه ۵۰ & رقیق‌شده $100{,}000$ & نزدیک صفر & میانگین $0.017$؛ بیشینه $0.147$ & میرایی تقریباً کامل \\
+آماره \lr{Geweke (1992)} & رقیق‌شده، پنجره $4\%$ & بیشتر در بازه $\pm 2$ & ۱۸ از ۲۰؛ $\max|z|=2.02$ & سازگار با پایایی \\
+\rowcolor{TealSoft}
+$\widehat{R}$ رتبه‌ای تاشده & $1{,}250{,}000$ & کمتر از $1.01$ & بیشینه $1.0014$ ($\sigma_P$) & توافق زنجیره‌ها \\
+\rowcolor{TealSoft}
+\lr{Bulk-ESS} & $1{,}250{,}000$ & بیشتر از $400$ & کمینه $3{,}558$ ($\sigma_P$) & دقت مرکز توزیع \\
+\rowcolor{TealSoft}
+\lr{Tail-ESS} & $1{,}250{,}000$ & بیشتر از $400$ & کمینه $1{,}966$ ($\sigma_P$) & دقت دم‌ها و \lr{HPD} \\
+				\bottomrule
+			\end{tabular}%
+		}
+	\end{table}
+	
+	\subsection{تفاوت چهار معیار همگرایی به زبان ساده}
+	
+	\begin{enumerate}[leftmargin=*, itemsep=3pt]
+		\item \textbf{خودهمبستگی زنجیره (\lr{Chain ACF}):} چون هر گام متروپولیس–هستینگز از گام قبلی شروع می‌شود، نمونه‌های متوالی مستقل نیستند. هرچه خودهمبستگی سریع‌تر به صفر برسد، زنجیره بهتر مخلوط شده (\lr{Good Mixing}). در مدل ما میانگین خودهمبستگی از $0.162$ در وقفه ۱۰ به $0.017$ در وقفه ۵۰ می‌رسد (روی نمونه رقیق‌شده).
+		\item \textbf{آماره \lr{Geweke (1992)} (\lr{Convergence Diagnostic, CD}):} میانگین $10\%$ اول زنجیره را با میانگین $50\%$ آخر آن مقایسه می‌کند و اختلاف را بر خطای استاندارد طیفی (با پنجره $4\%$ بارتلت) تقسیم می‌نماید تا یک آماره $z$ بسازد. اگر زنجیره پایا باشد، بیشتر مقادیر باید داخل بازه $\pm 2$ بیفتند.
+		\item \textbf{آماره $\widehat{R}$ رتبه‌بندی‌شده تاشده (\lr{Rank-Normalized Folded $\widehat{R}$} — \lr{Vehtari et al., 2021}):} نسخه مدرن و بسیار سخت‌گیرانه‌تر آماره کلاسیک بروکس–گلمن است. هر یک از ۵ زنجیره را نصف می‌کند (۱۰ نیم‌زنجیره) و می‌سنجد آیا \emph{واریانس بین زنجیره‌ها} در قیاس با \emph{واریانس درون آنها} ناچیز است — هم در مرکز توزیع و هم در دم‌ها (با تا زدن حول میانه). آستانه سخت‌گیرانه \lr{Vehtari et al. (2021)} عدد $1.01$ است؛ بیشترین مقدار در ۲۰ پارامتر ما $1.0014$ است.
+		\item \textbf{حجم نمونه مؤثر (\lr{Bulk-ESS} و \lr{Tail-ESS}):} چون نمونه‌های \lr{MCMC} همبستگی پیاپی دارند، $1{,}250{,}000$ نمونه وابسته معادل چند نمونه \emph{کاملاً مستقل} اطلاعات می‌دهد؟ \lr{Bulk-ESS} دقت برآورد میانگین و میانه را می‌سنجد و \lr{Tail-ESS} دقت برآورد صدک‌های $5\%$ و $95\%$ (یعنی کران‌های \lr{HPD}) را می‌سنجد. حداقل توصیه‌شده $400$ است و کمترین مقدار ما $3{,}558$ در مرکز و $1{,}966$ در دم‌هاست.
+	\end{enumerate}
+	
+\begin{examplebox}[مثال ۲: دو پارامتر در آزمون \lr{Geweke} کمی از $\pm 2$ بیرون‌اند؛ مشکل است؟]
+اگر داور پرسید «چرا فقط ۱۸ از ۲۰؟»:
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+\item بیشینه قدرمطلق $2.02$ است، یعنی خروج مرزی. حتی در زنجیره کاملاً پایا، به‌طور متوسط حدود یک پارامتر از بیست تا، صرفاً تصادفی، بیرون از $\pm 1.96$ می‌افتد.
+\item معیارهای چندزنجیره‌ای (\lr{Vehtari et al., 2021}) روی همه $1{,}250{,}000$ نمونه، $\widehat{R}$ حداکثر $1.0014$ و \lr{ESS} بسیار بالاتر از آستانه می‌دهند.
+\end{itemize}
+\end{examplebox}
+
+\jfig{23_convergence_summary}{خلاصه همگرایی ۲۰ پارامتر}
+
+\begin{figreadbox}
+\textbf{ساختار:} هر سطر یک پارامتر. چپ $\widehat{R}$ با خط‌چین قرمز آستانه $1.01$. راست حجم نمونه مؤثر در مقیاس لگاریتمی: دایره سبز \lr{Bulk}، مربع بنفش \lr{Tail}، خط‌چین قرمز آستانه $400$.
+
+\textbf{چگونه بخوانید:} همه نقطه‌ها باید در چپِ خط اول و راستِ خط دوم باشند. ضعیف‌ترین سطر $\sigma_P$ است ($\widehat{R}=1.0014$ و \lr{Tail-ESS} برابر $1{,}966$)، که هنوز حدود پنج برابر آستانه است. بعد از آن $\rho_P$ (برابر $2{,}485$) و $\mathrm{ratio}_T$ (برابر $3{,}513$) قرار دارند.
+
+\textbf{معنا:} کندترین‌ها همان پارامترهای تفکیک شوک پایدار از گذرا هستند، یعنی جایی که داده مستقیماً چیزی نمی‌بیند. از $1.25$ میلیون برداشت، برای $\sigma_P$ فقط چند هزار «نمونه مستقل» درمی‌آید؛ دلیل اجرای طولانی همین است.
+\end{figreadbox}
+
+\begin{figreadbox}
+\textbf{روش خواندن پنج شکل ردپا (مشترک):} هر سطر یک پارامتر. چپ: برداشت‌های پس از گرمایش، پنج زنجیره با پنج رنگ. راست: توزیع همان پنج زنجیره (محور عمودی مقدار پارامتر است).
+
+سه چیز را چک کنید: (۱) ردپا نوار ضخیم و بی‌روند باشد، نه خط موج‌دار کشیده؛ (۲) رنگ‌ها درهم باشند و هیچ زنجیره‌ای جدا نماند؛ (۳) پنج منحنی راست روی هم بیفتند. توجه: این تفسیرها از روی داده و کد رسم نوشته شده‌اند؛ خود تصویر را با همین فهرست وارسی کنید.
+\end{figreadbox}
+
+\jfig{24_trace_base_inc_1}{ردپای زنجیره‌ها: $\xi_p$، $\iota_p$، $\chi_p$، $h$}
+\begin{figreadbox}
+\lr{Bulk-ESS} به‌ترتیب $6{,}812$ و $13{,}740$ و $18{,}970$ و $9{,}930$. برای $\chi_p$ توزیع راست پهن است (بازه از $0.16$ تا $0.79$): پهن بودن نشانه همگرا نشدن نیست، نشانه کم‌اطلاعی داده است.
+\end{figreadbox}
+
+\jfig{24_trace_base_inc_2}{ردپای زنجیره‌ها: $\nu$، $\rho_\mu$، $\phi_\pi$، $\phi_y$}
+\begin{figreadbox}
+$\phi_\pi$ دم راست بلند دارد (مد $1.02$ و میانگین $1.24$)، پس در ردپا جهش‌های رو به بالا طبیعی است و \lr{Tail-ESS} آن ($5{,}502$) از سه پارامتر دیگر کمتر است.
+\end{figreadbox}
+
+\jfig{24_trace_base_inc_3}{ردپای زنجیره‌ها: $\psi_{am}$، $\sigma_P$، $\mathrm{ratio}_T$، $\sigma_d$}
+\begin{figreadbox}
+دو سطر میانی دشوارترین‌اند: $\sigma_P$ (\lr{Bulk} برابر $3{,}558$) و $\mathrm{ratio}_T$ (برابر $4{,}533$) روی یک تیغه با همبستگی $-0.82$ حرکت می‌کنند. $\psi_{am}$ باید تقریباً همیشه بالای صفر بماند.
+\end{figreadbox}
+
+\jfig{24_trace_base_inc_4}{ردپای زنجیره‌ها: $\sigma_\mu$، $\sigma_v$، $\rho_v$، $\rho_P$}
+\begin{figreadbox}
+پسین $\rho_P$ به کران بالای مجاز $0.995$ نزدیک است (بازه $90\%$ از $0.950$ تا $0.994$)؛ منتظر توزیعی باشید که به سقف تکیه داده است. \lr{Tail-ESS} آن $2{,}485$ است.
+\end{figreadbox}
+
+\jfig{24_trace_base_inc_5}{ردپای زنجیره‌ها: $\rho_T$، $\sigma_{me,y}$، $\sigma_{me,m}$، $\sigma_{me,h}$}
+\begin{figreadbox}
+آمیزش این گروه خوب است (\lr{Bulk} بالای $9{,}000$). سه پارامتر آخر خطای اندازه‌گیری‌اند؛ $\sigma_{me,h}$ حول $0.031$ می‌نشیند، یعنی خطای پایه پولی بزرگ برآورد شده است.
+\end{figreadbox}
+
+\jfig{25_mixing_base_inc}{سرعت فراموشی گذشته: خودهمبستگی و \lr{Geweke}}
+\begin{figreadbox}
+\textbf{چپ:} جدول رنگی خودهمبستگی متوسط در وقفه‌های $1$، $10$، $50$، $100$، $500$ و $1000$ برداشتِ \emph{خام}. پررنگ یعنی همبسته. هر سطر باید از چپ به راست کم‌رنگ شود. مقدار بالا در وقفه‌های کوتاه برای \lr{RWMH} طبیعی است.
+
+\textbf{راست:} آماره $z$ برای هر زنجیره جدا؛ نوار کم‌رنگ $\pm 1.96$ است. چند نقطه پراکنده بیرون نوار طبیعی است؛ نگران‌کننده آن است که همه پنج نقطه یک سطر در یک سمت بیرون بزنند.
+
+\textbf{دام دفاع:} این شکل با جدول بالا یک‌به‌یک مقایسه‌پذیر نیست. جدول روی نمونه رقیق‌شده (وقفه ۱۰ آن تقریباً معادل $125$ برداشت خام) و با پنجره بارتلت است؛ شکل روی برداشت خام و با خطای دسته‌ای (\lr{batch means}).
+\end{figreadbox}
+
+\clearpage
+\subsection{داده‌ها چه آموختند؟ پیشین در برابر پسین}
+
+\begin{figreadbox}
+\textbf{روش خواندن پنج شکل بعدی (مشترک):} خاکستری پیشین، سبز پسین. اگر سبز باریک‌تر شده، داده اطلاعات داده است؛ اگر جابه‌جا شده، داده باور اولیه را اصلاح کرده است. اگر دو منحنی تقریباً یکی باشند، عدد گزارش‌شده بیشتر از پیشین آمده است. «نسبت» در زیر یعنی انحراف معیار پسین تقسیم بر پیشین؛ هرچه کوچک‌تر، یادگیری بیشتر.
+\end{figreadbox}
+
+\jfig{16_what_data_taught_us_1}{پیشین و پسین: $\xi_p$، $\iota_p$، $\chi_p$، $h$}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item $\xi_p$: از $0.75$ به $0.72$ (نسبت $0.51$)؛ هر فصل حدود $28\%$ بنگاه‌ها دوباره بهینه‌سازی می‌کنند.
+\item $\iota_p$: از $0.50$ به $0.19$ (نسبت $0.44$)؛ شاخص‌بندی به تورم گذشته ضعیف است.
+\item $\chi_p$: میانگین $0.47$ و نسبت $0.96$؛ داده تقریباً چیزی نیاموخت. درباره‌اش حکم قطعی ندهید.
+\item $h$: از $0.50$ به $0.55$ (نسبت $0.74$)؛ یادگیری متوسط.
+\end{itemize}
+\end{figreadbox}
+
+\jfig{16_what_data_taught_us_2}{پیشین و پسین: $\nu$، $\rho_\mu$، $\phi_\pi$، $\phi_y$}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item $\nu$: از $1.25$ به $1.10$ (نسبت $0.48$).
+\item $\rho_\mu$: از $0.65$ به $0.74$؛ رشد پایه پولی ماندگارتر از باور اولیه است.
+\item $\phi_\pi$: میانگین $1.24$، بازه از $0.48$ تا $1.94$ (نسبت $0.79$)؛ شدت واکنش به تورم نامطمئن است.
+\item $\phi_y$: از $0.15$ به $0.12$؛ واکنش به تولید کوچک است.
+\end{itemize}
+\end{figreadbox}
+
+\jfig{16_what_data_taught_us_3}{پیشین و پسین: $\psi_{am}$، $\sigma_P$، $\mathrm{ratio}_T$، $\sigma_d$}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item $\psi_{am}$: \textbf{مهم‌ترین تصویر.} از صفر به $0.705$ (نسبت $0.22$، یعنی کاهش حدود $95\%$ واریانس).
+\item $\sigma_P$: میانگین $0.0030$ (نسبت $0.83$)؛ یادگیری محدود.
+\item $\mathrm{ratio}_T$: میانگین از $6$ به $8.17$ رفت اما باریک نشد (نسبت $1.04$). جابه‌جایی داریم، دقت بیشتر نه.
+\item $\sigma_d$: از $0.010$ به $0.0042$ (نسبت $0.12$)؛ داده بسیار گویاست.
+\end{itemize}
+\end{figreadbox}
+
+\jfig{16_what_data_taught_us_4}{پیشین و پسین: $\sigma_\mu$، $\sigma_v$، $\rho_v$، $\rho_P$}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item $\sigma_\mu$: میانگین $0.017$ (نسبت $0.34$).
+\item $\sigma_v$: از $0.02$ به $0.039$؛ شوک ضریب فزاینده حدود دو برابر باور اولیه.
+\item $\rho_v$: از $0.80$ به $0.975$ (نسبت $0.10$)؛ تغییرات ضریب فزاینده بسیار ماندگار است.
+\item $\rho_P$: میانگین $0.971$ (نسبت $0.60$)؛ جزء پایدار واقعاً ماندگار است، ولی پیشین هم همین حوالی بود.
+\end{itemize}
+\end{figreadbox}
+
+\jfig{16_what_data_taught_us_5}{پیشین و پسین: $\rho_T$، $\sigma_{me,y}$، $\sigma_{me,m}$، $\sigma_{me,h}$}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item $\rho_T$: میانگین $0.13$ (نسبت $0.85$)؛ حدود نیمی از اطلاعات از پیشین است (سهم درست‌نمایی در انحنا $49\%$).
+\item $\sigma_{me,y}$: از $0.01$ به $0.019$؛ $\sigma_{me,m}$: به $0.0072$.
+\item $\sigma_{me,h}$: از $0.01$ به $0.031$. اگر واحدها اعشاری باشند، حدود $3.1$ واحد درصد در رشد فصلی پایه. برازش مدل به این خطاها حساس است (جدول نردبان را ببینید)؛ پنهانش نکنید.
+\end{itemize}
+\end{figreadbox}
+	
+	% ==============================================================================
+	\clearpage
+	\section{انتخاب مدل بیزی: چگالی حاشیه‌ای (\texorpdfstring{\lr{MDD}}{MDD})، فاکتور بیز و تیغ اوکام}
+	\label{sec:mdd_bf}
+	% ==============================================================================
+	
+	مخرج قضیه بیز یعنی $p(Y \mid \mathcal{M})$ که به آن \textbf{چگالی حاشیه‌ای داده‌ها (\lr{Marginal Data Density, MDD})} می‌گویند، مهم‌ترین معیار جهان برای مقایسه علمی مدل‌های \lr{DSGE} است. اما دقیقاً چیست؟
+	
+	\subsection{شهود چگالی حاشیه‌ای داده‌ها و «تیغ اوکام بیزی»}
+	
+	چگالی حاشیه‌ای داده‌ها برابر \textbf{میانگین وزن‌دار درست‌نمایی در سراسر فضای پارامتری} است، جایی که اوزان دقیقاً توسط توزیع پیشین تعیین می‌شوند:
+	\begin{equation}
+		p(Y \mid \mathcal{M}) = \int_{\boldsymbol{\Theta}} p(Y \mid \boldsymbol{\theta}, \mathcal{M})\, p(\boldsymbol{\theta} \mid \mathcal{M})\, d\boldsymbol{\theta}.
+		\label{eq:mdd_def}
+	\end{equation}
+	به تفاوت بنیادین این معیار با حداکثر درست‌نمایی (\lr{MLE}) دقت کنید:
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item در \lr{MLE}، شما فقط به \textbf{ارتفاع نوک قله} نگاه می‌کنید؛ پس هرچه پارامتر اضافی به مدل بریزید، نوک قله یا بالاتر می‌رود یا ثابت می‌ماند (هیچ‌وقت جریمه نمی‌شوید).
+		\item اما در \lr{MDD}، شما به \textbf{حجم زیرِ کل کوه (انتگرال)} نگاه می‌کنید! وقتی یک پارامتر جدید اضافه می‌کنید، جرم احتمال پیشین شما (که مجموعش همیشه برابر $1$ است) در یک بُعد تازه پخش و رقیق می‌شود. اگر آن پارامتر جدید واقعاً نتواند درست‌نمایی داده‌ها را به‌طور چشمگیری بالا ببرد، رقیق شدن فضای احتمال باعث می‌شود \textbf{انتگرال $p(Y \mid \mathcal{M})$ کاهش یابد (جریمه پیچیدگی یا \lr{Bayesian Occam's Razor})}!
+	\end{itemize}
+	
+	\subsection{دو روش محاسبه \texorpdfstring{\lr{MDD}}{MDD} در کار ما: تقریب لاپلاس در برابر \texorpdfstring{\lr{MHM}}{MHM} گیوکه}
+	
+	چون انتگرال ۲۰ بعدی \eqref{eq:mdd_def} حل بسته ندارد، داینر آن را به دو روش کاملاً مستقل تخمین می‌زند (\lr{Juillard, 2018}):
+	\begin{enumerate}[leftmargin=*, itemsep=2pt]
+		\item \textbf{تقریب لاپلاس (\lr{Laplace Approximation}):} توزیع پسین را در همسایگی مد ($\hat{\boldsymbol{\theta}}_{\text{mode}}$) با یک توزیع نرمال چندمتغیره با کوواریانس $\mathbf{\Sigma}_{\text{mode}} = -\mathbf{H}^{-1}$ تقریب می‌زند:
+		\[
+		\ln \hat{p}_{\text{Lap}}(Y) = \ln p(Y \mid \hat{\boldsymbol{\theta}}_{\text{mode}}) + \ln p(\hat{\boldsymbol{\theta}}_{\text{mode}}) + \frac{k}{2}\ln(2\pi) + \frac{1}{2}\ln\left|\mathbf{\Sigma}_{\text{mode}}\right|.
+		\]
+		بسیار سریع است (در چند ثانیه پس از یافتن مد حساب می‌شود)، اما اگر پسین خیلی چوله یا چندقله‌ای باشد ممکن است دقیق نباشد.
+		\item \textbf{میانگین هارمونیک اصلاح‌شده (\lr{Modified Harmonic Mean, MHM} — \lr{Geweke, 1999}):} مستقیماً از کل $1{,}250{,}000$ نمونه واقعی \lr{MCMC} برای برآورد عددی انتگرال استفاده می‌کند (بدون فرض نرمال بودن پسین).
+	\end{enumerate}
+	
+\textbf{نشانه سازگاری در مدل پایه:} لاپلاس $993.54$ و \lr{MHM} از $1{,}250{,}000$ نمونه $993.53$ است؛ اختلاف فقط $0.01$ واحد لگاریتمی. این یعنی تقریب نرمال حول مد برای محاسبه \lr{MDD} خوب کار می‌کند؛ اما به‌تنهایی تک‌قله‌ای بودن پسین را اثبات نمی‌کند.
+	
+	\subsection{فاکتور بیز و مقیاس \texorpdfstring{\lr{Kass \& Raftery (1995)}}{Kass \& Raftery (1995)}}
+	
+	برای مقایسه دو مدل $\mathcal{M}_1$ و $\mathcal{M}_0$، نسبت چگالی حاشیه‌ای آن‌ها یعنی \textbf{فاکتور بیز (\lr{Bayes Factor})} را محاسبه می‌کنیم:
+	\[
+	\mathrm{BF}_{10} = \frac{p(Y \mid \mathcal{M}_1)}{p(Y \mid \mathcal{M}_0)}
+	= \exp\!\Big(\ln p(Y \mid \mathcal{M}_1) - \ln p(Y \mid \mathcal{M}_0)\Big).
+	\]
+	تفسیر استاندارد \lr{Kass \& Raftery (1995)} بر مبنای $\mathrm{BF}_{10}$ (و $2\ln \mathrm{BF}_{10}$) به‌صورت زیر است:
+	\begin{itemize}[leftmargin=*, itemsep=1pt]
+\item \lr{BF} از $1$ تا $3$ (اختلاف لگاریتمی تا $1.1$): در حد یک اشاره (\lr{Bare Mention})؛
+\item \lr{BF} از $3$ تا $20$ (اختلاف از $1.1$ تا $3.0$): شواهد \textbf{مثبت} (\lr{Positive})؛
+\item \lr{BF} از $20$ تا $150$ (اختلاف از $3.0$ تا $5.0$): شواهد \textbf{قوی} (\lr{Strong})؛
+\item \lr{BF} بیشتر از $150$ (اختلاف بیش از $5.0$): شواهد \textbf{بسیار قوی} (\lr{Very Strong}).
+	\end{itemize}
+	
+\begin{examplebox}[مثال ۳: نردبان واقعی \lr{MDD} در پروژه خودمان]
+\begin{center}
+\renewcommand{\arraystretch}{1.2}\footnotesize
+\begin{tabular}{lcc}
+\toprule
+\textbf{مشخصه} & \textbf{لاپلاس} & \textbf{اختلاف} \\
+\midrule
+مدل ساده اولیه & $936.9$ & مبنای سه سطر اول \\
+ساده با خطای اندازه‌گیری & $977.3$ & $+40.4$ از ساده \\
+پایه نهایی & $993.5$ & $+56.6$ از ساده \\
+\midrule
+پایه: اطلاعات کامل & $990.9$ & $-2.7$ از پایه \\
+پایه: بدون همراهی & $988.7$ & $-4.9$ از پایه \\
+پایه: بدون عادت & $990.8$ & $-2.8$ از پایه \\
+پایه: $\chi_p=1$ & $992.6$ & $-0.9$ از پایه \\
+پایه: بدون خطای اندازه‌گیری & $934.4$ & $-59.1$ از پایه \\
+پایه: با خطای فصلی & $999.3$ & $+5.8$ از پایه \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+\item \textbf{بزرگ‌ترین جهش از خطای اندازه‌گیری است.} افزودن تک‌به‌تک به «ساده با خطا»: همراهی $+13.2$، عادت $+8.0$ و $\chi_p$ آزاد $+2.1$. این اثرها جمع‌پذیر نیستند.
+\item \textbf{اطلاعات ناقص در برابر کامل:} اختلاف $2.67$ و فاکتور بیز $14.4$ با لاپلاس و $11.8$ با \lr{MHM}؛ «مثبت»، نه «قوی».
+\item \textbf{همراهی پولی:} اختلاف $4.85$ با فاکتور بیز حدود $128$؛ شواهد قوی.
+\item \textbf{تیغ اوکام و $\chi_p$:} آزاد کردن $\chi_p$ کمتر از یک واحد سود دارد؛ داده میان دو مشخصه تمایز معناداری نمی‌گذارد. ادعای برتری نکنید.
+\item \textbf{مشخصه فصلی} $5.8$ واحد بالاتر است. اگر داور پرسید چرا پایه نیست، پاسخ با مقایسه نتایج سیاستی دو مشخصه است، نه انکار این عدد.
+\end{enumerate}
+\end{examplebox}
+	
+	% ==============================================================================
+	\clearpage
+	\section{آزمون شناسایی محلی ایس‌کِرو (\texorpdfstring{\lr{Iskrev, 2010}}{Iskrev, 2010}) و ساختار همبستگی پسین}
+	\label{sec:iskrev}
+	% ==============================================================================
+	
+	حتی اگر الگوریتم \lr{MCMC} شما با $\widehat{R} = 1.0001$ همگرا شود، یک داور تیزبین همیشه یک سوال مهلک در آستین دارد: \textbf{«از کجا معلوم که ۲۰ پارامتر شما واقعاً از داده‌ها قابل تفکیک (\lr{Identified}) هستند و صرفاً توزیع‌های پیشین را دوباره تحویل نگرفته‌اید؟»} پاسخ علمی به این سوال، \textbf{آزمون شناسایی محلی \lr{Iskrev (2010)}} است که در جدول \lr{A2} پیوست برخط ما گزارش شده است.
+	
+	\subsection{شناسایی یعنی چه و عدد «۷۴ گشتاور» دقیقاً از کجا می‌آید؟}
+	
+	به زبان ساده، یک مدل زمانی \textbf{به‌طور محلی شناسایی‌شده (\lr{Locally Identified})} است که اگر بردار ۲۰ پارامتر $\boldsymbol{\theta}$ را در هر جهتی ذره‌ای تغییر دهید، ویژگی‌های آماری تولیدشده توسط مدل (ماتریس‌های کوواریانس و خودکوواریانس ۴ متغیر مشاهده‌پذیر) حتماً تغییر کنند. اگر دو ترکیب مختلف از پارامترها دقیقاً همان رفتار آماری داده‌ها را بسازند، حتی با بی‌نهایت داده هم نمی‌توان آن دو پارامتر را از هم تشخیص داد!
+	
+	در روش \lr{Iskrev (2010)}، برای یک بردار پارامتر $\boldsymbol{\theta}$ (در مدل پایه ما به طول $k = 20$)، بردار گشتاورهای دوم تئوریک مدل ($\mathbf{m}(\boldsymbol{\theta})$) را از وقفه صفر ($\Gamma_0$) تا وقفه چهار ($\Gamma_4$) می‌سازیم. \textbf{چرا برای ۴ متغیر مشاهده‌پذیر دقیقاً ۷۴ گشتاور متمایز داریم؟}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item ماتریس کوواریانس هم‌زمان $\Gamma_0$ یک ماتریس \textbf{متقارن} $4 \times 4$ است (کوواریانس $i$ با $j$ برابر $j$ با $i$ است)؛ پس تعداد عناصر غیرتکراری آن برابر $\frac{4 \times 5}{2} = \mathbf{10}$ عدد است (۴ واریانس + ۶ کوواریانس).
+		\item هر یک از ۴ ماتریس خودکوواریانس با وقفه $\Gamma_1, \Gamma_2, \Gamma_3, \Gamma_4$ یک ماتریس \textbf{نامتقارن} $4 \times 4$ است (چون کوواریانس تورم امروز با پایه پولی فصل قبل با کوواریانس پایه پولی امروز با تورم فصل قبل فرق دارد!)؛ پس هر کدام $4 \times 4 = 16$ عنصر متمایز دارند و در مجموع $4 \times 16 = \mathbf{64}$ عدد می‌شوند.
+		\item \textbf{جمع کل گشتاورهای متمایز:} $10 + 64 = \mathbf{74}$ گشتاور تئوریک!
+	\end{itemize}
+	
+	حالا مشتق جزئی این ۷۴ گشتاور نسبت به هر ۲۰ پارامتر را در نقطه مد پسین می‌گیریم و \textbf{ماتریس ژاکوبین ممان‌ها ($\mathbf{J}_M$)} به ابعاد \textbf{$74 \times 20$} می‌سازیم (و برای آنکه واحد اندازه‌گیری پارامترها مقایسه را خراب نکند، هر ستون را در انحراف معیار پیشین ضرب می‌کنیم: $\widetilde{\mathbf{J}}_M = \mathbf{J}_M \,\mathrm{diag}(\mathrm{SD}_{\text{prior}})$).
+	
+	\begin{mechbox}[سه شاخص کلیدی آزمون ایس‌کِرو روی ماتریس $74 \times 20$ مدل پایه ما (\lr{V3})]
+		با انجام \textbf{تجزیه مقادیر تکین (\lr{Singular Value Decomposition, SVD})} روی ماتریس مقیاس‌شده $\widetilde{\mathbf{J}}_M$ (ابعاد $74 \times 20$)، بیست مقدار تکین $\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_{20} \ge 0$ به دست می‌آید:
+		\begin{enumerate}[leftmargin=*, itemsep=2pt]
+			\item \textbf{رتبه ستونی کامل (\lr{Full Column Rank}):} اگر حتی یکی از ۲۰ مقدار تکین دقیقاً صفر باشد، مدل شناسایی‌ناپذیر است. در مدل پایه \lr{V3} ما، تمام ۲۰ مقدار تکین اکیداً مثبت هستند ($\sigma_1 = 3.629 \times 10^{-3}$ تا $\sigma_{20} = 2.671 \times 10^{-6}$)، یعنی \textbf{رتبه کامل ۲۰ از ۲۰}.
+			\item \textbf{عدد شرطی (\lr{Condition Number}):} نسبت بزرگ‌ترین به کوچک‌ترین مقدار تکین یعنی $\kappa = \sigma_1 / \sigma_{20} = \mathbf{1.36 \times 10^3}$. یعنی ضعیف‌ترین جهت حدود $1360$ بار ضعیف‌تر از قوی‌ترین است؛ این عدد آستانه استاندارد واحدی ندارد و باید کنار کسینوس‌ها خوانده شود.
+			\item \textbf{کسینوس زوجی (\lr{Pairwise Cosine}) و $R^2$ چندگانه:} زاویه میان ستون‌های ژاکوبین را می‌سنجد. اگر کسینوس بین دو ستون نزدیک به $1$ باشد (مثل $\xi_p$ و $\chi_p$ با کسینوس $0.998$)، یعنی آن دو پارامتر در گشتاورهای کلان اثر بسیار شبیهی دارند (\textbf{هم‌خطی محلی قوی} یا \lr{Weak Identification Ridge})؛ برعکس، اگر $R^2$ چندگانه یک پارامتر کوچک باشد (مثل $\sigma_{me,h}$ با $R^2 = 0.254$)، یعنی اثر آن از بقیه به‌خوبی تفکیک می‌شود. توجه: $R^2$ چندگانه برای $11$ پارامتر از $20$ بالای $0.95$ است؛ کسینوس زوجی بالای $0.95$ فقط در دو زوج دیده می‌شود: $(\xi_p,\chi_p)$ برابر $0.998$ و $(\rho_P,\chi_p)$ برابر $0.989$.
+		\end{enumerate}
+	\end{mechbox}
+	
+	\subsection{نمودار بصری طیف ۲۰ مقدار تکین ایس‌کِرو در مدل پایه (\texorpdfstring{\lr{V3}}{V3})}
+	
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[scale=0.95]
+			% محور افقی: رتبه 1 تا 20 -> x = 0.65*(k-1) => 0 تا 12.35
+			% محور عمودی: log10(sv) از -6 تا -2 => y = 1.4*(log10(sv) + 6) => 0 تا 5.6
+			% نقاط دقیق log10(sv) از جدول A2 پیوست:
+			% 1: 3.629e-3 -> -2.440 (y=4.98) | 2: 2.496e-3 -> -2.603 (y=4.76) | 3: 2.033e-3 -> -2.692 (y=4.63)
+			% 4: 1.171e-3 -> -2.931 (y=4.30) | 5: 8.845e-4 -> -3.053 (y=4.13) | 6: 8.136e-4 -> -3.090 (y=4.07)
+			% 7: 5.130e-4 -> -3.290 (y=3.79) | 8: 4.983e-4 -> -3.303 (y=3.78) | 9: 4.486e-4 -> -3.348 (y=3.71)
+			% 10: 2.918e-4 -> -3.535 (y=3.45) | 11: 2.397e-4 -> -3.620 (y=3.33) | 12: 2.205e-4 -> -3.657 (y=3.28)
+			% 13: 1.814e-4 -> -3.741 (y=3.16) | 14: 1.615e-4 -> -3.792 (y=3.09) | 15: 1.299e-4 -> -3.886 (y=2.96)
+			% 16: 6.966e-5 -> -4.157 (y=2.58) | 17: 4.515e-5 -> -4.345 (y=2.32) | 18: 1.655e-5 -> -4.781 (y=1.71)
+			% 19: 9.404e-6 -> -5.027 (y=1.36) | 20: 2.671e-6 -> -5.573 (y=0.60)
+			
+			% پس‌زمینه منطقه خطر عددی پایین y=0
+			\fill[TealSoft!45] (0,0) rectangle (13.0,5.6);
+			\draw[SlateMuted!20, thin] (0,0) grid[xstep=1.3, ystep=1.4] (13.0,5.6);
+			
+			% محورها
+			\draw[-{Stealth[length=2.8mm]}, line width=1pt, NavyPrimary] (0,0) -- (13.5,0) node[right, font=\footnotesize\bfseries] {رتبه مقدار تکین ($1$ تا $20$)};
+			\draw[-{Stealth[length=2.8mm]}, line width=1pt, NavyPrimary] (0,0) -- (0,6.1) node[above, font=\footnotesize\bfseries] {مقدار تکین (مقیاس لگاریتمی)};
+			
+			% درجه‌بندی محور عمودی
+			\foreach \lbl/\y in {10^{-6}/0, 10^{-5}/1.4, 10^{-4}/2.8, 10^{-3}/4.2, 10^{-2}/5.6} {
+				\draw[NavyPrimary] (0,\y) -- (-0.12,\y) node[left, font=\footnotesize] {$\lbl$};
+			}
+			% درجه‌بندی محور افقی
+			\foreach \k in {1, 5, 10, 15, 20} {
+				\pgfmathsetmacro{\xk}{0.65*(\k-1)}
+				\draw[NavyPrimary] (\xk,0) -- (\xk,-0.12) node[below, font=\footnotesize] {\lr{\k}};
+			}
+			
+			% خط راهنمای آستانه عددی صفر (خیلی پایین‌تر)
+			\draw[BurgundyDef, dashed, line width=1pt] (0,0.08) -- (13.0,0.08);
+			\node[font=\scriptsize\color{BurgundyDef}, anchor=south west] at (0.2,0.12) {تمامی ۲۰ مقدار تکین اکیداً مثبت (رتبه کامل ۲۰ از ۲۰؛ عدد شرطی $1.36 \times 10^3$)};
+			
+			% رسم میله‌ها و منحنی
+			\foreach \x/\y in {0/4.98, 0.65/4.76, 1.30/4.63, 1.95/4.30, 2.60/4.13, 3.25/4.07, 3.90/3.79, 4.55/3.78, 5.20/3.71, 5.85/3.45, 6.50/3.33, 7.15/3.28, 7.80/3.16, 8.45/3.09, 9.10/2.96, 9.75/2.58, 10.40/2.32, 11.05/1.71, 11.70/1.36, 12.35/0.60} {
+				\draw[NavyPrimary!45, line width=3pt] (\x,0) -- (\x,\y);
+				\fill[NavyPrimary] (\x,\y) circle (2.4pt);
+			}
+			\draw[TealAccent, line width=1.2pt]
+			(0,4.98) -- (0.65,4.76) -- (1.30,4.63) -- (1.95,4.30) -- (2.60,4.13) -- (3.25,4.07) -- (3.90,3.79) -- (4.55,3.78) -- (5.20,3.71) -- (5.85,3.45) -- (6.50,3.33) -- (7.15,3.28) -- (7.80,3.16) -- (8.45,3.09) -- (9.10,2.96) -- (9.75,2.58) -- (10.40,2.32) -- (11.05,1.71) -- (11.70,1.36) -- (12.35,0.60);
+			
+			% حاشیه توضیحی روی نقاط ابتدا و انتها
+			\node[font=\scriptsize\bfseries\color{NavyPrimary}, anchor=west] at (0.35,5.18) {$\sigma_1 = 3.629 \times 10^{-3}$ (قوی‌ترین جهت شناسایی)};
+			\draw[AmberWarm, line width=1pt] (12.35,0.60) circle (4.5pt);
+			\node[font=\scriptsize\bfseries\color{AmberWarm}, anchor=south east] at (12.25,0.85) {$\sigma_{20} = 2.671 \times 10^{-6}$ (ضعیف‌ترین جهت)};
+		\end{tikzpicture}}
+		\caption{طیف ۲۰ مقدار تکین ژاکوبین ممان‌های مقیاس‌شده \lr{Iskrev (2010)} ($74 \times 20$) در مد پسین مدل پایه (\lr{V3})}
+		\label{fig:iskrev_sv}
+	\end{figure}
+	
+\jfig{28_identification}{آیا داده هر پارامتر را جداگانه می‌بیند؟}
+
+\begin{figreadbox}
+\textbf{ساختار:} هر سطر یک پارامتر؛ در پرانتزِ برچسب، نزدیک‌ترین «همزاد» و کسینوس آن. چپ: $R^2$ چندگانه (قرمز یعنی بالای $0.95$)، مرتب از کم تا زیاد. راست: حساسیت گشتاورها در مقیاس لگاریتمی.
+
+\textbf{چگونه بخوانید:} $R^2$ نزدیک $1$ یعنی ترکیب بقیه پارامترها می‌تواند اثر آن را تا حد زیادی تقلید کند. $11$ نقطه قرمز است. $\sigma_{me,h}$ (برابر $0.25$) و $\sigma_{me,y}$ (برابر $0.55$) از همه متمایزترند. حساسیت کم در چارت راست یعنی گشتاورها به آن پارامتر کم واکنش می‌دهند.
+
+\textbf{معنا:} «رتبه کامل» با «قوی بودن شناسایی» یکی نیست. برای نتیجه سیاستی، مهم این است که نااطمینانی مشترک از راه برداشت‌های پسین منتقل شده باشد.
+\end{figreadbox}
+
+	\subsection{مثال عملیاتی ۴: رمزگشایی اقتصادی از ۷ همبستگی برتر پسین}
+	
+	بسیاری از دانشجویان فقط جدول همبستگی پسین را چاپ می‌کنند و نمی‌دانند چرا دو پارامتر با هم همبسته شده‌اند. جدول \ref{tab:corr_j4} توضیح محتمل ۷ زوج همبسته برتر را می‌دهد. خود عددها خروجی برآوردند؛ «چرایی»‌ها تفسیرند و جداگانه آزموده نشده‌اند:
+	
+	\begin{table}[htbp]
+		\centering
+\caption{هفت همبستگی زوجی برتر پسین مدل پایه و توضیح محتمل آنها}
+\label{tab:corr_j4}
+\renewcommand{\arraystretch}{1.24}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.8cm} >{\centering\arraybackslash}p{2.7cm} >{\centering\arraybackslash}p{1.8cm} X}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{رتبه}} & \textcolor{white}{\textbf{زوج پارامتر}} & \textcolor{white}{\textbf{همبستگی}} & \textcolor{white}{\textbf{توضیح محتمل}} \\
+\midrule
+۱ & $\sigma_P$ و $\mathrm{ratio}_T$ & $-0.819$ & چون $\sigma_T = \mathrm{ratio}_T \cdot \sigma_P$، اگر داده اندازه نوسان گذرا را بهتر ببیند، بالا رفتن یکی پایین آمدن دیگری را می‌طلبد. \\
+\rowcolor{RowStripe}
+۲ & $h$ و $\sigma_d$ & $-0.799$ & عادت بیشتر پویایی تقاضا را تغییر می‌دهد و اندازه شوک لازم برای همان نوسان تولید را کم می‌کند. \\
+۳ & $\xi_p$ و $\chi_p$ & $+0.669$ & هر دو شیب و پویایی منحنی فیلیپس را جابه‌جا می‌کنند (جزوه ۲). \\
+\rowcolor{RowStripe}
+۴ & $\rho_\mu$ و $\sigma_\mu$ & $-0.554$ & هموارسازی بیشتر واریانس رشد پایه را بالا می‌برد؛ شوک کوچک‌تر همان واریانس را می‌سازد. \\
+۵ & $\sigma_d$ و $\sigma_{me,y}$ & $-0.509$ & تقسیم واریانس رشد تولید میان شوک ساختاری و خطای اندازه‌گیری. \\
+\rowcolor{RowStripe}
+۶ & $\phi_\pi$ و $\rho_\mu$ & $+0.487$ & در قاعده، واکنش هم‌زمان برابر $(1-\rho_\mu)\phi_\pi$ است؛ با $\rho_\mu$ بالاتر، $\phi_\pi$ بزرگ‌تری همان واکنش را می‌دهد. \\
+۷ & $\phi_\pi$ و $\psi_{am}$ & $+0.450$ & پس از شوک هزینه، واکنش ضدتورمی و همراهی پایه پولی را در دو جهت مخالف می‌برند؛ بزرگ شدن هر دو تا حدی خنثی می‌شود. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	% ==============================================================================
+	\clearpage
+\jfig{26_posterior_correlations}{همبستگی‌های پسین: کدام پارامترها سخت تفکیک می‌شوند؟}
+
+\begin{figreadbox}
+\textbf{ساختار:} مثلث پایین ماتریس $20 \times 20$؛ رنگ علامت و شدت همبستگی را نشان می‌دهد و فقط مقدارهای با قدرمطلق دست‌کم $0.3$ نوشته شده‌اند.
+
+\textbf{چگونه بخوانید:} بیشتر خانه‌ها خالی‌اند؛ وابستگی در چند خوشه متمرکز است: شوک‌های هزینه ($\sigma_P$، $\mathrm{ratio}_T$، $\xi_p$، $\chi_p$)، تقاضا ($h$، $\sigma_d$، $\sigma_{me,y}$) و قاعده پولی ($\rho_\mu$، $\phi_\pi$، $\psi_{am}$، $\sigma_\mu$).
+
+\textbf{فرق با شکل قبل:} شکل شناسایی ویژگی \emph{مدل} در نقطه مد است؛ این شکل ویژگی \emph{پسین} پس از دیدن داده و پیشین. لازم نیست یک زوج در هر دو بالاترین باشد.
+\end{figreadbox}
+\clearpage
+
+	\section{اگر داور این سوال را پرسید چه بگویم؟ (بانک دفاع جزوه ۴)}
+	\label{sec:defense_j4}
+	% ==============================================================================
+	
+	\begin{defensebox}[پرسش داور ۱ — چرا ۵ زنجیره و $1{,}250{,}000$ نمونه؟]
+		\textbf{\color{BurgundyDef}سوال داور:} خیلی از مقالات \lr{DSGE} با $20{,}000$ یا $50{,}000$ نمونه \lr{MCMC} برآورد می‌شوند؛ چه نیازی به بیش از یک میلیون نمونه بود؟
+		\tcblower
+\textbf{پاسخ استاندارد:} چون نمونه‌های \lr{RWMH} به‌شدت وابسته‌اند و چند جهت فضای پارامتر همبسته‌اند (مثلاً $-0.82$ میان $\sigma_P$ و $\mathrm{ratio}_T$). حتی با $1{,}250{,}000$ نمونه نگه‌داشته‌شده، کمینه \lr{Tail-ESS} برابر $1{,}966$ است؛ یعنی از هر چند صد برداشت فقط حدود یک نمونه مستقل به دست می‌آید. با اجرای طولانی، حداکثر $\widehat{R}$ برابر $1.0014$ و همه \lr{ESS}ها چند برابر آستانه $400$ شدند.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۲ — چطور با ۴ متغیر مشاهده‌پذیر و ۱۸ گشتاور \lr{PPC}، ۲۰ پارامتر را شناسایی کرده‌اید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} شما فقط ۴ سری زمانی دارید و در بخش \lr{PPC} هم ۱۸ گشتاور بررسی کرده‌اید؛ چطور ۲۰ پارامتر از ۱۸ گشتاور شناسایی شده‌اند؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} دو نکته کاملاً مجزا هستند: اول اینکه مدل با آن ۱۸ گشتاور برآورد نشده است؛ در برآورد بیزی تمام‌اطلاعات، فیلتر کالمن از کل تابع درست‌نمایی در تمام $138 \times 4 = 552$ نقطه زمانی و تمام ساختار هم‌وردایی میان وقفه‌ها استفاده می‌کند (۱۸ گشتاور \lr{PPC} صرفاً یک کارنامه ارزیابی پس از برآورد هستند). دوم اینکه در آزمون رسمی شناسایی محلی \lr{Iskrev (2010)}، ماتریس ژاکوبین روی \textbf{۷۴ گشتاور دوم تئوریک متمایز} ($\Gamma_0$ تا $\Gamma_4$؛ یعنی $10 + 4 \times 16 = 74$ گشتاور) برای ۲۰ پارامتر ساخته شده که رتبه ستونی کامل ۲۰ از ۲۰ و عدد شرطی $1.36 \times 10^3$ دارد. (معیار شناسایی رتبه است، نه صرف بیشتر بودن تعداد گشتاور از تعداد پارامتر.)
+	\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۳ — آیا برآوردهای شما صرفاً بازتاب توزیع‌های پیشین نیستند؟]
+		\textbf{\color{BurgundyDef}سوال داور:} در اقتصادسنجی بیزی، برخی نگران‌اند که نتایج صرفاً از پیشین‌ها آمده باشد. چه شواهدی دارید که داده‌های ایران واقعاً پارامترها را به‌روزرسانی کرده‌اند؟
+		\tcblower
+\textbf{پاسخ استاندارد:} برای بیشتر پارامترها نه، و می‌توانیم تفکیک کنیم. یادگیری قوی: $\rho_v$ (نسبت انحراف معیار پسین به پیشین $0.10$)، $\sigma_d$ ($0.12$)، $\psi_{am}$ ($0.22$، با میانگین $0.705$ از پیشین حول صفر) و $\iota_p$ ($0.44$، از $0.50$ به $0.19$). یادگیری ضعیف: $\chi_p$ ($0.96$)، $\mathrm{ratio}_T$ ($1.04$)، $\rho_T$ ($0.85$) و $\sigma_P$ ($0.83$)؛ این‌ها را با احتیاط گزارش می‌کنیم.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۴ — تفاوت تقریب لاپلاس و \lr{MHM} چیست و چرا هر دو را گزارش کردید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} چرا برای مقایسه مدل‌ها هم \lr{Laplace} و هم \lr{MHM} را گزارش کردید؟ اگر اختلاف زیادی بینشان بود چه معنایی داشت؟
+		\tcblower
+\textbf{پاسخ استاندارد:} لاپلاس بر قله و انحنای آن تکیه دارد و پسین را تقریباً نرمال می‌گیرد؛ \lr{MHM} (\lr{Geweke, 1999}) از خود نمونه‌های \lr{MCMC} استفاده می‌کند. در مدل پایه، $993.54$ در برابر $993.53$ است. فاکتور بیز اطلاعات ناقص در برابر کامل با دو روش $14.4$ و $11.8$ است؛ پس رتبه‌بندی به روش انتگرال‌گیری وابسته نیست. نزدیکی دو عدد نشانه سازگاری است، نه اثبات تک‌قله‌ای بودن.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۵ — در جدول شناسایی، رتبه کامل ۲۰ از ۲۰ است اما کسینوس $(\xi_p, \chi_p)$ برابر $0.998$ است؛ این دو با هم تناقض ندارند؟]
+		\textbf{\color{BurgundyDef}سوال داور:} چطور ممکن است هم بگویید مدل رتبه کامل ۲۰ از ۲۰ دارد و هم کسینوس دو پارامتر $0.998$ باشد؟
+		\tcblower
+\textbf{پاسخ استاندارد:} تناقضی نیست. رتبه $20$ از $20$ یعنی در همسایگی مد، ستون‌های ژاکوبین مستقل خطی‌اند؛ کسینوس $0.998$ یعنی مستقل‌اند، اما به‌زحمت. شناسایی محلی درباره کل فضای پارامتر حکم نمی‌دهد و قدرت شناسایی را هم تضمین نمی‌کند. $\xi_p$ و $\chi_p$ روی یک تیغه پسین (همبستگی $+0.669$) حرکت می‌کنند؛ به همین دلیل نتایج سیاستی روی برداشت‌های مشترک از کل پسین هم ارزیابی شده است. مثلاً در تعلیق کامل بدون همراهی، نسبت زیان در حدود $99\%$ برداشت‌ها زیر $1$ است.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۶ — آیا از عدم‌مثبت‌معین بودن ماتریس هسین یا خطای عددی در یافتن مد مطمئن هستید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} در داینر یکی از خطاهای رایج در برآورد \lr{DSGE} این است که ماتریس هسین در مد مثبت‌معین نباشد یا بهینه‌ساز در یک مد محلی گیر کند. این را چطور کنترل کردید؟
+		\tcblower
+\textbf{پاسخ استاندارد:} سه کنترل داریم. کد پس از یافتن مد، مثبت‌معین بودن هسین را با تجزیه چولسکی وارسی می‌کند و مدل پایه از آن گذشته است. لاپلاس و \lr{MHM} تا $0.01$ واحد سازگارند. پنج زنجیره با نقاط آغاز متفاوت به $\widehat{R}$ حداکثر $1.0014$ رسیده‌اند. این‌ها شواهدی قوی علیه گیر افتادن در یک مد محلی‌اند، نه اثبات ریاضی آن.
+\end{defensebox}
+	
+	% ==============================================================================
+	\section{منابع مرجع کلیدی جزوه چهارم}
+	\label{sec:refs_j4}
+	% ==============================================================================
+	
+	\begin{latin}
+		\footnotesize
+		\begin{itemize}[leftmargin=*, itemsep=3pt]
+			\item An, S., \& Schorfheide, F. (2007). Bayesian analysis of DSGE models. \textit{Econometric Reviews}, 26(2--4), 113--172.
+			\item Fern\'{a}ndez-Villaverde, J. (2010). The econometrics of DSGE models. \textit{SERIEs}, 1(1--2), 3--49.
+			\item Fern\'{a}ndez-Villaverde, J., \& Guerr\'{o}n-Quintana, P. A. (2020). Estimating DSGE models: Recent advances and future challenges. \textit{NBER Working Paper} No.\ 27715.
+			\item Geweke, J. (1992). Evaluating the accuracy of sampling-based approaches to the calculation of posterior moments. In \textit{Bayesian Statistics 4} (pp.\ 169--193). Oxford University Press.
+			\item Geweke, J. (1999). Using simulation methods for Bayesian econometric models: Inference, development, and communication. \textit{Econometric Reviews}, 18(1), 1--73.
+			\item Iskrev, N. (2010). Local identification in DSGE models. \textit{Journal of Monetary Economics}, 57(2), 189--202.
+			\item Juillard, M. (2018). Dynamic stochastic general equilibrium models: A computational perspective. In \textit{Oxford Handbooks Online}, Oxford University Press.
+			\item Kass, R. E., \& Raftery, A. E. (1995). Bayes factors. \textit{Journal of the American Statistical Association}, 90(430), 773--795.
+			\item Pfeifer, J. (2013). \textit{A Guide to Specifying Observation Equations for the Estimation of DSGE Models}. Technical Guide (revised 2020).
+			\item Roberts, G. O., Gelman, A., \& Gilks, W. R. (1997). Weak convergence and optimal scaling of random walk Metropolis algorithms. \textit{Annals of Applied Probability}, 7(1), 110--120.
+			\item Roberts, G. O., \& Rosenthal, J. S. (2001). Optimal scaling for various Metropolis--Hastings algorithms. \textit{Statistical Science}, 16(4), 351--367.
+			\item Smets, F., \& Wouters, R. (2007). Shocks and frictions in US business cycles: A Bayesian DSGE approach. \textit{American Economic Review}, 97(3), 586--606.
+			\item Vehtari, A., Gelman, A., Simpson, D., Carpenter, B., \& B\"{u}rkner, P.-C. (2021). Rank-normalization, folding, and localization: An improved $\widehat{R}$ for assessing convergence of MCMC. \textit{Bayesian Analysis}, 16(2), 667--718.
+		\end{itemize}
+	\end{latin}
+	
+\end{document}

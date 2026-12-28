@@ -1,0 +1,832 @@
+% !TEX program = xelatex
+% ==============================================================================
+% مجموعه جزوه‌های تسلط بر پژوهش و آمادگی دفاع — جزوه ۳ از ۶
+% عنوان: اطلاعات ناقص، فیلتر کالمن حالت پایدار و پارادوکس دومین‌بهینه لیاپانوف
+% کامپایلر مورد نیاز: XeLaTeX (دو بار متوالی برای تکمیل فهرست مطالب و ارجاعات)
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- تنظیمات حاشیه و صفحه (عرض متن دقیقاً 16.8cm) ---
+\usepackage[top=2.5cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=40pt, headsep=10pt]{geometry}
+
+% --- بسته‌های ریاضی، گرافیک، رنگ و جدول ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table,dvipsnames,svgnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, backgrounds, fit, calc}
+\usepackage[skins,breakable]{tcolorbox}
+
+% --- پالت رنگی اختصاصی آکادمیک (یکپارچه با جزوه‌های ۱ و ۲) ---
+\definecolor{NavyPrimary}{HTML}{16324F}   % سرمه‌ای عمیق
+\definecolor{NavySoft}{HTML}{EFF4F8}      % سرمه‌ای روشن
+\definecolor{TealAccent}{HTML}{156B63}    % سبز زمردی تیره (شهود اقتصادی)
+\definecolor{TealSoft}{HTML}{ECF7F6}      % سبز روشن
+\definecolor{AmberWarm}{HTML}{B45309}     % کهربایی گرم (مثال عددی و عملیاتی)
+\definecolor{AmberSoft}{HTML}{FEF7EC}     % کهربایی روشن
+\definecolor{BurgundyDef}{HTML}{7F1D1D}   % زرشکی رسمی (پرسش و پاسخ داور)
+\definecolor{BurgundySoft}{HTML}{FDF2F2}  % زرشکی روشن
+\definecolor{SlateMuted}{HTML}{475569}    % خاکستری متین
+\definecolor{RowStripe}{HTML}{F7FAFC}     % رنگ سطرهای یک‌درمیان
+
+% --- هایپرلینک‌ها ---
+\usepackage[colorlinks=true,
+linkcolor=NavyPrimary,
+citecolor=TealAccent,
+urlcolor=NavyPrimary,
+bookmarksnumbered=true]{hyperref}
+
+% --- بارگذاری xepersian (حتماً آخرین بسته) ---
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{IRNazanin}
+\setlatintextfont[Scale=0.90]{Times New Roman}
+\setdigitfont{IRNazanin}
+
+% --- فاصله خطوط و پاراگراف‌ها ---
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% --- طراحی تیترهای بخش‌ها و زیربخش‌ها ---
+\titleformat{\section}
+{\Large\bfseries\color{NavyPrimary}}
+{\colorbox{NavyPrimary}{\textcolor{white}{\;\thesection\;}}}
+{0.6em}
+{}
+[\vspace{-4pt}\textcolor{NavyPrimary!40}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+{\large\bfseries\color{TealAccent}}
+{\thesubsection}
+{0.5em}
+{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{NavyPrimary}}
+{\thesubsubsection}
+{0.4em}
+{}
+
+% --- سربرگ و پاورقی حرفه‌ای ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyPrimary!60}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{SlateMuted!40}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\textbf{جزوه ۳ از ۶:} اطلاعات ناقص، فیلتر کالمن و دومین‌بهینه}
+\fancyhead[L]{\footnotesize\color{NavyPrimary}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{SlateMuted} صفحه \textbf{\thepage}}
+\fancyfoot[L]{\footnotesize\color{SlateMuted}\lr{When Inflation Never Left — Study Guide}}
+\fancyfoot[R]{\footnotesize\color{SlateMuted}مجموعه تسلط بر پژوهش و آمادگی دفاع}
+
+% --- جعبه‌های رنگی تمام‌عرض و کاملاً ضدبیرون‌زدگی ---
+\tcbset{
+	commonbox/.style={
+		enhanced,
+		breakable,
+		width=\textwidth,
+		arc=3pt,
+		boxrule=0.7pt,
+		rightrule=4.2pt,
+		titlerule=0pt,
+		top=7pt, bottom=7pt, left=10pt, right=10pt,
+		toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt, righttitle=10pt,
+		before skip=10pt, after skip=10pt,
+		fonttitle=\bfseries\normalsize,
+		coltitle=white
+	}
+}
+
+\newtcolorbox{intuitionbox}[1][شهود اقتصادی به زبان ساده]{
+	commonbox,
+	colback=TealSoft,
+	colframe=TealAccent,
+	colbacktitle=TealAccent,
+	title={#1}
+}
+
+\newtcolorbox{mechbox}[1][سازوکار ساختاری و معادله کلیدی]{
+	commonbox,
+	colback=NavySoft,
+	colframe=NavyPrimary,
+	colbacktitle=NavyPrimary,
+	title={#1}
+}
+
+\newtcolorbox{examplebox}[1][مثال عددی و عملیاتی از پروژه خودمان]{
+	commonbox,
+	colback=AmberSoft,
+	colframe=AmberWarm,
+	colbacktitle=AmberWarm,
+	title={#1}
+}
+
+\newtcolorbox{defensebox}[1][پرسش احتمالی داور و پاسخ استاندارد دفاع]{
+	commonbox,
+	colback=BurgundySoft,
+	colframe=BurgundyDef,
+	colbacktitle=BurgundyDef,
+	segmentation style={draw=BurgundyDef!55, dashed, line width=0.7pt},
+	title={#1}
+}
+
+\newtcolorbox{checkpointbox}[1][جمع‌بندی طلایی این بخش]{
+	enhanced, breakable,
+	width=\textwidth,
+	colback=RowStripe,
+	colframe=NavyPrimary!55,
+	colbacktitle=NavyPrimary!15,
+	coltitle=NavyPrimary,
+	boxrule=0.7pt,
+	rightrule=3.5pt,
+	arc=3pt,
+	top=6pt, bottom=6pt, left=10pt, right=10pt,
+	toptitle=4pt, bottomtitle=4pt, lefttitle=10pt, righttitle=10pt,
+	before skip=8pt, after skip=10pt,
+	fonttitle=\bfseries\small,
+	title={#1}
+}
+
+% --- شکل‌ها: فایل‌ها را در پوشه figures کنار همین فایل بگذارید ---
+\newtcolorbox{figreadbox}[1][چگونه این شکل را بخوانیم]{
+	commonbox,
+	colback=white,
+	colframe=NavyPrimary!75,
+	colbacktitle=NavyPrimary!75,
+	title={#1}
+}
+\newcommand{\jfig}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{figures/#1.pdf}%
+		{\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/#1.pdf}}%
+		{\fbox{\parbox[c][3.5cm][c]{0.9\textwidth}{\centering محل شکل:\\ \lr{\texttt{\detokenize{figures/#1.pdf}}}}}}
+		\caption{#2}
+		\label{fig:#1}
+	\end{figure}%
+}
+
+\newcommand{\var}[1]{\textcolor{NavyPrimary}{\lr{\texttt{#1}}}}
+
+% ==============================================================================
+\begin{document}
+	% ==============================================================================
+	
+	% ==============================================================================
+	% صفحه جلد اختصاصی
+	% ==============================================================================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture, overlay]
+			\fill[NavyPrimary] (current page.north east) rectangle ([xshift=-1.4cm]current page.south east);
+			\fill[TealAccent] ([xshift=-1.4cm]current page.north east) rectangle ([xshift=-1.65cm]current page.south east);
+			\fill[NavySoft] ([xshift=-1.65cm]current page.north east) rectangle ([yshift=-4.3cm]current page.north west);
+		\end{tikzpicture}
+		
+		\vspace*{0.6cm}
+		\begin{flushright}
+			{\small\bfseries\color{TealAccent} مجموعه جزوه‌های تخصصی تسلط بر پژوهش و آمادگی دفاع (۶ جلد)}\\[0.3cm]
+			\colorbox{NavyPrimary}{\textcolor{white}{\bfseries\normalsize\quad جزوه سوم از شش جزوه \quad}}\\[1.3cm]
+			
+			{\Huge\bfseries\color{NavyPrimary} اطلاعات ناقص، فیلتر کالمن}\\[0.35cm]
+			{\Huge\bfseries\color{NavyPrimary} و پارادوکس دومین‌بهینه لیاپانوف}\\[0.8cm]
+			
+			{\large\color{SlateMuted} کالبدشکافی استخراج سیگنال، یادگیری بلادرنگ، عقاید یک‌طرفه و مرز اطلاعاتی در:}\\[0.25cm]
+			{\large\bfseries\color{TealAccent}\lr{When Inflation Never Left: Looking Through Cost-Push Shocks under Monetary-Base Rules}}
+		\end{flushright}
+		
+		\vspace{1.0cm}
+		
+		\begin{tcolorbox}[
+			enhanced,
+			width=\textwidth,
+			colback=white,
+			colframe=NavyPrimary!70,
+			boxrule=0.9pt,
+			rightrule=5pt,
+			arc=4pt,
+			top=10pt, bottom=10pt, left=14pt, right=14pt
+			]
+			\textbf{\color{NavyPrimary}آنچه پس از مطالعه این جزوه به‌طور کامل بر آن مسلط خواهید شد:}
+			\begin{enumerate}[leftmargin=*, itemsep=4pt]
+\item چرا تفکیک شوک فشار هزینه به دو جزء \textbf{پایدار ($a_t^P$)} و \textbf{گذرا ($a_t^T$)} مسئله‌ای محوری است و داده‌های ایران اطلاعات ناقص را با فاکتور بیز \textbf{$14/4$} (شواهد مثبت، نه قوی) بر اطلاعات کامل ترجیح می‌دهند.
+				\item درک شهودی و عملیاتی \textbf{فیلتر کالمن حالت پایدار}، معادله ریکاتی و معنای دقیق بهره کالمن برآوردی مدل ما (\textbf{$L_{11}=0/094$} و \textbf{$L_{21}=0/906$}) در مقایسه با کالیبراسیون \lr{Bu\v{s}s \& Traficante (2025)}.
+				\item \textbf{ردیابی فصل‌به‌فصل یادگیری ($t=1$ تا $t=8$):} چطور در شوک پایدار دقیقاً در فصل ۸ به آستانه خروج $50\%$ می‌رسیم و چطور در شوک گذرا پدیده \textbf{«شبح پایداری»} جریمه \textbf{$+178/8\%$} می‌سازد.
+				\item تفاوت حیاتی \textbf{عقاید یک‌طرفه (\lr{Filtered})} با \textbf{عقاید دوطرفه (\lr{Smoothed})} روی بحران ۱۳۹۷–۱۴۰۴ ایران (خروج بلادرنگ در \lr{1398:Q3} در برابر تعلل پسینی تا \lr{1399:Q2}).
+\item تسلط بر \textbf{عدم‌تقارن دومین‌بهینه} و \textbf{معادله لیاپانوف}: چرا زیر قاعده فعالِ برآوردشده، اطلاعات ناقص زیان مورد انتظار را بدون همراهی $14/7\%$ و با همراهی $32/4\%$ کمتر می‌کند، بی‌آنکه «ندانستن» مطلوب باشد.
+			\end{enumerate}
+		\end{tcolorbox}
+		
+		\vfill
+		
+		\begin{center}
+			\resizebox{\textwidth}{!}{%
+				\renewcommand{\arraystretch}{1.25}
+				\begin{tabular}{>{\bfseries\color{NavyPrimary}}r l >{\bfseries\color{NavyPrimary}}r l}
+					\toprule
+					بهره کالمن مدل پایه (\lr{V3}): & $L_{11} = 0/094$ (پایدار)؛ $L_{21} = 0/906$ (گذرا) & نسبت نوسان گذرا به پایدار: & $\mathrm{ratio}_T = 8/49$؛ بازه از $4/74$ تا $11/43$ \\
+					شاهد بیزی اطلاعات ناقص: & $\text{\lr{BF}}_{\text{Lap}} = 14/4$؛ $\Delta = 2/67$ & افت زیان لیاپانوف (\lr{V3}): & خالص $-14/7\%$؛ همراهی $-32/4\%$ \\
+					منابع محوری این جزوه: & \multicolumn{3}{l}{\lr{Kalman (1960), Lipsey \& Lancaster (1956), Harvey (1989), Erceg \& Levin (2003),}} \\
+					& \multicolumn{3}{l}{\lr{Blanchard \& Gal\'{i} (2007), Orphanides \& Williams (2008), Bu\v{s}s \& Traficante (2025)}} \\
+					\bottomrule
+				\end{tabular}%
+			}
+		\end{center}
+	\end{titlepage}
+	
+	% ==============================================================================
+	% صفحه ۲: فهرست مطالب
+	% ==============================================================================
+	\newpage
+	\setcounter{page}{2}
+	\tableofcontents
+	\vspace{1cm}
+	
+	\begin{checkpointbox}[قلب اطلاعاتی پژوهش شما در یک پاراگراف]
+		در یک دنیای تخیلی با \textbf{اطلاعات کامل}، کار بانک مرکزی بسیار ساده است: اگر شوک هزینه گذراست، کاری نمی‌کند («نگاه‌گذرا») و اگر پایدار است، بلافاصله ترمز پولی را می‌کشد. اما تراژدی واقعی سیاست‌گذاری پولی در دنیای واقعی — چه در فدرال رزرو ۲۰۲۱ و چه در بانک مرکزی ایران — آن است که \textbf{روی پیشانی هیچ شوک تورمی نوشته نشده «پایدار» است یا «گذرا»!} این جزوه نشان می‌دهد کارگزاران و بانک مرکزی در مدل ما چگونه با \textbf{فیلتر کالمن} در لحظه واقعی یاد می‌گیرند، چرا خطای تشخیص روی شوک گذرا آن‌قدر گران تمام می‌شود ($+178/8\%$)، و چرا در یک پیچش شگفت‌انگیز اقتصادی، همین کندیِ یادگیری در مواجهه با یک قاعده ساده و غیربهینه می‌تواند به یک \textbf{اثر دومین‌بهینه} و کاهش زیان غیرشرطی منجر شود.
+	\end{checkpointbox}
+	
+	\clearpage
+	
+	% ==============================================================================
+	\section{دوراهی کلاسیک شوک عرضه و مسئله استخراج سیگنال}
+	\label{sec:signal_extraction}
+	% ==============================================================================
+	
+	برخلاف شوک‌های تقاضا که در آن‌ها ثبات تورم و ثبات تولید هم‌جهت‌اند (پدیده معروف «تلاقی الهی» یا \lr{Divine Coincidence} در \lr{Blanchard \& Gal\'{i}, 2007})، شوک‌های فشار هزینه (مانند جهش نرخ ارز، اختلال زنجیره تأمین، تحریم یا جهش قیمت انرژی) بانک مرکزی را در یک \textbf{مبادله دردناک میان تورم و رکود} قرار می‌دهند.
+	
+	\subsection{ساختار فضای حالت: دو جزء پنهان و یک مشاهده کل}
+	
+	در مدل ما — به پیروی از \lr{Erceg \& Levin (2003)} و \lr{Bu\v{s}s \& Traficante (2025)} — فرض می‌شود فشار هزینه واقعی اقتصاد ($a_t$) از جمع دو جزء ساختاری مستقل اما \textbf{مشاهده‌ناپذیر} تشکیل شده است:
+	\begin{equation}
+		a_t = \underbrace{a_t^P}_{\text{جزء پایدار (ماندگار)}} + \underbrace{a_t^T}_{\text{جزء گذرا (موقت)}},
+		\label{eq:a_decomp}
+	\end{equation}
+	که هر یک از یک فرآیند خودرگرسیون مرتبه اول (\lr{AR(1)}) مستقل پیروی می‌کنند:
+	\begin{align}
+		a_t^P &= \rho_P\, a_{t-1}^P + \sigma_P\,\varepsilon_t^P, \label{eq:ap_law} \\
+		a_t^T &= \rho_T\, a_{t-1}^T + \sigma_T\,\varepsilon_t^T, & \sigma_T &\equiv \mathrm{ratio}_T \cdot \sigma_P. \label{eq:at_law}
+	\end{align}
+	
+	\begin{intuitionbox}[چرا از دامنه‌های جدا از هم برای $\rho_P$ و $\rho_T$ و نسبت $\mathrm{ratio}_T > 1/1$ استفاده کردیم؟]
+		در برآورد بیزی مدل‌های دارای دو جزء پنهان، یک خطر فنی معروف به نام \textbf{«جابه‌جایی برچسب‌ها» (\lr{Label Switching})} وجود دارد: اگر هر دو پارامتر $\rho_P$ و $\rho_T$ اجازه داشته باشند روی کل بازه $(0,1)$ حرکت کنند، در یک زنجیره \lr{MCMC} ممکن است $a_t^P$ نقش شوک پایدار را بگیرد و در زنجیره دیگر برعکس! برای پیشگیری کامل از این مشکل، در تعریف توزیع‌های پیشین، دامنه‌های کاملاً جدا تعریف کردیم:
+		\begin{itemize}[leftmargin=*, itemsep=2pt]
+			\item جزء پایدار حتماً ماندگاری بالا دارد: $\rho_P$ محدود به بازه $0/60$ تا $0/995$؛ پیشین بتا با میانگین $0/95$؛
+			\item جزء گذرا حتماً سریع میرا می‌شود: $\rho_T$ محدود به بازه $0/001$ تا $0/50$؛ پیشین بتا با میانگین $0/15$؛
+			\item نوسان شوک گذرا بزرگ‌تر از شوک پایدار است: $\mathrm{ratio}_T = \sigma_T / \sigma_P$ دست‌کم $1/1$؛ پیشین گاما با میانگین $6$.
+		\end{itemize}
+\textbf{معنای اقتصادی $\mathrm{ratio}_T = 8/49$:} انحراف معیار \emph{نوآوری} گذرا حدود $8/5$ برابر نوآوری پایدار است؛ پس بیشتر غافلگیری‌های یک‌فصله گذرا هستند. اما چون جزء پایدار انباشته می‌شود، سهم آن از \emph{کل واریانس} فشار هزینه در مد حدود $25\%$ است، نه ناچیز. این دو را در دفاع قاطی نکنید.
+	\end{intuitionbox}
+	
+	\jfig{01_information_problem}{مسئله اطلاعات: شوک ماندگار و شوک میرا در لحظه برخورد یکسان دیده می‌شوند}
+
+\begin{figreadbox}
+\textbf{ساختار شکل:} دو ستون؛ چپ شوکی که می‌ماند، راست شوکی که محو می‌شود. ردیف بالا: خط سیاه شوک مشاهده‌شده (در لحظه برخورد برابر $1$) و خط‌چین قرمز بخشی که پایدار پنداشته می‌شود. ردیف پایین: سهم ادراک‌شده پایدار؛ خط نقطه‌چین افقی آستانه $50\%$ است.
+
+\textbf{چه می‌بینیم:} در فصل اول هر دو ستون سهم $9\%$ دارند. در ستون چپ سهم آرام بالا می‌رود و خط طلایی عمودی خروج را در فصل $8$ نشان می‌دهد. در ستون راست سهم از فصل $2$ از $50\%$ می‌گذرد، ولی خط خاکستری می‌گوید غافلگیری منفی است و خروجی رخ نمی‌دهد.
+
+\textbf{معنای اقتصادی:} یادگیری از «ماندن» شوک می‌آید، نه از اندازه آن. سهم بالا به‌تنهایی نشانه پایداری نیست؛ در ستون راست صورت و مخرج هر دو کوچک شده‌اند.
+\end{figreadbox}
+
+\subsection{تفاوت بنیادین «اطلاعات ناقص» ما با «اطلاعات نامتقارن»}
+	
+	یک نکته کلیدی که در جلسه دفاع حتماً باید شفاف بگویید این است که ساختار اطلاعاتی مدل ما \textbf{اطلاعات ناقص متقارن (\lr{Symmetric Incomplete Information})} است، نه اطلاعات نامتقارن:
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item \textbf{چه چیزی مشاهده می‌شود؟} هم بانک مرکزی و هم بخش خصوصی (خانوارها و بنگاه‌ها) در هر فصل $t$ دقیقاً \textbf{مجموع} $a_t = a_t^P + a_t^T$ را می‌بینند (و پارامترهای $\rho_P, \rho_T, \sigma_P, \sigma_T$ را می‌دانند).
+		\item \textbf{چه چیزی مشاهده نمی‌شود؟} نه بانک مرکزی و نه مردم نمی‌دانند چه سهمی از $a_t$ امروز از $a_t^P$ آمده و چه سهمی از $a_t^T$. هر دو گروه به‌طور مشترک مسئله بهینه استخراج سیگنال (فیلتر کالمن) را حل می‌کنند و به باور یکسانی $(\hat{a}_{t|t}^P,\; \hat{a}_{t|t}^T)$ می‌رسند.
+		\item \textbf{دلیل علمی این انتخاب:} مطابق \lr{Bu\v{s}s \& Traficante (2025)}، وقتی هر دو طرف از یک فیلتر کالمن مشترک استفاده می‌کنند، مدل از مشکل بی‌نهایت‌بعدی «پیش‌بینیِ پیش‌بینی‌های دیگران» (\lr{Higher-Order Beliefs}) رها می‌شود و می‌توان مدل را به‌طور دقیق با فیلتر کالمن و برآورد بیزی ($1{,}250{,}000$ نمونه نگه‌داشته‌شده) کرد.
+	\end{itemize}
+	
+	\subsection{شاهد بیزی: آیا داده‌های ایران واقعاً از اطلاعات ناقص حمایت می‌کنند؟}
+	
+	برای آنکه صرفاً «فرض» نکرده باشیم که اطلاعات ناقص است، در پژوهش خود یک \textbf{آزمون منصفانه (\lr{Apples-to-Apples Bayesian Comparison})} انجام دادیم: دقیقاً همان مدل پایه \lr{V3} را یک بار با اطلاعات ناقص و یک بار به‌طور کاملاً مستقل با \textbf{اطلاعات کامل} (جایی که کارگزاران مستقیم $a_t^P$ و $a_t^T$ را می‌بینند) روی همان ۱۳۸ فصل داده و دقیقاً همان توزیع‌های پیشین برآورد کردیم:
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+\item لگاریتم چگالی حاشیه‌ای مدل پایه (اطلاعات ناقص): \textbf{$993/54$}؛
+\item همتای اطلاعات کامل: \textbf{$990/87$}؛
+\item برتری: $2/67$ واحد لگاریتمی؛ فاکتور بیز \textbf{$14/4$} با لاپلاس و \textbf{$11/8$} با \lr{MHM}؛
+\item بدون همراهی پولی، همان رتبه‌بندی با اختلاف کوچک‌تر $0/97$ (فاکتور بیز حدود $2/6$).
+\end{itemize}
+در مقیاس \lr{Kass \& Raftery (1995)} فاکتور بیز میان $3$ و $20$ «\textbf{شواهد مثبت}» است، نه قوی. یک قید دیگر: در دو مدل زمان‌بندی همراهی پولی هم فرق دارد (یک‌بار در برابر تکرارشونده)، پس این آزمون دو \emph{مشخصه} را مقایسه می‌کند، نه اثر خالص اطلاعات را.
+	
+	% ==============================================================================
+	\section{موتور یادگیری: فیلتر کالمن حالت پایدار و معادله ریکاتی}
+	\label{sec:kalman_engine}
+	% ==============================================================================
+	
+	فیلتر کالمن (\lr{Kalman, 1960; Harvey, 1989}) در یک جمله، \textbf{بهینه‌ترین ماشین میانگین‌گیری وزنی دنیا برای تفکیک «سیگنال» از «نویز»} است. در مدل ما، بردار حالت مشاهده‌ناپذیر $\mathbf{s}_t = [a_t^P,\; a_t^T]'$ و معادله مشاهده $a_t = \mathbf{H}\mathbf{s}_t$ با $\mathbf{H} = [1,\; 1]$، ماتریس انتقال $\mathbf{F}_a = \mathrm{diag}(\rho_P, \rho_T)$ و ماتریس کوواریانس نوآوری $\mathbf{Q}_a = \mathrm{diag}(\sigma_P^2, \sigma_T^2)$ است.
+	
+	\begin{mechbox}[سه گام چرخه یادگیری فیلتر کالمن حالت پایدار در مدل پایه (\lr{V3})]
+		در وضعیت پایدار، ماتریس کوواریانس خطای پیش‌بینی یک‌گام‌به‌جلو ($\mathbf{P}$) پاسخ معادله جبری ریکاتی است:
+		\begin{equation}
+			\mathbf{P} = \mathbf{F}_a \left(\mathbf{P} - \frac{\mathbf{P}\mathbf{H}'\mathbf{H}\mathbf{P}}{\mathbf{H}\mathbf{P}\mathbf{H}'}\right)\mathbf{F}_a' + \mathbf{Q}_a,
+			\qquad
+			\mathbf{L} = \begin{bmatrix} L_{11} \\ L_{21} \end{bmatrix} = \frac{\mathbf{P}\mathbf{H}'}{\mathbf{H}\mathbf{P}\mathbf{H}'},
+			\qquad
+			\sigma_{\text{sig}} = \sqrt{\mathbf{H}\mathbf{P}\mathbf{H}'}.
+			\label{eq:riccati_j3}
+		\end{equation}
+		در هر فصل $t$، کارگزاران و بانک مرکزی دقیقاً این ۳ گام را اجرا می‌کنند:
+		\begin{enumerate}[leftmargin=*, itemsep=3pt]
+			\item \textbf{گام پیش‌بینی (قبل از دیدن آمار فصل جدید):} با توجه به باور فصل قبل، پیش‌بینی می‌کنند فشار هزینه این فصل چقدر خواهد بود:
+			\[
+			\hat{a}_{t|t-1}^P = \rho_P\,\hat{a}_{t-1|t-1}^P, \qquad
+			\hat{a}_{t|t-1}^T = \rho_T\,\hat{a}_{t-1|t-1}^T, \qquad
+			\hat{a}_{t|t-1} = \hat{a}_{t|t-1}^P + \hat{a}_{t|t-1}^T.
+			\]
+			\item \textbf{گام غافلگیری (محاسبه خطای پیش‌بینی یا نوآوری سیگنال $\tilde{e}_t$):} آمار واقعی $a_t$ منتشر می‌شود و اختلاف آن با پیش‌بینی محاسبه می‌گردد:
+			\[
+			\tilde{e}_t \equiv a_t - \hat{a}_{t|t-1}.
+			\]
+			\item \textbf{گام به‌روزرسانی (تقسیم غافلگیری میان پایدار و گذرا):} غافلگیری $\tilde{e}_t$ با اوزان ثابت بهره کالمن ($L_{11} + L_{21} = 1$) تقسیم می‌شود:
+			\[
+			\hat{a}_{t|t}^P = \hat{a}_{t|t-1}^P + \underbrace{L_{11}}_{0/094}\,\tilde{e}_t,
+			\qquad
+			\hat{a}_{t|t}^T = \hat{a}_{t|t-1}^T + \underbrace{L_{21}}_{0/906}\,\tilde{e}_t.
+			\]
+		\end{enumerate}
+		\textbf{یک نکته ریاضی درخشان (ناوردایی مقیاس):} بهره کالمن $L_{11}$ اصلاً به اندازه مطلق $\sigma_P$ وابسته نیست! فقط به سه عدد $(\rho_P,\; \rho_T,\; \mathrm{ratio}_T)$ بستگی دارد. اگر هم $\sigma_P$ و هم $\sigma_T$ را ۲ برابر کنید، $\mathbf{P}$ دقیقاً ۴ برابر می‌شود ولی نسبت $\mathbf{L} = \mathbf{P}\mathbf{H}' / (\mathbf{H}\mathbf{P}\mathbf{H}')$ بدون تغییر باقی می‌ماند!
+	\end{mechbox}
+	
+	\subsection{نقشه بصری حلقه فیلتر کالمن و اتصال آن به قاعده خروج زودهنگام}
+	
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+			node distance=0.9cm and 0.9cm,
+			box/.style={
+				rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+				line width=1.1pt, align=center, minimum height=1.25cm,
+				font=\footnotesize, drop shadow={opacity=0.10}
+			},
+			circ/.style={
+				circle, draw=AmberWarm, fill=AmberSoft, line width=1.1pt,
+				align=center, minimum size=1.45cm, font=\footnotesize\bfseries
+			},
+			arr/.style={-{Stealth[length=2.5mm]}, line width=1pt, draw=NavyPrimary}
+			]
+			
+			% جهان واقعی مشاهده‌ناپذیر
+			\node[box=SlateMuted, text width=3.9cm] (true)
+			{\textbf{جهان واقعی (پنهان)}\\$a_t^P$ (پایدار، $\rho_P\approx 0/98$)\\$a_t^T$ (گذرا، $\rho_T\approx 0/12$)};
+			
+			% مشاهده کل
+			\node[box=NavyPrimary, right=1.1cm of true, text width=3.1cm] (obs)
+			{\textbf{سیگنال مشاهده‌شده}\\$a_t = a_t^P + a_t^T$\\(بدون تفکیک اجزا)};
+			
+			% دایره غافلگیری
+			\node[circ, right=1.1cm of obs] (err) {غافلگیری\\$\tilde{e}_t$};
+			
+			% دو مسیر تقسیم بهره کالمن
+			\node[box=TealAccent, above right=0.55cm and 1.15cm of err, text width=4.3cm] (updP)
+			{\textbf{باور جزء پایدار ($\hat{a}_{t|t}^P$)}\\$\hat{a}_{t|t}^P = \rho_P\hat{a}_{t-1|t-1}^P + \mathbf{0/094}\,\tilde{e}_t$};
+			
+			\node[box=NavyPrimary, below right=0.55cm and 1.15cm of err, text width=4.3cm] (updT)
+			{\textbf{باور جزء گذرا ($\hat{a}_{t|t}^T$)}\\$\hat{a}_{t|t}^T = \rho_T\hat{a}_{t-1|t-1}^T + \mathbf{0/906}\,\tilde{e}_t$};
+			
+			% کادر تصمیم خروج زودهنگام در پایین
+			\node[box=BurgundyDef, below=1.45cm of obs, xshift=1.4cm, text width=9.6cm] (exit)
+			{\textbf{شاخص سهم پایدار و شرط خروج زودهنگام (\lr{Early Exit}):}\quad
+				$S_t^P = \dfrac{|\hat{a}_{t|t}^P|}{|\hat{a}_{t|t}^P| + |\hat{a}_{t|t}^T|}$\\
+				اگر هم‌زمان $S_t^P \ge \theta \;(=50\%)$ \textbf{و} $\hat{a}_{t|t}^P > 0$ \textbf{و} $\tilde{e}_t \ge 0$ $\;\Longrightarrow\;$ \textbf{توقف نگاه‌گذرا و بازگشت به قاعده فعال!}};
+			
+			% کادر همراهی پولی
+			\node[box=AmberWarm, below=1.45cm of true, xshift=-0.2cm, text width=3.9cm] (acc)
+			{\textbf{همراهی پولی ($\psi_{am}$)}\\انبساط هم‌زمان در قاعده:\\$+\psi_{am}\,\tilde{e}_t$};
+			
+			% فلش‌ها
+			\draw[arr] (true) -- node[above, font=\scriptsize] {جمع} (obs);
+			\draw[arr] (obs) -- node[above, font=\scriptsize] {$+$} (err);
+			\draw[arr] (err) |- node[above, font=\scriptsize, pos=0.75] {$L_{11}=9/4\%$} (updP.west);
+			\draw[arr] (err) |- node[below, font=\scriptsize, pos=0.75] {$L_{21}=90/6\%$} (updT.west);
+			
+			% فیدبک پیش‌بینی فصل بعد
+			\draw[arr, dashed, TealAccent] (updP.north) -- ++(0,0.45) -| node[above, font=\scriptsize, pos=0.25] {پیش‌بینی فصل بعد: $-\hat{a}_{t|t-1}$} (err.north);
+			
+			% اتصال به خروج زودهنگام
+			\draw[arr, BurgundyDef] (updT.south) |- (exit.east);
+			\draw[arr, BurgundyDef] (updP.east) -- ++(0.35,0) |- ([yshift=2mm]exit.east);
+			
+			% اتصال غافلگیری به همراهی پولی
+			\draw[arr, dashed, AmberWarm] (err.south) -- ++(0,-0.45) -| (acc.north);
+			
+		\end{tikzpicture}}
+		\caption{سازوکار حلقه فیلتر کالمن حالت پایدار در مدل پایه (\lr{V3})، اتصال به همراهی پولی ($\psi_{am}\tilde{e}_t$) و قاعده خروج زودهنگام}
+		\label{fig:kalman_loop}
+	\end{figure}
+	
+	% ==============================================================================
+	\section{دو مثال عددی زنده: یادگیری فصل‌به‌فصل در شوک پایدار و «شبح پایداری» در شوک گذرا}
+	\label{sec:worked_examples}
+	% ==============================================================================
+	
+	بهترین راه برای آنکه فیلتر کالمن را برای همیشه و بدون هیچ ابهامی درک کنید این است که خودمان دست‌به‌کار شویم و با دقیقاً اعداد مدل پایه خودمان ($L_{11} = 0/094$، $L_{21} = 0/906$، $\rho_P \approx 0/98$ و $\rho_T \approx 0/12$) ببینیم طی ۸ فصل پس از برخورد دو شوک مختلف چه بر سر باورهای بانک مرکزی و مردم می‌آید.
+	
+	\subsection{مثال عملیاتی ۱: شوک واقعی «پایدار» است ($a_1^P = 1$ و $a_1^T = 0$)}
+	
+	فرض کنید در فصل $t=1$ یک شوک فشار هزینه \textbf{صددرصد پایدار} به اندازه $1/00$ واحد وارد اقتصاد می‌شود. بانک مرکزی و مردم فقط عدد $a_1 = 1/00$ را می‌بینند و نمی‌دانند این شوک قرار است سال‌ها بماند. چه اتفاقی در هر فصل می‌افتد؟
+	
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item \textbf{فصل ۱:} غافلگیری $\tilde{e}_1 = 1/00$ است. فیلتر کالمن تنها \textbf{$9/4\%$} آن را به جزء پایدار ($\hat{a}_{1|1}^P = 0/094$) و \textbf{$90/6\%$} آن را به جزء گذرا ($\hat{a}_{1|1}^T = 0/906$) نسبت می‌دهد. چون سهم پایدار ($9/4\%$) خیلی کمتر از آستانه $50\%$ است، بانک مرکزی می‌گوید \emph{«این شوک به احتمال زیاد گذراست»} و \textbf{سیاست نگاه‌گذرا را شروع می‌کند}.
+		\item \textbf{فصل ۲:} کارگزاران انتظار داشتند چون $90\%$ شوک گذرا بوده، در فصل دوم فشار هزینه تا سطح $\hat{a}_{2|1} = 0/98 \times 0/094 + 0/116 \times 0/906 = \mathbf{0/197}$ سقوط کند! اما وقتی آمار فصل ۲ می‌آید، می‌بینند فشار هزینه همچنان $a_2 = 0/980$ است! این یعنی یک \textbf{غافلگیری مثبت عظیم} ($\tilde{e}_2 = 0/980 - 0/197 = \mathbf{+0/783}$). فیلتر کالمن بخشی از این غافلگیری را به باور پایدار اضافه می‌کند و سهم پایدار از $9/4\%$ به \textbf{$16/9\%$} بالا می‌رود.
+\item \textbf{فصل‌های $3$ تا $8$:} هر فصل که شوک می‌ماند، غافلگیری مثبت تازه‌ای رخ می‌دهد و سهم پایدار بالا می‌رود: $23/8\%$ در فصل $3$، $30/1\%$ در فصل $4$، $35/9\%$ در فصل $5$، $41/2\%$ در فصل $6$، $46/1\%$ در فصل $7$ و سرانجام \textbf{$50/5\%$} در فصل $8$.
+	\end{itemize}
+	
+	\begin{examplebox}[تطبیق حیرت‌انگیز این محاسبه دستی با جدول \lr{Minimax} مقاله خودتان (جدول \lr{A6} پیوست)!]
+		دوباره به عددهای فصل ۶ و فصل ۸ در محاسبه بالا نگاه کنید و آن‌ها را با شبکه طراحی \lr{Minimax} (تعلیق کامل بدون همراهی، مد پسین) مقایسه کنید:
+		\begin{itemize}[leftmargin=*, itemsep=2pt]
+			\item وقتی آستانه خروج را روی $\theta = 0/40$ گذاشتیم، سهم پایدار در \textbf{فصل $6$} ($41/2\%$) از $40\%$ عبور کرد و خروج زودهنگام رخ داد $\;\Longrightarrow\;$ نسبت زیان $R_P = 0/9222$.
+			\item وقتی آستانه خروج روی مقدار پایه $\theta = 0/50$ بود، سهم پایدار دقیقاً در \textbf{فصل $8$} ($50/5\%$) از $50\%$ عبور کرد $\;\Longrightarrow\;$ نسبت زیان $R_P = 0/8973$.
+			\item وقتی آستانه خروج را از $0/60$ تا $0/80$ بردیم، تا پایان پنجره ۸ فصلی سهم پایدار به $60\%$ نرسید؛ بنابراین خروج زودهنگام قبل از پایان پنجره فعال نشد و همه آن‌ها دقیقاً همان نتیجه پنجره ثابت $W=8$ یعنی $R_P = 0/8880$ را دادند!
+		\end{itemize}
+		یعنی سازوکار خروج را می‌توانید با ماشین‌حساب دنبال کنید. توجه: شوک گذرا و مشترک با این آستانه‌ها مسیر دیگری دارند.
+	\end{examplebox}
+	
+	\subsection{مثال عملیاتی ۲: شوک واقعی «گذرا» است ($a_1^P = 0$ و $a_1^T = 1$) — پدیده «شبح پایداری»}
+	
+	حالا سناریوی برعکس را ببینید: در فصل $t=1$ یک شوک \textbf{صددرصد گذرا} ($a_1^T = 1/00$) به اقتصاد می‌خورد که قرار است در فصل ۲ به $0/12$ و در فصل ۳ به $0/014$ سقوط کند و عملاً تمام شود.
+	
+	\begin{table}[H]
+\centering
+\caption{ردیابی فصل‌به‌فصل فیلتر کالمن در مد مدل پایه}
+\label{tab:kalman_trace}
+\textbf{\small الف) شوک واقعی پایدار}\\[2pt]
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}\footnotesize
+\begin{tabular}{ccccccc}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{فصل}} & \textcolor{white}{\textbf{فشار واقعی}} & \textcolor{white}{\textbf{غافلگیری}} & \textcolor{white}{\textbf{باور پایدار}} & \textcolor{white}{\textbf{باور گذرا}} & \textcolor{white}{\textbf{سهم پایدار}} & \textcolor{white}{\textbf{وضعیت}} \\
+\midrule
+$1$ & $1/000$ & $+1/000$ & $+0/094$ & $+0/906$ & $9/4\%$ & شروع \\
+\rowcolor{RowStripe}
+$2$ & $0/980$ & $+0/783$ & $+0/166$ & $+0/814$ & $16/9\%$ & ادامه \\
+$3$ & $0/960$ & $+0/703$ & $+0/228$ & $+0/731$ & $23/8\%$ & ادامه \\
+\rowcolor{RowStripe}
+$4$ & $0/940$ & $+0/632$ & $+0/283$ & $+0/657$ & $30/1\%$ & ادامه \\
+$5$ & $0/921$ & $+0/568$ & $+0/331$ & $+0/590$ & $35/9\%$ & ادامه \\
+\rowcolor{RowStripe}
+$6$ & $0/902$ & $+0/510$ & $+0/372$ & $+0/530$ & $41/2\%$ & خروج اگر آستانه $40\%$ \\
+$7$ & $0/884$ & $+0/458$ & $+0/407$ & $+0/476$ & $46/1\%$ & ادامه \\
+\rowcolor{RowStripe}
+$8$ & $0/866$ & $+0/412$ & $+0/438$ & $+0/428$ & $50/5\%$ & خروج با آستانه پایه \\
+\bottomrule
+\end{tabular}}
+\vspace{6pt}
+\textbf{\small ب) شوک واقعی گذرا}\\[2pt]
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.22}\footnotesize
+\begin{tabular}{ccccccc}
+\toprule
+\rowcolor{NavyPrimary}
+\textcolor{white}{\textbf{فصل}} & \textcolor{white}{\textbf{فشار واقعی}} & \textcolor{white}{\textbf{غافلگیری}} & \textcolor{white}{\textbf{باور پایدار}} & \textcolor{white}{\textbf{باور گذرا}} & \textcolor{white}{\textbf{سهم پایدار}} & \textcolor{white}{\textbf{وضعیت}} \\
+\midrule
+$1$ & $1/000$ & $+1/000$ & $+0/094$ & $+0/906$ & $9/4\%$ & شروع \\
+\rowcolor{RowStripe}
+$2$ & $0/116$ & $-0/081$ & $+0/084$ & $+0/031$ & $73/0\%$ & قفل؛ غافلگیری منفی \\
+$3$ & $0/013$ & $-0/073$ & $+0/076$ & $-0/062$ & $54/8\%$ & قفل \\
+\rowcolor{RowStripe}
+$4$ & $0/002$ & $-0/066$ & $+0/068$ & $-0/067$ & $50/6\%$ & قفل \\
+$5$ & $0/000$ & $-0/059$ & $+0/061$ & $-0/061$ & $50/1\%$ & قفل \\
+\rowcolor{RowStripe}
+$6$ & $0/000$ & $-0/053$ & $+0/055$ & $-0/055$ & $50/0\%$ & قفل \\
+$7$ & $0/000$ & $-0/048$ & $+0/049$ & $-0/049$ & $50/0\%$ & قفل \\
+\rowcolor{RowStripe}
+$8$ & $0/000$ & $-0/043$ & $+0/044$ & $-0/044$ & $50/0\%$ & قفل \\
+\bottomrule
+\end{tabular}}
+\end{table}
+	
+\begin{intuitionbox}[دو نکته در جدول شوک گذرا]
+\textbf{۱. «شبح پایداری»:} از فصل $3$ شوک واقعی عملاً مرده است، ولی باور پایدار هنوز $+0/076$ است و در فصل $8$ هم $+0/044$. باور گذرای منفی هم‌اندازه آن را جبران می‌کند، اما جزء گذرا سریع میرا می‌شود و جزء پایدار نه: نیمه‌عمر آن حدود $33$ فصل است. پس قیمت‌گذاران تورم آینده بالاتری انتظار دارند، تورم تحقق‌یافته بیشتر می‌شود و قاعده فعال به همان تورم واکنش بزرگ‌تری نشان می‌دهد. حاصل: زیان قاعده فعال برای شوک گذرا حدود $2/8$ برابر حالت اطلاعات کامل است ($\mathrm{IC}_T = +179\%$).
+
+\textbf{۲. چرا شرط غافلگیری غیرمنفی لازم است:} سهم پایدار در شوک گذرا از فصل $2$ تا $8$ \textbf{همیشه} دست‌کم $50\%$ است ($73\%$ در فصل $2$ و سپس نزدیک $50\%$). اگر کد فقط سهم را می‌دید، در فصل $2$ خروج می‌زد. کد سه شرط دارد: سهم دست‌کم برابر آستانه، باور پایدار مثبت، و غافلگیری غیرمنفی. به همین دلیل برای شوک گذرا «خروج زودهنگام» و «پنجره ثابت» یک عدد می‌دهند: $R_T = 0/858$.
+\end{intuitionbox}
+	
+	\begin{figure}[htbp]
+		\centering
+		\begin{tikzpicture}[scale=1.08]
+			% محور افقی: فصل t=1..8 -> x = 1.4*(t-1) => 0 تا 9.8
+			% محور عمودی: 0% تا 60% -> y = 0 تا 6.0 (هر 10% = 1 واحد)
+			
+			% شبکه کمکی
+			\draw[SlateMuted!20, thin] (0,0) grid[xstep=1.4, ystep=1.0] (9.8,6.0);
+			
+			% محورها
+			\draw[-{Stealth[length=2.8mm]}, line width=1pt, NavyPrimary] (0,0) -- (10.5,0) node[right, font=\small\bfseries] {فصل ($t$)};
+			\draw[-{Stealth[length=2.8mm]}, line width=1pt, NavyPrimary] (0,0) -- (0,6.5) node[above, font=\small\bfseries] {درصد (\%)};
+			
+			% درجه‌بندی محور افقی
+			\foreach \t/\x in {1/0, 2/1.4, 3/2.8, 4/4.2, 5/5.6, 6/7.0, 7/8.4, 8/9.8} {
+				\draw[NavyPrimary] (\x,0) -- (\x,-0.12) node[below, font=\footnotesize] {\lr{\t}};
+			}
+			% درجه‌بندی محور عمودی
+			\foreach \p/\y in {0\%/0, 10\%/1, 20\%/2, 30\%/3, 40\%/4, 50\%/5, 60\%/6} {
+				\draw[NavyPrimary] (0,\y) -- (-0.12,\y) node[left, font=\footnotesize] {\lr{\p}};
+			}
+			
+			% خطوط آستانه خروج 40% و 50%
+			\draw[AmberWarm, dashed, line width=1.1pt] (0,4.0) -- (9.8,4.0);
+			\node[font=\scriptsize\bfseries\color{AmberWarm}, anchor=south west] at (0.15,4.05) {آستانه $\theta = 40\%$ (خروج در فصل ۶)};
+			
+			\draw[BurgundyDef, dashed, line width=1.2pt] (0,5.0) -- (9.8,5.0);
+			\node[font=\scriptsize\bfseries\color{BurgundyDef}, anchor=south west] at (0.15,5.05) {آستانه پایه $\theta = 50\%$ (خروج در فصل ۸)};
+			
+			% منحنی ۱: سهم پایدار S_t^P در شوک پایدار
+			\draw[NavyPrimary, line width=1.6pt]
+			(0,0.94) -- (1.4,1.69) -- (2.8,2.38) -- (4.2,3.01) -- (5.6,3.59) -- (7.0,4.12) -- (8.4,4.61) -- (9.8,5.05);
+			\foreach \x/\y in {0/0.94, 1.4/1.69, 2.8/2.38, 4.2/3.01, 5.6/3.59, 7.0/4.12, 8.4/4.61, 9.8/5.05} {
+				\fill[NavyPrimary] (\x,\y) circle (2.8pt);
+			}
+			\node[font=\footnotesize\bfseries\color{NavyPrimary}, anchor=south east] at (6.7,3.35) {سهم ادراک‌شده پایدار ($S_t^P$) در شوک پایدار};
+			
+			% برجسته‌سازی دو نقطه خروج
+			\draw[AmberWarm, line width=1.2pt] (7.0,4.12) circle (5.5pt);
+			\draw[BurgundyDef, line width=1.3pt] (9.8,5.05) circle (5.5pt);
+			
+			% منحنی ۲: شبح پایداری در شوک گذرا (a^P_{t|t} بر حسب درصد شوک اولیه)
+			\draw[TealAccent, line width=1.5pt, dash dot]
+			(0,0.94) -- (1.4,0.84) -- (2.8,0.76) -- (4.2,0.68) -- (5.6,0.61) -- (7.0,0.55) -- (8.4,0.49) -- (9.8,0.44);
+			\foreach \x/\y in {0/0.94, 1.4/0.84, 2.8/0.76, 4.2/0.68, 5.6/0.61, 7.0/0.55, 8.4/0.49, 9.8/0.44} {
+				\fill[TealAccent] (\x-0.07,\y-0.07) rectangle (\x+0.07,\y+0.07);
+			}
+			\node[font=\footnotesize\bfseries\color{TealAccent}, anchor=south] at (5.6,0.88) {«شبح پایداری» ($\hat{a}_{t|t}^P$) در شوک گذرای خالص (با وجود $a_t^P=0$!)};
+			
+			% منحنی ۳: زوال واقعی شوک گذرا برای مقایسه (تا فصل 3 عملاً صفر)
+			\draw[SlateMuted, dotted, line width=1.2pt] (1.4,1.16) -- (2.8,0.13) -- (4.2,0.02) -- (5.6,0.0);
+			\node[font=\scriptsize\color{SlateMuted}, anchor=west] at (2.0,0.22) {شوک گذرای واقعی؛ در فصل اول $100\%$، بیرون نمودار};
+			
+		\end{tikzpicture}
+		\caption{مسیر یادگیری فصل‌به‌فصل فیلتر کالمن مدل پایه (\lr{V3}): صعود سهم پایدار ($S_t^P$) در شوک پایدار در برابر ماندگاری «شبح پایداری» در شوک گذرا}
+		\label{fig:learning_curves}
+	\end{figure}
+	
+	% ==============================================================================
+	\section{تفاوت حیاتی عقاید یک‌طرفه (\texorpdfstring{\lr{Filtered}}{Filtered}) با دوطرفه (\texorpdfstring{\lr{Smoothed}}{Smoothed}) در بحران ۱۳۹۷–۱۴۰۴}
+	\label{sec:filtered_vs_smoothed}
+	% ==============================================================================
+	
+	یکی از نقدهای بسیار هوشمندانه داوران در مطالعات خلاف‌واقع تاریخی \lr{DSGE} این است که می‌پرسند: \textbf{«آیا در شبیه‌سازی تاریخی، بانک مرکزی شما با استفاده از اطلاعات آینده (هموارساز کالمن) تصمیم به خروج زودهنگام گرفته است؟»} دانستن تفاوت میان \textbf{فیلتر یک‌طرفه} و \textbf{هموارساز دوطرفه} هم در فهم تئوری سری‌های زمانی و هم در دفاع از جدول ۶ مقاله شما نقشی حیاتی دارد.
+	
+	\begin{itemize}[leftmargin=*, itemsep=3pt]
+		\item \textbf{عقاید یک‌طرفه فیلترشده ($\hat{\mathbf{s}}_{t|t} = \mathbb{E}[\mathbf{s}_t \mid \mathcal{I}_t]$ — \lr{One-Sided Filtered Beliefs}):} تخمین متغیرهای پنهان در فصل $t$ \textbf{صرفاً با استفاده از داده‌های منتشرشده تا همان فصل $t$} (گذشته و حال). این دقیقاً همان اطلاعاتی است که رئیس بانک مرکزی در لحظه واقعی تصمیم‌گیری در اختیار دارد و هیچ خبری از آینده ندارد.
+		\item \textbf{عقاید دوطرفه هموارشده ($\hat{\mathbf{s}}_{t|T} = \mathbb{E}[\mathbf{s}_t \mid \mathcal{I}_T]$ — \lr{Two-Sided Smoothed Beliefs}):} تخمین متغیرهای پنهان در فصل $t$ با استفاده از \textbf{کل نمونه تا آخرین فصل $T$} (از جمله داده‌های سال‌های آینده!). هموارساز برای «بازسازی تاریخ گذشته توسط پژوهشگر» (استخراج دنباله واقعی شوک‌ها) ضروری است، اما اگر برای فعال کردن قاعده خروج زودهنگام بانک مرکزی به کار رود، دچار \textbf{سوگیری پس‌بینی (\lr{Hindsight Bias})} می‌شود.
+	\end{itemize}
+	
+	\begin{examplebox}[مثال عملیاتی ۳: چرا عقاید یک‌طرفه در بحران ۱۳۹۷–۱۴۰۴ ایران ۶ واحد درصد زیان را نجات دادند؟]
+		در جدول ۶ مقاله اصلی (خلاف‌واقع $30$ فصلی از \lr{1397:Q2} تا \lr{1404:Q3})، هر دو حالت را صریحاً در کنار هم شبیه‌سازی کردیم و به یک نتیجه عملیاتی فوق‌العاده رسیدیم:
+		\begin{center}
+			\renewcommand{\arraystretch}{1.2}
+			\footnotesize
+			\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+				\toprule
+				\rowcolor{NavyPrimary}
+				\textcolor{white}{\textbf{رژیم خلاف‌واقع (\lr{Def1}, $W=8$)}} & \textcolor{white}{\textbf{فصل بازگشت به قاعده فعال}} & \textcolor{white}{\textbf{میانگین تورم}} & \textcolor{white}{\textbf{میانگین تولید}} & \textcolor{white}{\textbf{زیان ($\times 10^4$)}} & \textcolor{white}{\textbf{نسبت زیان ($R$)}} \\
+				\midrule
+				قاعده فعال پایه (\lr{Active}) & --- & $47/41\%$ & $-7/29\%$ & $667/41$ & $1/0000$ \\
+				\rowcolor{TealSoft}
+				\textbf{خروج زودهنگام با عقاید یک‌طرفه (\lr{Filtered})} & \textbf{\lr{1398:Q3} (پس از ۵ فصل)} & $47/11\%$ & $-7/65\%$ & \textbf{$685/34$} & \textbf{$1/0269$ ($+2/7\%$)} \\
+				\rowcolor{AmberSoft}
+				خروج زودهنگام با عقاید دوطرفه (\lr{Smoothed}) & \lr{1399:Q2} (پایان پنجره ۸ فصلی) & $46/15\%$ & $-8/46\%$ & $726/38$ & $1/0884$ ($+8/8\%$) \\
+				\bottomrule
+			\end{tabular}}
+		\end{center}
+\textbf{چه شد؟} با سهم فیلترشده، شرط خروج در \lr{1398:Q3} فعال شد. سهم هموارشده تا پایان پنجره به آستانه نرسید و نتیجه همان پنجره ثابت است. رکود عمیق‌تر (کف $-12/5\%$ در برابر $-11/4\%$) و زیان $8/8\%$ بیشتر از قاعده فعال. علت تفاوت دو سهم جداگانه آزموده نشده؛ و این یک رویداد واحد است، نه حکمی کلی.
+
+\textbf{دو تفاوت که باید بدانید:} در بازپخش تاریخی، خروج فقط به \emph{سهم پایدار} نگاه می‌کند (بدون شرط غافلگیری)، برخلاف آزمایش‌های واکنش به شوک. و زیان رویداد بدون تنزیل و با شکاف تولید محاسبه شده است.
+	\end{examplebox}
+
+\jfig{11_history_Early_LT_W8_Def1_OS}{تعلیق کامل با خروج زودهنگام بر پایه عقاید فیلترشده}
+
+\begin{figreadbox}
+\textbf{ساختار (هر دو شکل تاریخی):} سه قاب زیر هم: تورم سالانه، تولید، رشد پایه پولی. خط‌چین سیاه مسیر قاعده فعال و خط قرمز مسیر بدیل. سطح طلایی: بدیل بالاتر؛ بنفش: پایین‌تر. خط سبز نقطه‌چین عمودی: فصل خروج. عنوان هر قاب میانگین فاصله دو مسیر است.
+
+\textbf{چه می‌بینیم:} خروج در \lr{1398:Q3}. میانگین تورم $0/3$ واحد و تولید $0/4$ واحد پایین‌تر از قاعده فعال؛ زیان $2/7\%$ بیشتر. فاصله‌ها پس از خروج کم می‌شوند.
+\end{figreadbox}
+
+\jfig{11_history_Fixed_LT_W8_Def1}{تعلیق کامل هشت‌فصلی}
+
+\begin{figreadbox}
+\textbf{چه می‌بینیم:} خروج در \lr{1399:Q2}. میانگین تورم $1/3$ واحد پایین‌تر و اوج آن $97\%$ در برابر $102\%$؛ ولی تولید به‌طور میانگین $1/2$ واحد پایین‌تر و زیان $8/8\%$ بیشتر.
+
+\textbf{معنای اقتصادی:} «نگاه‌گذرا» در اینجا سیاست شل‌تر نیست. تعلیق کامل همراهی پولی را هم حذف می‌کند؛ پس تورم کمی کمتر ولی رکود عمیق‌تر است.
+
+\textbf{تله دفاع:} این «آنچه اگر بانک چنین می‌کرد رخ می‌داد» نیست؛ شوک‌ها و پارامترها ثابت نگه داشته شده‌اند (نقد لوکاس).
+\end{figreadbox}
+	
+	% ==============================================================================
+	\clearpage
+	\section{پارادوکس دومین‌بهینه (\texorpdfstring{\lr{Second-Best}}{Second-Best}) و مرز لیاپانوف}
+	\label{sec:second_best_lyapunov}
+	% ==============================================================================
+	
+	این بخش به یکی از ظریف‌ترین و جذاب‌ترین یافته‌های کل مقاله شما می‌پردازد — یافته‌ای که اگر درست توضیح داده نشود می‌تواند داور را متعجب کند، اما اگر با زبان دقیق \textbf{نظریه دومین‌بهینه (\lr{Lipsey \& Lancaster, 1956})} بیان شود، به یکی از هوشمندانه‌ترین بخش‌های دفاع شما تبدیل می‌شود.
+	
+	\subsection{تضاد شرطی: سود $-46/5\%$ در شوک پایدار در برابر جریمه $+178/8\%$ در شوک گذرا}
+	
+	در مدل پایه \lr{V3} تحت قاعده فعال خالص پایه پولی ($\hat{\phi}_\pi = 1/022$ و $\psi_{am}=0$)، وقتی زیان دنیای اطلاعات ناقص را با زیان دقیقاً همان قاعده در دنیای اطلاعات کامل مقایسه می‌کنیم ($\mathrm{IC} = 100(\mathcal{L}^{\text{Inc}}_{\text{Active}} / \mathcal{L}^{\text{Full}}_{\text{Active}} - 1)$)، با یک \textbf{عدم‌تقارن علامت تیز} روبه‌رو می‌شویم:
+	\begin{itemize}[leftmargin=*, itemsep=3pt]
+		\item \textbf{روی شوک گذرا ($\mathrm{IC}_T = +178/8\%$):} همان‌طور که در بخش ۳ دیدیم، به‌دلیل «شبح پایداری»، انتظارات تورمی بالاتر می‌ماند و تورم و واکنش قاعده بزرگ‌تر می‌شود؛ پس اطلاعات ناقص \textbf{زیان را به‌شدت افزایش می‌دهد}.
+		\item \textbf{روی شوک پایدار ($\mathrm{IC}_P = -46/5\%$):} اینجاست که پارادوکس ظاهر می‌شود! چرا وقتی شوک واقعاً پایدار است، \textbf{نداشتن اطلاعات کامل زیان را $46/5\%$ کمتر می‌کند؟}
+	\end{itemize}
+	
+	\begin{intuitionbox}[چرا «کم‌اطلاعی» در شوک پایدار زیان را $46/5\%$ کم کرد؟ (شهود دومین‌بهینه)]
+در \textbf{اطلاعات کامل}، قیمت‌گذاران از همان فصل اول می‌دانند شوک می‌ماند؛ انتظارات تورمی می‌جهد، تورم تحقق‌یافته بزرگ‌تر می‌شود و همان قاعده ساده ($\phi_\pi = 1/022$) با انقباض تحقق‌یافته بزرگ‌تری پاسخ می‌دهد. چون منحنی‌های فیلیپس قیمت و دستمزد تخت‌اند ($\kappa_p = 0/040$ و $\kappa_w = 0/0087$) و عادت مصرفی داریم، این انقباض بیشتر به تولید می‌خورد.
+
+در \textbf{اطلاعات ناقص}، شوک ابتدا عمدتاً گذرا دیده می‌شود؛ انتظارات و تورم آرام‌تر واکنش می‌دهند و رکود کم‌عمق‌تر است. در شبیه‌سازی مد (بدون همراهی): تورم فصل اول $0/30$ در برابر $0/98$ و کف تولید $-1/8$ در برابر $-2/9$.
+\end{intuitionbox}
+
+\jfig{M3_information_and_accommodation}{قاعده فعال با همراهی: اطلاعات کامل در برابر ناقص}
+
+\begin{figreadbox}
+\textbf{ساختار:} ستون چپ شوک پایدار، راست گذرا؛ ردیف بالا تورم، پایین رشد پایه پولی. خط سبزآبی اطلاعات کامل، بنفش اطلاعات ناقص. افق $16$ فصل.
+
+\textbf{چه می‌بینیم، شوک پایدار:} تورم فصل اول $1/02$ با اطلاعات کامل و $0/33$ با ناقص؛ در فصل هشتم برعکس ($0/10$ در برابر $0/29$). جمع رشد پایه پولی در هشت فصل: $-1/7$ در برابر $+0/7$.
+
+\textbf{شوک گذرا:} تورم فصل اول $2/18$ در برابر $2/79$. جمع رشد پایه: $3/0$ در برابر $0/9$.
+
+\textbf{معنای اقتصادی:} همراهی دنبال \emph{غافلگیری} است. با اطلاعات کامل یک‌بار رخ می‌دهد؛ با اطلاعات ناقص هر فصل تکرار می‌شود، مثبت برای شوک پایدار و منفی برای شوک گذرا. پس دو محیط فقط در «دانستن» فرق ندارند.
+\end{figreadbox}
+
+\jfig{17_irf_full_information_modePureDef1}{اطلاعات کامل: تعلیق کامل بدون همراهی}
+
+\begin{figreadbox}
+\textbf{ساختار (هر دو شکل اطلاعات کامل):} ردیف بالا تورم، پایین تولید؛ ستون‌ها از چپ: پایدار، گذرا، مشترک. خط‌چین سیاه قاعده فعال، سبز تعلیق هشت‌فصلی، سطح طلایی اثر تعلیق.
+
+\textbf{چه می‌بینیم:} پایدار: تورم فصل اول $1/16$ به‌جای $0/98$ و کف تولید $-2/4$ به‌جای $-2/9$. گذرا: تورم تقریباً یکسان و رکود کمی کمتر. مشترک: تورم $3/08$ به‌جای $2/90$ و کف تولید $-2/6$ به‌جای $-3/4$. نسبت زیان: پایدار $0/84$، گذرا $0/93$، مشترک $0/84$.
+
+\textbf{معنای اقتصادی:} کمی تورم بیشتر در برابر رکود کمتر؛ بده‌بستان به سود تعلیق است.
+\end{figreadbox}
+
+\jfig{17_irf_full_information_modeAccDef1}{اطلاعات کامل: تعلیق کامل در اقتصاد با همراهی}
+
+\begin{figreadbox}
+\textbf{نکته کلیدی:} خط سبز همان خط سبز شکل قبل است، چون تعلیق کامل رشد پایه را صفر می‌کند و همراهی را هم می‌برد. فقط \emph{معیار مقایسه} (خط سیاه) عوض شده است.
+
+\textbf{چه می‌بینیم:} گذرا: قاعده فعال با همراهی رکودی ندارد، ولی تعلیق رکود $-0/9$ می‌سازد و تورم فصل اول را از $2/18$ به $1/92$ می‌آورد. مشترک: تورم $3/08$ به‌جای $3/20$ و کف تولید $-2/6$ به‌جای $-2/3$. نسبت زیان: پایدار $0/87$، گذرا $0/94$، مشترک $1/09$.
+
+\textbf{تله دفاع:} از مقایسه این شکل با حالت اطلاعات ناقص، «اثر خالص اطلاعات» استخراج نکنید.
+\end{figreadbox}
+	
+	\subsection{تجمیع دقیق با معادله لیاپانوف: اثر خالص در تمام شوک‌ها چیست؟}
+	
+	اگر در شوک گذرا $+178/8\%$ ضرر می‌کنیم و در شوک پایدار $-46/5\%$ سود، \textbf{در مجموع (به‌طور غیرشرطی و روی تمام ترکیبات تصادفی شوک‌های پایدار و گذرا با واریانس‌های برآوردی ایران) کفه ترازو به کدام سمت می‌چربد؟}
+	
+	برای پاسخ کاملاً دقیق ریاضی (بدون وابستگی به یک شبیه‌سازی خاص)، در مقاله \textbf{معادله گسسته لیاپانوف (\lr{Discrete-Time Lyapunov Equation})} را برای ماتریس کوواریانس غیرشرطی متغیرهای حالت ($\mathbf{\Sigma}_x$) حل کردیم:
+	\begin{equation}
+		\mathbf{\Sigma}_x = \mathbf{G}\,\mathbf{\Sigma}_x\,\mathbf{G}' + \mathbf{V}\,\mathbf{\Sigma}_\varepsilon\,\mathbf{V}',
+		\qquad
+		\mathbb{E}[\mathcal{L}] = \frac{1}{2}\Big(\mathrm{Var}(\pi_t) + \lambda_y\,\mathrm{Var}(y_t)\Big).
+		\label{eq:lyapunov_j3}
+	\end{equation}
+	در اینجا $\mathbf{G}$ و $\mathbf{V}$ ماتریس‌های حل تعادل \lr{QZ} هستند و $\mathbf{\Sigma}_x$ واریانس بلندمدت $\pi_t$ و $y_t$ را برای شوک‌های تکرارشونده فشار هزینه می‌دهد (نه همه شوک‌های مدل).
+	
+	\begin{examplebox}[مثال عملیاتی ۴: کالبدشکافی اعداد دقیق لیاپانوف در مد مدل پایه (\lr{V3}, $\hat{\phi}_\pi = 1/022$)]
+		ببینید در مد پسین مدل پایه خودمان، واریانس تورم و واریانس تولید هنگام رفتن از اطلاعات کامل به اطلاعات ناقص دقیقاً چه تغییری می‌کنند (مقادیر مقیاس‌یافته با $10^4$ و $\lambda_y = 0/25$):
+		
+		\begin{itemize}[leftmargin=*, itemsep=4pt]
+			\item \textbf{تحت قاعده پایه پولی خالص ($\psi_{am} = 0$):}
+			\begin{align*}
+				\text{اطلاعات کامل:}\quad & \mathrm{Var}(\pi) = 6/77,\quad \mathrm{Var}(y) = 166/27 \\
+&\Longrightarrow\; \mathbb{E}[\mathcal{L}^{\text{Full}}] = \tfrac{1}{2}(6/77 + 0/25 \times 166/27) = \mathbf{24/17}, \\
+				\text{اطلاعات ناقص:}\quad & \mathrm{Var}(\pi) = 7/70,\quad \mathrm{Var}(y) = 134/15 \\
+&\Longrightarrow\; \mathbb{E}[\mathcal{L}^{\text{Inc}}] = \tfrac{1}{2}(7/70 + 0/25 \times 134/15) = \mathbf{20/62}.
+			\end{align*}
+			\textbf{نتیجه خالص:} واریانس تورم تنها $+0/93$ واحد بالا رفت، اما واریانس تولید به میزان چشمگیر \textbf{$-32/12$ واحد سقوط کرد} $\;\Longrightarrow\;$ کاهش خالص \textbf{$-14/69\%$} در زیان مورد انتظار!
+			
+			\item \textbf{تحت همراهی پولی برآوردی ($\psi_{am} = 0/64$):}
+			\begin{align*}
+				\text{اطلاعات کامل:}\quad & \mathrm{Var}(\pi) = 7/83,\quad \mathrm{Var}(y) = 156/82 \\
+&\Longrightarrow\; \mathbb{E}[\mathcal{L}^{\text{Full}}] = \mathbf{23/52}, \\
+				\text{اطلاعات ناقص:}\quad & \mathrm{Var}(\pi) = 10/21,\quad \mathrm{Var}(y) = 86/39 \\
+&\Longrightarrow\; \mathbb{E}[\mathcal{L}^{\text{Inc}}] = \mathbf{15/91}.
+			\end{align*}
+			\textbf{نتیجه خالص:} واریانس تولید تقریباً نصف شد ($156/82 \to 86/39$) و زیان غیرشرطی به میزان \textbf{$-32/37\%$} کاهش یافت!
+		\end{itemize}
+
+{\scriptsize درصدهای پایانی با خروجی نهایی یکی است؛ اجزای واریانس از اجرای پیشین‌اند و دوباره بررسی نشده‌اند.}
+	\end{examplebox}
+	
+	\subsection{رفتار مرز دومین‌بهینه برای $\phi_\pi$ از $0/2$ تا $3$}
+	
+	برای آنکه مطمئن شویم این پدیده فقط مختص یک مقدار خاص از $\phi_\pi$ نیست، در جدول \ref{tab:lyap_frontier} از سیاست بسیار ملایم ($\phi_\pi = 0/2$) تا واکنش قوی ($\phi_\pi = 3$) را می‌بینید:
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{مرز اطلاعاتی دومین‌بهینه در طول ضریب ضدتورمی $\phi_\pi$ (مدل پایه \lr{V3}، $\lambda_y = 0/25$)}
+		\label{tab:lyap_frontier}
+		\resizebox{\textwidth}{!}{%
+			\renewcommand{\arraystretch}{1.22}
+			\footnotesize
+			\setlength{\tabcolsep}{6pt}
+			\begin{tabular}{cccccc}
+				\toprule
+				\rowcolor{NavyPrimary}
+				\textcolor{white}{\textbf{ضریب $\phi_\pi$}} & \textcolor{white}{\textbf{هزینه شرطی پایدار ($\mathrm{IC}_P$)}} & \textcolor{white}{\textbf{هزینه شرطی گذرا ($\mathrm{IC}_T$)}} & \textcolor{white}{\textbf{تفاوت لیاپانوف خالص}} & \textcolor{white}{\textbf{تفاوت لیاپانوف همراهی}} & \textcolor{white}{\textbf{وضعیت تعادل \lr{QZ}}} \\
+				\midrule
+				$0/200$ & $-49/3\%$ & $+166/3\%$ & $-17/58\%$ & $-32/13\%$ & یکتا و پایدار \\
+				\rowcolor{RowStripe}
+				$0/500$ & $-47/9\%$ & $+169/7\%$ & $-16/40\%$ & $-33/16\%$ & یکتا و پایدار \\
+				$0/750$ & $-47/1\%$ & $+173/9\%$ & $-15/54\%$ & $-33/02\%$ & یکتا و پایدار \\
+				\rowcolor{TealSoft}
+				\textbf{$1/022$ (مد \lr{V3})} & \textbf{$-46/5\%$} & \textbf{$+178/8\%$} & \textbf{$-14/69\%$} & \textbf{$-32/36\%$} & \textbf{یکتا و پایدار} \\
+				$1/500$ & $-45/6\%$ & $+187/3\%$ & $-13/33\%$ & $-30/67\%$ & یکتا و پایدار \\
+				\rowcolor{RowStripe}
+				$2/000$ & $-45/0\%$ & $+195/1\%$ & $-12/04\%$ & $-28/67\%$ & یکتا و پایدار \\
+				$2/500$ & $-44/4\%$ & $+201/5\%$ & $-10/85\%$ & $-26/67\%$ & یکتا و پایدار \\
+				\rowcolor{BurgundySoft}
+$3/000$ & $-44/0\%$ & $+206/8\%$ & $-9/73\%$ & $-24/76\%$ & یکتا و پایدار \\
+				\bottomrule
+			\end{tabular}%
+		}
+	\end{table}
+
+\jfig{10_cost_of_incomplete_information}{تغییر زیان قاعده فعال در اطلاعات ناقص نسبت به کامل}
+
+\begin{figreadbox}
+\textbf{ساختار:} قاب بالا هزینه یک شوک منفرد بدون همراهی (قرمز پایدار، سبز گذرا)؛ قاب پایین زیان مورد انتظار با شوک‌های تکرارشونده (سیاه بدون همراهی، بنفش با همراهی). محور افقی $\phi_\pi$ و خط طلایی برآورد مدل است. زیر صفر یعنی زیان با اطلاعات ناقص \emph{کمتر}.
+
+\textbf{چه می‌بینیم:} خط گذرا بسیار بالای صفر و صعودی است (از $166\%$ تا $207\%$)؛ خط پایدار نزدیک $-46\%$. در قاب پایین هر دو منفی‌اند و با قوی‌شدن واکنش، قدر مطلقشان در مجموع کم می‌شود.
+
+\textbf{معنای اقتصادی:} علامت اثر به نوع شوک بستگی دارد و در ترکیب برآوردی، بخش پایدار غالب است.
+\end{figreadbox}
+	
+	\begin{checkpointbox}[هشدار تفسیری حیاتی برای جلسه دفاع (آیا یعنی «ندانی بهتر است»؟)]
+		\textbf{هرگز و تحت هیچ شرایطی نگویید «اطلاعات ناقص بهتر از اطلاعات کامل است»!} در چارچوب \textbf{سیاست بهینه رمزی (\lr{Optimal Ramsey Policy})}، اطلاعات بیشتر هرگز نمی‌تواند رفاه را کم کند (زیرا سیاست‌گذار دانای کل همیشه می‌تواند در صورت تمایل دقیقاً همان مسیر کم‌اطلاع را شبیه‌سازی کند). آنچه جدول \ref{tab:lyap_frontier} نشان می‌دهد یک \textbf{پدیده کلاسیک نظریه دومین‌بهینه (\lr{Theory of the Second Best}; \lr{Lipsey \& Lancaster, 1956})} است: وقتی سیاست‌گذار مقید به یک \textbf{قاعده بازخورد ساده و غیربهینه} در یک اقتصاد دارای منحنی فیلیپس بسیار تخت است، افزودن یک اصطکاک دوم (یادگیری تدریجی کالمن) به‌طور جزئی خطای اصطکاک اول (انقباض بیش‌ازحد قاعده ساده در برابر شوک پایدار) را خنثی می‌کند. این تفسیرِ سازگار با نتایج است؛ تجزیه جداگانه‌ای برای اثبات سازوکار اجرا نشده است.
+	\end{checkpointbox}
+	
+	% ==============================================================================
+	\clearpage
+	\section{اگر داور این سوال را پرسید چه بگویم؟ (بانک دفاع جزوه ۳)}
+	\label{sec:defense_j3}
+	% ==============================================================================
+	
+	\begin{defensebox}[پرسش داور ۱ — چرا یادگیری را با «فیلتر کالمن حالت پایدار» مدل کردید و نه یادگیری تطبیقی؟]
+		\textbf{\color{BurgundyDef}سوال داور:} چرا فرض کردید مردم و بانک مرکزی پارامترهای واقعی $(\rho_P, \rho_T, \sigma_P, \sigma_T)$ را می‌دانند و با فیلتر کالمنِ عقلایی یاد می‌گیرند؟ در ایران شاید یادگیری تطبیقی (\lr{Adaptive Learning} مثل \lr{Orphanides \& Williams, 2008}) واقعی‌تر باشد!
+		\tcblower
+\textbf{پاسخ استاندارد:} سه دلیل. با چارچوب \lr{Bu\v{s}s \& Traficante (2025)} هم‌تراز است؛ در انتظارات عقلایی، اثر «نااطمینانی درباره پایداری» را بدون پارامتر بهره دلخواه جدا می‌کند؛ و مدل خطی ثابت می‌ماند و برآورد بیزی آن سرراست است. یادگیری تطبیقی هم قابل برآورد است و بدیلی معتبر برای کار آینده است؛ ما آن را نیازموده‌ایم. فاکتور بیز $14/4$ فقط نسبت به اطلاعات کامل است، نه نسبت به یادگیری تطبیقی.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۲ — چرا اطلاعات بانک مرکزی و بخش خصوصی را «متقارن» فرض کردید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} آیا ممکن نیست بانک مرکزی دسترسی سریع‌تری به آمارهای پولی و تولیدی داشته باشد و اطلاعاتش از مردم بهتر باشد (اطلاعات نامتقارن)؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} در دنیای واقعی ممکن است در افق چند هفته تفاوت اطلاعاتی وجود داشته باشد، اما درباره «پایدار یا گذرا بودن یک شوک عرضه کلان» (مثلاً اینکه آیا جهش نرخ ارز یا اختلال عرضه ناشی از تحریم قرار است دو فصل طول بکشد یا سه سال)، تاریخ بانکداری مرکزی جهان — از جمله خطای مشهور فدرال رزرو و بانک مرکزی اروپا در سال ۲۰۲۱ که تورم را «گذرا» نامیدند — نشان می‌دهد بانک‌های مرکزی در تشخیص پایداری شوک‌ها مزیت اطلاعاتی قاطعی نسبت به بازار ندارند. از نظر فنی نیز فرض تقارن اطلاعات ناقص از ورود زنجیره بی‌نهایت عقاید مرتبه بالاتر (\lr{Higher-Order Beliefs}) جلوگیری می‌کند و امکان برآورد بیزی و مقایسه شفاف ۵ رژیم سیاستی را فراهم می‌سازد.
+	\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۳ — نسبت نوسان $8/49$ در برابر کالیبراسیون $6$ چه معنایی دارد؟]
+		\textbf{\color{BurgundyDef}سوال داور:} کالیبراسیون مرجع نسبت $6$ دارد و شما $8/49$ برآورد کرده‌اید. چه فرقی در یادگیری می‌سازد؟
+\tcblower
+\textbf{پاسخ استاندارد:} نویز بیشتر یعنی بهره کمتر. با همین $\rho_P$ و $\rho_T$، نسبت $6$ بهره پایدار را حدود $0/14$ می‌کرد و نسبت $8/49$ آن را $0/094$؛ پس کارگزار دیرتر مطمئن می‌شود. اما احتیاط: بازه $90\%$ نسبت از $4/74$ تا $11/43$ و بازه بهره از $0/048$ تا $0/152$ است؛ پس تفاوت با کالیبراسیون قطعی نیست.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۴ — چطور می‌شود اطلاعات ناقص زیان غیرشرطی لیاپانوف را $14/7\%$ کم کند؟ آیا نتیجه شما متناقض نیست؟]
+		\textbf{\color{BurgundyDef}سوال داور:} شما در جدول لیاپانوف نشان دادید زیان مورد انتظار تحت اطلاعات ناقص $14/7\%$ (و تحت همراهی $32/4\%$) کمتر از اطلاعات کامل است! مگر در نظریه تصمیم‌گیری، ارزش اطلاعات همیشه غیرمنفی نیست؟
+		\tcblower
+\textbf{پاسخ استاندارد:} تناقضی نیست. غیرمنفی بودن ارزش اطلاعات برای تصمیم‌گیرنده‌ای است که سیاستش را بهینه می‌کند. اینجا قاعده ساده و ثابت است و اطلاعات، رفتار قیمت‌گذاران را هم تغییر می‌دهد. با اطلاعات کامل، شوک پایدار انتظارات را بیشتر جابه‌جا می‌کند و واریانس تولید بزرگ‌تر است ($166$ در برابر $134$) در حالی که واریانس تورم کمی کمتر است. این را استدلال دومین‌بهینه می‌خوانیم، نه توصیه به پنهان‌کاری.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۵ — چرا در قاعده خروج زودهنگام، شرط $\tilde{e}_t \ge 0$ را اضافه کردید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} چرا در قاعده خروج، علاوه بر سهم پایدار، شرط غافلگیری غیرمنفی ($\tilde{e}_t \ge 0$) را گذاشته‌اید؟
+		\tcblower
+\textbf{پاسخ استاندارد:} چون سهم، نسبت دو قدر مطلق است و وقتی هر دو کوچک می‌شوند می‌تواند بالا بماند. پس از شوک گذرای خالص، سهم در فصل دوم $73\%$ است در حالی که تورم کمتر از پیش‌بینی درآمده ($\tilde{e}_2 = -0/081$). شرط غافلگیری غیرمنفی و باور پایدار مثبت تضمین می‌کنند خروج فقط با شواهد تازه از تداوم فشار رخ دهد. توجه: در بازپخش تاریخی فقط شرط سهم به کار رفته است.
+\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۶ — در بخش تاریخی ۱۳۹۷–۱۴۰۴ چرا برای استخراج شوک‌ها از هموارساز دوطرفه ولی برای خروج زودهنگام از فیلتر یک‌طرفه استفاده کردید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} آیا استفاده هم‌زمان از هموارساز برای شوک‌ها و فیلتر یک‌طرفه برای خروج زودهنگام نوعی تناقض روش‌شناختی نیست؟
+		\tcblower
+\textbf{پاسخ استاندارد:} تناقضی نیست. هموارساز برای بازسازی شوک‌های تاریخی است و فیلتر یک‌طرفه برای آنچه سیاست‌گذار در همان فصل می‌دانست. هر دو قاعده خروج را گزارش کرده‌ایم: فیلترشده با $R=1/027$ و هموارشده با $R=1/088$. دو احتیاط: شوک‌ها و پارامترها از کل نمونه برآورد شده‌اند، پس حتی نسخه فیلترشده کاملاً بلادرنگ نیست؛ و بازتولید دقیق مسیر پایه شاهد اعتبار مدل نیست.
+\end{defensebox}
+	
+	% ==============================================================================
+	\section{منابع مرجع کلیدی جزوه سوم}
+	\label{sec:refs_j3}
+	% ==============================================================================
+	
+	\begin{latin}
+		\footnotesize
+		\begin{itemize}[leftmargin=*, itemsep=3pt]
+			\item Blanchard, O., \& Gal\'{i}, J. (2007). Real wage rigidities and the New Keynesian model. \textit{Journal of Money, Credit and Banking}, 39(s1), 35--65.
+			\item Bu\v{s}s, G., \& Traficante, G. (2025). The return of inflation: Look-through policy under incomplete information. \textit{Dynare Working Papers} No.\ 85 (CEPREMAP); also issued as \textit{Latvijas Banka Working Paper} 2025/02.
+			\item Erceg, C. J., \& Levin, A. T. (2003). Imperfect credibility and inflation persistence. \textit{Journal of Monetary Economics}, 50(4), 915--944.
+			\item Harvey, A. C. (1989). \textit{Forecasting, Structural Time Series Models and the Kalman Filter}. Cambridge University Press, Cambridge.
+			\item Kalman, R. E. (1960). A new approach to linear filtering and prediction problems. \textit{Journal of Basic Engineering}, 82(1), 35--45.
+			\item Kass, R. E., \& Raftery, A. E. (1995). Bayes factors. \textit{Journal of the American Statistical Association}, 90(430), 773--795.
+			\item Lipsey, R. G., \& Lancaster, K. (1956). The general theory of second best. \textit{The Review of Economic Studies}, 24(1), 11--32.
+			\item Orphanides, A., \& Williams, J. C. (2008). Learning, expectations formation, and the pitfalls of optimal control monetary policy. \textit{Journal of Monetary Economics}, 55(Suppl.), S80--S96.
+		\end{itemize}
+	\end{latin}
+	
+\end{document}

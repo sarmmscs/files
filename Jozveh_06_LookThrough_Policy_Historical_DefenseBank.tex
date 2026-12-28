@@ -1,0 +1,1054 @@
+% !TEX program = xelatex
+% ==============================================================================
+% مجموعه جزوه‌های تسلط بر پژوهش و آمادگی دفاع — جزوه ۶ از ۷ (جلد پایانی)
+% عنوان: سیاست نگاه‌گذرا، حل‌گر QZ، خلاف‌واقع ۱۳۹۷ تا ۱۴۰۴ و بانک طلایی دفاع
+% کامپایلر مورد نیاز: XeLaTeX (دو بار متوالی برای تکمیل فهرست مطالب و ارجاعات)
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- تنظیمات حاشیه و صفحه (عرض متن دقیقاً 16.8cm) ---
+\usepackage[top=2.5cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=40pt, headsep=10pt]{geometry}
+
+% --- بسته‌های ریاضی، گرافیک، رنگ و جدول ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage[table,dvipsnames,svgnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{float}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, backgrounds, fit, calc}
+\usepackage[skins,breakable]{tcolorbox}
+
+% --- پالت رنگی اختصاصی آکادمیک (یکپارچه با جزوه‌های ۱ تا ۵) ---
+\definecolor{NavyPrimary}{HTML}{16324F}   % سرمه‌ای عمیق
+\definecolor{NavySoft}{HTML}{EFF4F8}      % سرمه‌ای روشن
+\definecolor{TealAccent}{HTML}{156B63}    % سبز زمردی تیره (شهود اقتصادی)
+\definecolor{TealSoft}{HTML}{ECF7F6}      % سبز روشن
+\definecolor{AmberWarm}{HTML}{B45309}     % کهربایی گرم (مثال عددی و عملیاتی)
+\definecolor{AmberSoft}{HTML}{FEF7EC}     % کهربایی روشن
+\definecolor{BurgundyDef}{HTML}{7F1D1D}   % زرشکی رسمی (پرسش و پاسخ داور)
+\definecolor{BurgundySoft}{HTML}{FDF2F2}  % زرشکی روشن
+\definecolor{SlateMuted}{HTML}{475569}    % خاکستری متین
+\definecolor{RowStripe}{HTML}{F7FAFC}     % رنگ سطرهای یک‌درمیان
+
+% --- هایپرلینک‌ها ---
+\usepackage[colorlinks=true,
+linkcolor=NavyPrimary,
+citecolor=TealAccent,
+urlcolor=NavyPrimary,
+bookmarksnumbered=true]{hyperref}
+
+% --- بارگذاری xepersian (حتماً آخرین بسته) ---
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{IRNazanin}
+\setlatintextfont[Scale=0.90]{Times New Roman}
+\setdigitfont{IRNazanin}
+
+% --- فاصله خطوط و پاراگراف‌ها ---
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% --- طراحی تیترهای بخش‌ها و زیربخش‌ها ---
+\titleformat{\section}
+{\Large\bfseries\color{NavyPrimary}}
+{\colorbox{NavyPrimary}{\textcolor{white}{\;\thesection\;}}}
+{0.6em}
+{}
+[\vspace{-4pt}\textcolor{NavyPrimary!40}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+{\large\bfseries\color{TealAccent}}
+{\thesubsection}
+{0.5em}
+{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{NavyPrimary}}
+{\thesubsubsection}
+{0.4em}
+{}
+
+% --- سربرگ و پاورقی حرفه‌ای ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyPrimary!60}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{SlateMuted!40}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[R]{\footnotesize\color{SlateMuted}\textbf{جزوه ۶ از ۷:} سیاست نگاه‌گذرا، خلاف‌واقع تاریخی و بانک دفاع}
+\fancyhead[L]{\footnotesize\color{NavyPrimary}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{SlateMuted} صفحه \textbf{\thepage}}
+\fancyfoot[L]{\footnotesize\color{SlateMuted}\lr{When Inflation Never Left — Study Guide}}
+\fancyfoot[R]{\footnotesize\color{SlateMuted}مجموعه تسلط بر پژوهش و آمادگی دفاع}
+
+% --- جعبه‌های رنگی تمام‌عرض و کاملاً ضدبیرون‌زدگی ---
+\tcbset{
+	commonbox/.style={
+		enhanced,
+		breakable,
+		width=\textwidth,
+		arc=3pt,
+		boxrule=0.7pt,
+		rightrule=4.2pt,
+		titlerule=0pt,
+		top=7pt, bottom=7pt, left=10pt, right=10pt,
+		toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt, righttitle=10pt,
+		before skip=10pt, after skip=10pt,
+		fonttitle=\bfseries\normalsize,
+		coltitle=white
+	}
+}
+
+\newtcolorbox{intuitionbox}[1][شهود اقتصادی و سیاستی به زبان ساده]{
+	commonbox,
+	colback=TealSoft,
+	colframe=TealAccent,
+	colbacktitle=TealAccent,
+	title={#1}
+}
+
+\newtcolorbox{mechbox}[1][سازوکار فنی و فرمول کلیدی]{
+	commonbox,
+	colback=NavySoft,
+	colframe=NavyPrimary,
+	colbacktitle=NavyPrimary,
+	title={#1}
+}
+
+\newtcolorbox{examplebox}[1][مثال عددی و عملیاتی از پروژه خودمان]{
+	commonbox,
+	colback=AmberSoft,
+	colframe=AmberWarm,
+	colbacktitle=AmberWarm,
+	title={#1}
+}
+
+\newtcolorbox{defensebox}[1][پرسش احتمالی داور و پاسخ استاندارد دفاع]{
+	commonbox,
+	colback=BurgundySoft,
+	colframe=BurgundyDef,
+	colbacktitle=BurgundyDef,
+	segmentation style={draw=BurgundyDef!55, dashed, line width=0.7pt},
+	title={#1}
+}
+
+\newtcolorbox{checkpointbox}[1][جمع‌بندی طلایی این بخش]{
+	enhanced, breakable,
+	width=\textwidth,
+	colback=RowStripe,
+	colframe=NavyPrimary!55,
+	colbacktitle=NavyPrimary!15,
+	coltitle=NavyPrimary,
+	boxrule=0.7pt,
+	rightrule=3.5pt,
+	arc=3pt,
+	top=6pt, bottom=6pt, left=10pt, right=10pt,
+	toptitle=4pt, bottomtitle=4pt, lefttitle=10pt, righttitle=10pt,
+	before skip=8pt, after skip=10pt,
+	fonttitle=\bfseries\small,
+	title={#1}
+}
+
+\newcommand{\var}[1]{\textcolor{NavyPrimary}{\lr{\texttt{#1}}}}
+\newtcolorbox{figreadbox}[1][چگونه این شکل را بخوانیم]{
+	commonbox, colback=white, colframe=NavyPrimary!75, colbacktitle=NavyPrimary!75, title={#1}}
+\newcommand{\jfig}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{figures/#1.pdf}%
+		{\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/#1.pdf}}%
+		{\fbox{\parbox[c][3.5cm][c]{0.9\textwidth}{\centering محل شکل:\\ \lr{\texttt{\detokenize{figures/#1.pdf}}}}}}
+		\caption{#2}
+		\label{fig:#1}
+	\end{figure}%
+}
+
+% ==============================================================================
+\begin{document}
+	% ==============================================================================
+	
+	% ==============================================================================
+	% صفحه جلد اختصاصی
+	% ==============================================================================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture, overlay]
+			\fill[NavyPrimary] (current page.north east) rectangle ([xshift=-1.4cm]current page.south east);
+			\fill[TealAccent] ([xshift=-1.4cm]current page.north east) rectangle ([xshift=-1.65cm]current page.south east);
+			\fill[NavySoft] ([xshift=-1.65cm]current page.north east) rectangle ([yshift=-4.3cm]current page.north west);
+		\end{tikzpicture}
+		
+		\vspace*{0.6cm}
+		\begin{flushright}
+			{\small\bfseries\color{TealAccent} مجموعه جزوه‌های تخصصی تسلط بر پژوهش و آمادگی دفاع (۷ جلد)}\\[0.3cm]
+			\colorbox{BurgundyDef}{\textcolor{white}{\bfseries\normalsize\quad جزوه ششم: سیاست نگاه‌گذرا و بانک دفاع (پایان بخش مدل) \quad}}\\[1.3cm]
+			
+			{\Huge\bfseries\color{NavyPrimary} سیاست نگاه‌گذرا، شبیه‌سازی ۱۳۹۷ تا ۱۴۰۴،}\\[0.35cm]
+			{\Huge\bfseries\color{NavyPrimary} بانک طلایی دفاع و نقشه راه دکترا}\\[0.8cm]
+			
+			{\large\color{SlateMuted} کالبدشکافی حل‌گر \lr{QZ}، سه طراحی نگاه‌گذرا زیر همراهی پولی و ۲۰ پرسش سطح دکترا برای:}\\[0.25cm]
+			{\large\bfseries\color{TealAccent}\lr{When Inflation Never Left: Looking Through Cost-Push Shocks under Monetary-Base Rules}}
+		\end{flushright}
+		
+		\vspace{1.0cm}
+		
+		\begin{tcolorbox}[
+			enhanced,
+			width=\textwidth,
+			colback=white,
+			colframe=NavyPrimary!70,
+			boxrule=0.9pt,
+			rightrule=5pt,
+			arc=4pt,
+			top=10pt, bottom=10pt, left=14pt, right=14pt
+			]
+			\textbf{\color{NavyPrimary}آنچه پس از مطالعه این جزوه به‌طور کامل بر آن مسلط خواهید شد:}
+			\begin{enumerate}[leftmargin=*, itemsep=4pt]
+				\item شهود دقیق \textbf{حل‌گر بازگشتی \lr{QZ} (تعمیم‌یافته شُر)}: چرا شبیه‌سازی تعلیق موقت سیاست پولی با یک متغیر مجازی ساده $0$ و $1$ غلط است و بازگشت رو به عقب چگونه انتظارات عقلایی آینده را دقیقاً وارد می‌کند.
+				\item \textbf{سه طراحی نگاه‌گذرا} (انجماد کامل، تعلیق واکنش تورمی، تعلیق قاعده)، با و بدون همراهی پولی، با وزن برابر.
+				\item \textbf{استحکام:} توزیع پسین، وزن تولید $\lambda_y$، طول پنجره و آستانهٔ خروج، ابزار سیاست و حساسیت پارامتری.
+				\item \textbf{خلاف‌واقع تاریخی} دورهٔ \lr{1397:Q2} تا \lr{1404:Q3} و آنچه از آن می‌توان و نمی‌توان گفت.
+				\item \textbf{$42$ شکل} با راهنمای خواندن، و $20$ پرسش و پاسخ دفاع.
+			\end{enumerate}
+		\end{tcolorbox}
+		
+		\vfill
+		
+		\begin{center}
+			\small
+			\textbf{\color{NavyPrimary}منابع محوری:} \lr{Klein (2000), Sims (2002), Bu\v{s}s \& Traficante (2025), Beaudry et al. (2023)}
+		\end{center}
+	\end{titlepage}
+	
+	% ==============================================================================
+	% صفحه ۲: فهرست مطالب
+	% ==============================================================================
+	\newpage
+	\setcounter{page}{2}
+	\tableofcontents
+	\vspace{1cm}
+	
+\begin{checkpointbox}[هدف این جلد]
+در پنج جزوهٔ قبل، مدل، تورم روند، اطلاعات ناقص، برآورد و اعتبارسنجی را باز کردیم. اینجا به نتایج سیاستی می‌رسیم. پرسش این نیست که «بانک مرکزی چه باید بکند»؛ پرسش این است که \textbf{اگر} واکنش سیاستی موقتاً تعلیق شود، در این مدل و با این تابع زیان چه می‌شود. تابع زیان، معیار رفاه اجتماعی نیست و هیچ طراحی‌ای «بهینه» نیست.
+\end{checkpointbox}
+\clearpage
+
+	\clearpage
+	
+	% ==============================================================================
+	\section{موتور شبیه‌سازی سیاستی: چرا حل‌گر بازگشتی \texorpdfstring{\lr{QZ}}{QZ} ضروری است؟}
+	\label{sec:qz_backward}
+	% ==============================================================================
+	
+	ساده‌ترین راه شبیه‌سازی نگاه‌گذرا این است که یک متغیر مجازی $0$ و $1$ در قاعدهٔ پولی بگذاریم و انتظارات را دست نزنیم. این راه غلط است. \textbf{چرا آن روش ساده غلط بود و روش دقیق ما یعنی «حل‌گر بازگشتی با تجزیه شُر تعمیم‌یافته (\lr{Backward-Recursive QZ})» چگونه کار می‌کند؟}
+	
+	\subsection{تفاوت «فریز با خبر قبلی» در دنیای انتظارات عقلایی}
+	
+	در یک الگوی \lr{DSGE} آینده‌نگر، تصمیم قیمت‌گذاری بنگاه‌ها و مصرف خانوارها در فصل $t=1$ نه فقط به سیاست امروز، بلکه به \textbf{انتظارات آن‌ها درباره سیاست فصل‌های $t=2, 3, \dots, W+1$} بستگی دارد! اگر در فصل $t=1$ بانک مرکزی اعلام کند: \emph{«به مدت $W=8$ فصل رشد پایه پولی را روی روند ثابت نگه می‌دارم و در فصل $9$ به قاعده فعال برمی‌گردم»}، ماتریس‌های تصمیم‌گیری اقتصاد در فصل $1$ با فصل $2$ و فصل $8$ فرق دارند؛ زیرا در فصل $1$ مردم می‌دانند تا بازگشت قاعده فعال \textbf{۸ فصل} تعلیق مانده، اما در فصل $7$ می‌دانند فقط \textbf{۲ فصل} دیگر تا انقباض پولی باقی مانده است!
+
+	\begin{mechbox}[الگوریتم سه‌مرحله‌ای حل‌گر بازگشتی \lr{QZ} در کد متلب ما (\lr{Klein, 2000; Bu\v{s}s \& Traficante, 2025})]
+		هسته ۷ متغیره‌ای مدل خطی‌شده ما ($\mathbf{x}_t = [y_t,\, \pi_t,\, w_t,\, h_t,\, \mu_t,\, \tilde{\psi}_t,\, s_{p,t}]'$) تحت دو رژیم ماتریسی نوشته می‌شود:
+		\begin{align*}
+			\text{رژیم فعال (پس از خروج):}\qquad & \mathbf{A}\,\mathbb{E}_t\mathbf{x}_{t+1} = \mathbf{B}\,\mathbf{x}_t + \mathbf{C}\,\mathbf{x}_{t-1} + \mathbf{D}\,\mathbf{s}_t, \\
+			\text{رژیم تعلیق نگاه‌گذرا:}\qquad & \mathbf{A}\,\mathbb{E}_t\mathbf{x}_{t+1} = \mathbf{B}_{\text{LT}}\,\mathbf{x}_t + \mathbf{C}_{\text{LT}}\,\mathbf{x}_{t-1} + \mathbf{D}_{\text{LT}}\,\mathbf{s}_t,
+		\end{align*}
+		که در آن بردار ۷ شوک از فرآیند $\mathbb{E}_t\mathbf{s}_{t+1} = \mathbf{F}\,\mathbf{s}_t$ پیروی می‌کند. حل دقیق این سیستم در سه گام انجام می‌شود:
+		\begin{enumerate}[leftmargin=*, itemsep=3pt]
+			\item \textbf{گام ۱ — حل تعادل پایانی (فصل $W+1$ به بعد) با تجزیه \lr{QZ}:} چون پس از پایان پنجره تعلیق، اقتصاد تا بی‌نهایت تحت قاعده فعال می‌ماند، سیستم فعال را با الگوریتم \lr{QZ} (\lr{Klein, 2000}) حل می‌کنیم تا ماتریس‌های پایدار $\mathbf{G}_0$ و $\mathbf{V}_0$ به دست آیند ($\mathbf{x}_t = \mathbf{G}_0 \mathbf{x}_{t-1} + \mathbf{V}_0 \mathbf{s}_t$).
+			\item \textbf{گام ۲ — بازگشت رو به عقب (\lr{Backward Induction}) برای $l = 1, 2, \dots, W$:} اگر بدانیم وقتی $l-1$ فصل به پایان تعلیق مانده، قاعده تصمیم برابر $(\mathbf{G}_{l-1}, \mathbf{V}_{l-1})$ است، آن را داخل $\mathbb{E}_t\mathbf{x}_{t+1}$ می‌گذاریم و با یک وارون ماتریس $7 \times 7$ دقیق، قاعده تصمیم زمانی که $l$ فصل به پایان مانده را می‌سازیم:
+			\[
+			\mathbf{M}_l = \mathbf{A}\,\mathbf{G}_{l-1} - \mathbf{B}_{\text{LT}}, \qquad
+			\mathbf{G}_l = \mathbf{M}_l^{-1}\mathbf{C}_{\text{LT}}, \qquad
+			\mathbf{V}_l = \mathbf{M}_l^{-1}\big(\mathbf{D}_{\text{LT}} - \mathbf{A}\,\mathbf{V}_{l-1}\mathbf{F}\big).
+			\]
+			\item \textbf{گام ۳ — شبیه‌سازی رو به جلو با خروج زودهنگام:} تا وقتی شرط خروج برقرار نشده، اقتصاد در فصل $t$ با $(\mathbf{G}_{W-t+1}, \mathbf{V}_{W-t+1})$ حرکت می‌کند. خروج در اولین $t\in\{2,\dots,W\}$ رخ می‌دهد که سهم باور پایدار دست‌کم $\theta=0.5$، باور پایدار مثبت و غافلگیری غیرمنفی باشد. از آن فصل ماتریس فعال $(\mathbf{G}_0, \mathbf{V}_0)$ حاکم است.
+		\end{enumerate}
+	\end{mechbox}
+\begin{defensebox}[نکته‌ای که داور خوب می‌پرسد: آیا خروج، قاعدهٔ مشروطِ از پیش اعلام‌شده است؟]
+\textbf{خیر.} کارگزاران تا لحظهٔ خروج گمان می‌کنند تعلیق تا پایان پنجره می‌ماند. خروج زودهنگام یک \textbf{تجدیدنظر غافلگیرکننده} است، نه قاعدهٔ حالت‌مشروطی که مردم از اول در انتظاراتشان لحاظ کرده باشند.
+\tcblower
+سه روایت خروج داریم: «با علامت‌ها» (هر سه شرط)، «فقط سهم» (بدون شرط‌های علامت، همان قرارداد خلاف‌واقع تاریخی) و «پنجرهٔ ثابت» (بدون خروج زودهنگام).
+\end{defensebox}
+
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+			node distance=0.6cm,
+			stepn/.style={
+				rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+				line width=1.05pt, align=center, minimum height=1.25cm,
+				text width=2.45cm, font=\scriptsize, drop shadow={opacity=0.09}
+			},
+			arr/.style={-{Stealth[length=2.4mm]}, line width=1pt, draw=NavyPrimary}
+			]
+			
+			\node[stepn=TealAccent] (g0) {\textbf{فصل $W+1$ تا $\infty$}\\قاعده فعال دائم\\$(\mathbf{G}_0,\; \mathbf{V}_0)$ از \lr{QZ}};
+			\node[stepn=NavyPrimary, right=0.85cm of g0] (g1) {\textbf{۱ فصل مانده ($t=W$)}\\بازگشت گام ۱\\$(\mathbf{G}_1,\; \mathbf{V}_1)$};
+			\node[stepn=NavyPrimary, right=0.85cm of g1] (g2) {\textbf{۲ فصل مانده}\\بازگشت گام ۲\\$(\mathbf{G}_2,\; \mathbf{V}_2)$};
+			\node[font=\large\bfseries\color{NavyPrimary}, right=0.35cm of g2] (dots) {$\cdots$};
+			\node[stepn=AmberWarm, right=0.35cm of dots] (gw) {\textbf{فصل اول ($t=1$)}\\شروع تعلیق ($W$ فصل)\\$(\mathbf{G}_W,\; \mathbf{V}_W)$};
+			
+			\draw[arr, TealAccent] (g0.east) -- node[above, font=\scriptsize] {عقب} (g1.west);
+			\draw[arr, NavyPrimary] (g1.east) -- node[above, font=\scriptsize] {عقب} (g2.west);
+			\draw[arr, AmberWarm] (dots.east) -- (gw.west);
+			
+			% فلش پایینی: پرش خروج زودهنگام
+			\draw[arr, dashed, BurgundyDef, line width=1.15pt]
+			(g2.south) -- ++(0,-0.65) -| node[below, font=\scriptsize\bfseries\color{BurgundyDef}, pos=0.25]
+			{پرش ناگهانی به $(\mathbf{G}_0, \mathbf{V}_0)$ به‌محض عبور سهم پایدار از آستانه $\theta$ (همراه شرط‌های علامت) (خروج زودهنگام)} (g0.south);
+			
+		\end{tikzpicture}}
+		\caption{سازوکار حل بازگشتی رو به عقب (\lr{Backward Induction}) و پرش خروج زودهنگام در حل‌گر \lr{QZ}}
+		\label{fig:qz_backward}
+	\end{figure}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{از چپ به راست کدام طرف زمان است؟} نمودار ترتیب \emph{حل کردن} را نشان می‌دهد، نه ترتیب تقویمی. اول وضعیت بعد از تعلیق حل می‌شود و سپس به عقب برمی‌گردیم.
+  \item \textbf{شاخص $l$} «چند فصل تعلیق مانده» است، نه «فصل چندم».
+  \item \textbf{خط‌چین:} خروج زودهنگام یعنی رها کردن دنبالهٔ $\mathbf{G}_l$ و رفتن به $\mathbf{G}_0$.
+\end{itemize}
+\end{figreadbox}
+
+\clearpage
+\section{سه طراحی نگاه‌گذرا و سازوکار آن‌ها}
+\label{sec:core_finding}
+
+قاعدهٔ رشد پایهٔ پولی در کد این است:
+\[
+\mu_t = \rho_\mu\mu_{t-1} - (1-\rho_\mu)(\phi_\pi\pi_t + \phi_y y_t) + mpol_t,
+\qquad
+mpol_t = \sigma_\mu\varepsilon^{\mu}_t + \psi_{am}\,\sigma_a\varepsilon^{a}_t .
+\]
+\textbf{دقت کنید:} همراهی پولی ($\psi_{am}\sigma_a\varepsilon^a_t$) \emph{درون} $mpol_t$ است و جملهٔ جداگانه‌ای نیست. مقدار $\psi_{am}$ در مد پسین $0.641$ و میانگین آن $0.705$ است.
+
+\begin{table}[H]
+\centering
+\caption{سه طراحی نگاه‌گذرا}
+\label{tab:designs}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l l c c c}
+\toprule
+\textbf{طراحی (نام مقاله)} & \textbf{معادلهٔ $\mu_t$ در پنجره} & \textbf{واکنش به $\pi$} & \textbf{واکنش به $y$} & \textbf{همراهی}\\
+\midrule
+تعلیق واکنش تورمی (\var{Def2}) & $\rho_\mu\mu_{t-1}-(1-\rho_\mu)\phi_y y_t+mpol_t$ & خاموش & روشن & روشن\\
+تعلیق قاعده (\var{Def3}) & $mpol_t$ & خاموش & خاموش & روشن\\
+انجماد کامل (\var{Def1}) & $0$ & خاموش & خاموش & خاموش\\
+\bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize انجماد کامل شوک برآوردی سیاست پولی را هم حذف می‌کند. $\mu_t=0$ یعنی رشد پایه روی مقدار مسیر رشد متوازن مدل ($28.5\%$ سالانه) است، نه روی تورم روند ($24.25\%$). بدون همراهی و بدون شوک پولی، تعلیق قاعده و انجماد کامل یکی هستند.}
+\end{table}
+
+به همین دلیل بدون همراهی فقط دو طراحی متمایز داریم و با همراهی سه طراحی.
+
+\subsection{سازوکار در یک نگاه}
+\jfig{M1_mechanism_no_accommodation}{سازوکار بدون همراهی پولی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سه سطر (شوک پایدار، گذرا، مشترک) و چهار ستون (تورم، تولید، رشد پایه، پول حقیقی). خط‌چین سیاه قاعدهٔ فعال است؛ بنفش تعلیق واکنش تورمی، طلایی خط‌نقطه تعلیق قاعده و سبزآبی انجماد کامل. پنجرهٔ ثابت $8$ فصلی، اطلاعات ناقص، افق $24$ فصل.
+  \item \textbf{از ستون رشد پایه شروع کنید:} قاعدهٔ فعال پایه را \emph{منقبض} می‌کند (میانگین هشت فصل در شوک مشترک $-0.30$ درصد).
+  \item \textbf{پس تعلیق یعنی پول بیشتر} نسبت به قاعدهٔ فعال: تولید کمتر می‌افتد و تورم کمی بالاتر می‌رود.
+  \item خط طلایی و سبزآبی روی هم می‌افتند، چون بدون همراهی این دو طراحی یکی‌اند.
+\end{itemize}
+\end{figreadbox}
+\jfig{M2_mechanism_accommodation}{سازوکار با همراهی پولی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سه سطر (شوک پایدار، گذرا، مشترک) و چهار ستون (تورم، تولید، رشد پایه، پول حقیقی). خط‌چین سیاه قاعدهٔ فعال است؛ بنفش تعلیق واکنش تورمی، طلایی خط‌نقطه تعلیق قاعده و سبزآبی انجماد کامل. پنجرهٔ ثابت $8$ فصلی، اطلاعات ناقص، افق $24$ فصل.
+  \item \textbf{تفاوت کلیدی:} حالا در قاعدهٔ فعال، پایه هنگام شوک \emph{منبسط} می‌شود (فصل اول شوک مشترک $+0.83$ درصد)، چون همراهی بر واکنش ضدتورمی غالب است.
+  \item \textbf{انجماد کامل} این تزریق را قطع می‌کند: نسبت به فعال، پول کمتر، تولید پایین‌تر و تورم کمی کمتر.
+  \item \textbf{تعلیق واکنش تورمی} ترمز تورمی را برمی‌دارد و همراهی را نگه می‌دارد: پول بیشتر، تولید بالاتر، تورم بالاتر.
+  \item \textbf{تعلیق قاعده} در فصل اول پول بیشتری می‌دهد ($1.61$) ولی در ادامه چیزی را نمی‌سازد و مسیر تورم و تولید نزدیک قاعدهٔ فعال می‌ماند.
+\end{itemize}
+\end{figreadbox}
+\begin{intuitionbox}[جملهٔ اصلی برای دفاع]
+در این اقتصاد «نگاه‌گذرا» یک سیاست واحد نیست. جملهٔ «به شوک عرضه واکنش نشان نمی‌دهیم» معلوم نمی‌کند بر سر پولی که برای همراهی با همان شوک تزریق می‌شد چه می‌آید. دو پاسخ به این پرسش، دو نتیجهٔ متفاوت می‌دهد.
+
+\textbf{اشتباه رایج:} نگویید انجماد «نرخ بازده را بیشتر بالا می‌برد». بازده اسمی در انجماد و قاعدهٔ فعال تقریباً یک میانگین دارد. توضیح را بر \emph{مقدار پول} بنا کنید.
+\end{intuitionbox}
+
+\clearpage
+\section{نتایج اصلی: زیان، سهم برد و تجزیه}
+\label{sec:main_results}
+\[
+\mathcal{L} = \frac{1}{2}\sum_{t=0}^{59} \beta^t \big(\pi_t^2 + \lambda_y y_t^2\big), \quad \lambda_y=0.25,
+\qquad R \equiv \frac{\mathcal{L}_{\text{LT}}}{\mathcal{L}_{\text{Active}}} .
+\]
+$R<1$ یعنی زیان تعلیق کمتر از قاعدهٔ فعال است و $R>1$ یعنی بیشتر. \textbf{«سهم برد»} درصد برداشت‌های پسین با $R<1$ است ($5000$ برداشت از $1{,}250{,}000$ نمونهٔ پنج زنجیره).
+
+\begin{table}[H]
+\centering
+\caption{نسبت زیان و سهم برد پسین؛ خروج زودهنگام با علامت‌ها}
+\label{tab:policy_main_j6}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l ccc ccc}
+\toprule
+\textbf{طراحی} & \multicolumn{3}{c}{\textbf{$R$ در مد}} & \multicolumn{3}{c}{\textbf{سهم برد \%}}\\ & P & T & J & P & T & J\\
+\midrule
+\multicolumn{7}{c}{\textbf{بدون همراهی پولی}}\\
+تعلیق واکنش تورمی & $0.885$ & $0.808$ & $0.849$ & $98.9$ & $99.4$ & $98.7$\\
+انجماد کامل ($=$تعلیق قاعده) & $0.897$ & $0.858$ & $0.834$ & $99.2$ & $99.1$ & $99.4$\\
+\midrule
+\multicolumn{7}{c}{\textbf{با همراهی پولی برآوردی}}\\
+تعلیق واکنش تورمی & $0.934$ & $1.010$ & $0.983$ & $81.8$ & $33.3$ & $49.9$\\
+تعلیق قاعده & $0.989$ & $1.006$ & $1.021$ & $81.2$ & $45.3$ & $62.4$\\
+انجماد کامل & $1.061$ & $1.083$ & $1.088$ & $3.8$ & $5.2$ & $4.8$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\jfig{02_main_result_cost_and_gain}{هزینه و فایدهٔ هر طراحی به تفکیک تورم و تولید}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} سه سطر (سه شوک) و پنج طراحی. میلهٔ طلایی سهم تورم، بنفش سهم تولید و لوزی سیاه جمع خالص، همه برحسب درصد زیان قاعدهٔ فعال. \textbf{چپِ صفر یعنی زیان کمتر.}
+  \item \textbf{بدون همراهی:} تولید سود بزرگ می‌دهد و تورم هزینهٔ کوچک. خالص منفی است.
+  \item \textbf{انجماد کامل با همراهی:} علامت‌ها برعکس می‌شوند؛ تورم کمی سود و تولید زیان بزرگ‌تر.
+  \item \textbf{تعلیق واکنش تورمی در شوک گذرا:} دو میلهٔ بزرگ ($+22.2$ تورم و $-21.1$ تولید) تقریباً خنثی می‌کنند. برای همین علامت نتیجه شکننده است.
+\end{itemize}
+\end{figreadbox}
+\begin{table}[H]
+\centering
+\caption{تجزیهٔ $R-1$ به سهم تورم و تولید (واحد درصد)}
+\label{tab:decomp}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l cc cc cc}
+\toprule
+\textbf{طراحی} & P: $\pi$ & P: $y$ & T: $\pi$ & T: $y$ & J: $\pi$ & J: $y$\\
+\midrule
+تعلیق واکنش تورمی (بی‌همراهی) & $2.1$ & $-13.6$ & $8.9$ & $-28.1$ & $5.1$ & $-20.3$\\
+انجماد کامل (بی‌همراهی) & $1.6$ & $-11.8$ & $5.8$ & $-19.9$ & $3.4$ & $-20.0$\\
+\midrule
+تعلیق واکنش تورمی (با همراهی) & $6.3$ & $-12.9$ & $22.2$ & $-21.1$ & $13.2$ & $-14.9$\\
+تعلیق قاعده (با همراهی) & $0.1$ & $-1.2$ & $0.0$ & $0.6$ & $-0.3$ & $2.4$\\
+انجماد کامل (با همراهی) & $-1.9$ & $8.0$ & $-6.3$ & $14.6$ & $-4.3$ & $13.1$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\jfig{03_scorecard}{کارنامهٔ طراحی‌ها در چهار روایت}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{چهار پنل:} باور ناقص با علامت‌ها، فقط سهم، پنجرهٔ ثابت، و اطلاعات کامل با پنجرهٔ ثابت. هر خانه درصد تغییر زیان است: آبی کاهش، قرمز افزایش؛ رنگ در $25\%$ اشباع می‌شود.
+  \item \textbf{بخوانید:} دو طراحی بدون همراهی در همهٔ پنل‌ها آبی‌اند. این پایدارترین نتیجه است.
+  \item \textbf{انجماد کامل با همراهی} در سه پنل اول قرمز است ولی با اطلاعات کامل در شوک‌های پایدار و گذرا آبی می‌شود ($0.874$ و $0.937$).
+  \item خانهٔ پررنگ قرمز: تعلیق واکنش تورمی، شوک گذرا، اطلاعات کامل ($1.443$).
+\end{itemize}
+\end{figreadbox}
+\subsection{نقش اطلاعات}
+\begin{table}[H]
+\centering
+\caption{روایت‌های خروج و اطلاعات ($R$)}
+\label{tab:info}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l ccc ccc ccc}
+\toprule
+\textbf{طراحی} & \multicolumn{3}{c}{\textbf{پنجرهٔ ثابت}} & \multicolumn{3}{c}{\textbf{فقط سهم}} & \multicolumn{3}{c}{\textbf{اطلاعات کامل، ثابت}}\\ & P & T & J & P & T & J & P & T & J\\
+\midrule
+تعلیق واکنش تورمی (بی‌همراهی) & $0.869$ & $0.808$ & $0.790$ & $0.885$ & $0.841$ & $0.849$ & $0.809$ & $0.901$ & $0.787$\\
+انجماد کامل (بی‌همراهی) & $0.888$ & $0.858$ & $0.838$ & $0.897$ & $0.812$ & $0.834$ & $0.844$ & $0.934$ & $0.836$\\
+\midrule
+تعلیق واکنش تورمی & $0.916$ & $1.010$ & $0.918$ & $0.934$ & $1.022$ & $0.983$ & $0.812$ & $1.443$ & $0.900$\\
+تعلیق قاعده & $0.990$ & $1.006$ & $0.997$ & $0.989$ & $0.826$ & $1.021$ & $0.864$ & $0.842$ & $0.987$\\
+انجماد کامل & $1.073$ & $1.083$ & $1.110$ & $1.061$ & $1.254$ & $1.088$ & $0.874$ & $0.937$ & $1.088$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{mechbox}[اطلاعات کامل را چطور بخوانیم]
+در اطلاعات کامل، کارگزاران و سیاست‌گذار نوع شوک را از اول می‌دانند. دو چیز با هم عوض می‌شود: انتظارات، و دفعاتی که شوک قیمت‌گذاران را غافلگیر می‌کند (و بنابراین همراهی می‌شود). پس اختلاف دو ستون را نمی‌توان فقط به «دانش بیشتر» نسبت داد. علت برگشت علامت در شوک گذرا را جداگانه آزمون نکرده‌ایم؛ ادعای علّی نکنید.
+\end{mechbox}
+\jfig{17_irf_full_information_modePureDef2}{اطلاعات کامل: تعلیق واکنش تورمی بدون همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{ساختار:} دو سطر (تورم، تولید) و سه ستون (سه شوک). خط‌چین سیاه فعال، سبز پنجرهٔ ثابت، سایهٔ طلایی اختلاف.
+  \item \textbf{تورم} در هر سه شوک کمی بالاتر است؛ در پایدار از $0.98$ به $1.23$ درصد.
+  \item \textbf{تولید} کمتر می‌افتد؛ در پایدار کف از $-2.87$ به $-2.29$. تورم فصل اول شوک پایدار بسیار بزرگ‌تر از حالت ناقص است ($0.98$ در برابر $0.30$)، چون پایداری از همان ابتدا معلوم است.
+\end{itemize}
+\end{figreadbox}
+\jfig{17_irf_full_information_modeAccDef2}{اطلاعات کامل: تعلیق واکنش تورمی با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{شوک گذرا را نگاه کنید:} تولید در قاعدهٔ فعال اصلاً زیر روند نمی‌رود؛ تعلیق آن را بالاتر می‌برد (میانگین هشت فصل اول $0.81$ درصد در برابر $0.27$) و تورم را هم بالا نگه می‌دارد.
+  \item چون تولید از قبل نزدیک روند بود، تولیدِ بالاتر خودش زیان می‌سازد؛ همراه تورم بیشتر، $R=1.443$.
+  \item \textbf{شوک پایدار:} برعکس، رکود عمیق فعال کم می‌شود و $R=0.812$.
+\end{itemize}
+\end{figreadbox}
+\jfig{17_irf_full_information_modeAccDef3}{اطلاعات کامل: تعلیق قاعده با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item \textbf{شوک پایدار:} کف تولید از $-2.79$ به $-2.39$ بهتر می‌شود در برابر تورم بالاتر ($1.18$ در برابر $1.02$): $R=0.864$.
+  \item \textbf{شوک گذرا:} تورم و تولید فقط کمی جابه‌جا می‌شوند ($R=0.842$).
+  \item \textbf{شوک مشترک:} دو مسیر تقریباً روی هم‌اند ($R=0.987$).
+\end{itemize}
+\end{figreadbox}
+\subsection{نااطمینانی پارامتری و وزن تولید}
+\jfig{04_parameter_uncertainty}{توزیع پسین نسبت زیان}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item میله بازهٔ $5$ تا $95$ درصد $R$، نقطه میانه و عدد کنار آن سهم $R<1$ است. سبز یعنی دست‌کم $90$، خاکستری نامعلوم و قرمز حداکثر $10$.
+  \item \textbf{بدون همراهی} کل بازه زیر یک است.
+  \item \textbf{انجماد کامل با همراهی} تقریباً کل بازه بالای یک است (کران پایین $1.00$).
+  \item \textbf{دو طراحی دیگر} خط یک را قطع می‌کنند. حکم درست: «علامت معلوم نیست»، نه «بی‌اثر است»؛ مثلاً بازهٔ تعلیق واکنش تورمی در شوک گذرا $0.87$ تا $1.40$ است.
+\end{itemize}
+\end{figreadbox}
+\begin{table}[H]
+\centering
+\caption{حساسیت $R$ به $\lambda_y$ (خروج با علامت‌ها؛ هر خانه P, T, J)}
+\label{tab:lambda}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l cccc}
+\toprule
+\textbf{طراحی} & $\lambda_y=0.5$ & $0.25$ & $0.125$ & $0.0625$\\
+\midrule
+انجماد کامل (بی‌همراهی) & $\mathrm{.89,\ .78,\ .80}$ & $\mathrm{.90,\ .86,\ .83}$ & $\mathrm{.92,\ .94,\ .89}$ & $\mathrm{.95,\ 1.01,\ .96}$\\
+تعلیق واکنش تورمی (بی‌همراهی) & $\mathrm{.87,\ .69,\ .80}$ & $\mathrm{.89,\ .81,\ .85}$ & $\mathrm{.91,\ .93,\ .92}$ & $\mathrm{.95,\ 1.03,\ 1.00}$\\
+انجماد کامل (با همراهی) & $\mathrm{1.08,\ 1.18,\ 1.13}$ & $\mathrm{1.06,\ 1.08,\ 1.09}$ & $\mathrm{1.04,\ 1.01,\ 1.03}$ & $\mathrm{1.00,\ .97,\ .98}$\\
+تعلیق واکنش تورمی (با همراهی) & $\mathrm{.90,\ .85,\ .90}$ & $\mathrm{.93,\ 1.01,\ .98}$ & $\mathrm{1.00,\ 1.14,\ 1.09}$ & $\mathrm{1.09,\ 1.22,\ 1.19}$\\
+\bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize تعلیق قاعده در همهٔ وزن‌ها در حدود $3\%$ قاعدهٔ فعال می‌ماند.}
+\end{table}
+\jfig{05_breakeven_weight}{وزن سربه‌سر تولید}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item محور افقی $\lambda_y$ (لگاریتمی). محدودهٔ آبی وزن‌هایی است که تعلیق زیان کمتری دارد، خط سیاه نقطهٔ سربه‌سر و خط‌چین قرمز وزن پایه $0.25$.
+  \item \textbf{جهت مهم است:} انجماد کامل با همراهی فقط برای وزن‌های \emph{کوچک} تولید بهتر است (زیر $0.059$، $0.108$، $0.082$)، چون سودش تورمی است.
+  \item بقیهٔ طراحی‌ها معمولاً برای وزن‌های \emph{بزرگ} بهترند؛ تعلیق واکنش تورمی با همراهی بالای $0.12$ تا $0.26$.
+  \item استثنا: تعلیق قاعده در شوک گذرا و مشترک (زیر $0.017$ و $0.034$)، که اختلافش کلاً ناچیز است.
+\end{itemize}
+\end{figreadbox}
+\jfig{20_output_weight_robustness}{نسبت زیان در برابر وزن تولید}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه پنل (سه شوک). سیاه پیوسته انجماد کامل و سیاه خط‌چین تعلیق واکنش تورمی بدون همراهی؛ بنفش پیوسته انجماد کامل، بنفش خط‌چین تعلیق واکنش تورمی و طلایی نقطه‌چین تعلیق قاعده با همراهی. خط افقی یک.
+  \item \textbf{هر جا خطی از یک بگذرد، رتبه‌بندی به سلیقهٔ وزن‌دهی بستگی دارد.}
+  \item با کوچک شدن $\lambda_y$، دو خط بنفش جایشان را عوض می‌کنند. پس «کدام طراحی بهتر است» پاسخ مستقل از $\lambda_y$ ندارد.
+\end{itemize}
+\end{figreadbox}
+
+\clearpage
+\section{پاسخ‌های ضربه طراحی به طراحی}
+\label{sec:irf06}
+\begin{mechbox}[روش خواندن همهٔ شکل‌های این بخش]
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item چهار پنل: تورم، تولید، رشد پایهٔ پولی و پول حقیقی؛ $24$ فصل؛ درصد انحراف از مسیر رشد متوازن.
+  \item خط‌چین سیاه قاعدهٔ فعال، قرمز تعلیق با خروج زودهنگام، نقطه‌چین سبز پنجرهٔ ثابت؛ سایهٔ طلایی فاصلهٔ «زودهنگام منهای فعال». عنوان هر پنل بیشینهٔ این فاصله است.
+  \item ترتیب خواندن: اول رشد پایه (سیاست چه کرد)، بعد پول حقیقی، بعد تولید و تورم.
+  \item فصل خروج در مد: شوک پایدار $8$، گذرا $9$ (یعنی خروج زودهنگام رخ نمی‌دهد) و مشترک $3$.
+\end{itemize}
+
+\end{mechbox}
+\subsection{انجماد کامل بدون همراهی}
+\jfig{06_irf_modePureDef1_P}{انجماد کامل بدون همراهی؛ شوک پایدار}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: انقباض فعال (میانگین $-0.14$) تقریباً صفر می‌شود.
+  \item تولید: کف از $-1.81$ به $-1.70$؛ بیشینهٔ بهبود $0.36$ واحد در فصل $7$.
+  \item تورم: اوج از $0.33$ به $0.36$. $R=0.897$؛ اثر کوچک است چون شوک پایدار در ابتدا کم‌کم شناخته می‌شود.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modePureDef1_T}{انجماد کامل بدون همراهی؛ شوک گذرا}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فعال در فصل اول $-0.61$ منقبض می‌کند و تعلیق این را حذف می‌کند.
+  \item تولید: کف از $-2.21$ به $-1.67$.
+  \item تورم فصل اول از $2.52$ به $2.67$. $R=0.858$. چون خروج زودهنگامی رخ نمی‌دهد، خط قرمز و سبز روی هم‌اند.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modePureDef1_J}{انجماد کامل بدون همراهی؛ شوک مشترک}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فعال در فصل اول $-0.69$.
+  \item تولید: کف از $-3.18$ به $-2.49$؛ بیشینهٔ بهبود $0.85$ واحد در فصل $4$.
+  \item تورم: $2.81$ به $2.98$. $R=0.834$. خروج در فصل $3$ رخ می‌دهد ولی پایه در هر دو حالت نزدیک صفر است، پس دو خط تعلیق تقریباً یکی‌اند.
+\end{itemize}
+\end{figreadbox}
+\subsection{تعلیق واکنش تورمی بدون همراهی}
+\jfig{06_irf_modePureDef2_P}{تعلیق واکنش تورمی بدون همراهی؛ شوک پایدار}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: از $-0.14$ به حدود $+0.02$ (واکنش به تولید هنوز روشن است و اندکی انبساطی است).
+  \item تولید: کف از $-1.81$ به $-1.69$؛ بیشینهٔ فاصله $0.45$ واحد در فصل $7$.
+  \item تورم: اوج $0.33$ به $0.38$. $R=0.885$.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modePureDef2_T}{تعلیق واکنش تورمی بدون همراهی؛ شوک گذرا}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: از $-0.16$ به $+0.07$.
+  \item تولید: کف از $-2.21$ به $-1.46$ (بیشینهٔ بهبود $0.84$).
+  \item تورم: $2.52$ به $2.75$. $R=0.808$؛ کمترین نسبت بدون همراهی در این شوک.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modePureDef2_J}{تعلیق واکنش تورمی بدون همراهی؛ شوک مشترک}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: از $-0.30$ به حدود صفر.
+  \item تولید: کف از $-3.18$ به $-2.51$. خط سبز (پنجرهٔ ثابت) حتی بالاتر است ($-2.26$)، چون انبساط تا فصل $8$ ادامه می‌یابد.
+  \item تورم: $2.81$ به $3.07$. $R=0.849$؛ با پنجرهٔ ثابت $0.790$.
+\end{itemize}
+\end{figreadbox}
+\subsection{انجماد کامل با همراهی}
+\jfig{06_irf_modeAccDef1_P}{انجماد کامل با همراهی؛ شوک پایدار}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فعال \emph{مثبت} است (میانگین $+0.09$) و انجماد آن را صفر می‌کند.
+  \item تولید: کمی پایین‌تر (فاصلهٔ $-0.23$ در فصل $7$).
+  \item تورم: کمی کمتر ($0.39$ به $0.36$). $R=1.061$: سود تورمی هزینهٔ تولید را جبران نمی‌کند.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modeAccDef1_T}{انجماد کامل با همراهی؛ شوک گذرا}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: تزریق $0.74$ درصدی فصل اول حذف می‌شود.
+  \item تولید: کف از $-1.31$ به $-1.67$.
+  \item تورم: $2.79$ به $2.67$. $R=1.083$.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modeAccDef1_J}{انجماد کامل با همراهی؛ شوک مشترک}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فصل اول از $0.83$ به صفر.
+  \item تولید: کف از $-2.10$ به $-2.44$؛ بیشینهٔ فاصله $-0.56$.
+  \item تورم: $3.12$ به $2.98$. $R=1.088$؛ بیشترین نسبت در جدول اصلی.
+\end{itemize}
+\end{figreadbox}
+\subsection{تعلیق واکنش تورمی با همراهی}
+\jfig{06_irf_modeAccDef2_P}{تعلیق واکنش تورمی با همراهی؛ شوک پایدار}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: میانگین از $0.09$ به $0.30$؛ همراهی بدون ترمز تورمی.
+  \item تولید: میانگین هشت فصل اول تقریباً صفر است (در فعال $-0.41$)؛ بیشینهٔ فاصله $+0.59$ در فصل $7$.
+  \item تورم: اوج $0.39$ به $0.49$. $R=0.934$.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modeAccDef2_T}{تعلیق واکنش تورمی با همراهی؛ شوک گذرا}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فصل اول $1.43$ در برابر $0.74$.
+  \item تولید: کف از $-1.31$ به $-0.69$ (بیشینهٔ بهبود $1.16$).
+  \item تورم: $2.79$ به $3.13$. سود تولید و هزینهٔ تورم تقریباً برابرند: $R=1.010$. سهم برد فقط $33\%$.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modeAccDef2_J}{تعلیق واکنش تورمی با همراهی؛ شوک مشترک}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فصل اول $1.60$ در برابر $0.83$.
+  \item تولید: کف از $-2.10$ به $-1.78$.
+  \item تورم: $3.12$ به $3.50$. $R=0.983$؛ عملاً لب مرز (سهم برد $50\%$).
+\end{itemize}
+\end{figreadbox}
+\subsection{تعلیق قاعده با همراهی}
+\jfig{06_irf_modeAccDef3_P}{تعلیق قاعده با همراهی؛ شوک پایدار}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فقط همراهی می‌ماند؛ فصل اول بالاتر و بعد تقریباً مشابه فعال.
+  \item تولید و تورم عملاً روی خط فعال‌اند (بیشینهٔ فاصلهٔ تولید $0.04$).
+  \item $R=0.989$.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modeAccDef3_T}{تعلیق قاعده با همراهی؛ شوک گذرا}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فصل اول $1.44$ در برابر $0.74$، سپس کمتر از فعال؛ میانگین هشت‌فصله تقریباً برابر ($0.10$ و $0.11$).
+  \item تورم و تولید تقریباً بی‌تغییر.
+  \item $R=1.006$. \textbf{درس:} وقتی قاعده را برمی‌دارید، هم واکنش تورمی (انقباضی) و هم واکنش تولیدی (انبساطی) حذف می‌شود و این دو همدیگر را خنثی می‌کنند.
+\end{itemize}
+\end{figreadbox}
+\jfig{06_irf_modeAccDef3_J}{تعلیق قاعده با همراهی؛ شوک مشترک}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item رشد پایه: فصل اول $1.61$ در برابر $0.83$.
+  \item تولید: کف از $-2.10$ به $-2.18$؛ تورم عملاً همان.
+  \item $R=1.021$.
+\end{itemize}
+\end{figreadbox}
+\subsection{بازده اسمی: چرا دربارهٔ «سفت‌تر شدن پول» محتاط باشیم}
+ابزار سیاست رشد پایه است و بازده اسمی درون‌زا از تسویهٔ بازار پول به دست می‌آید. این متغیر نرخ سیاستی مشاهده‌شده‌ای نیست و در برآورد داده‌ای برای آن نداریم.
+
+\jfig{18_irf_nominal_return_modePureDef1}{بازده اسمی: انجماد کامل بدون همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه سطر (سه شوک)؛ خط‌چین سیاه فعال، قرمز زودهنگام، نقطه‌چین سبز پنجرهٔ ثابت.
+  \item میانگین هشت‌فصله (فعال در برابر تعلیق): پایدار $0.031$ و $0.033$؛ گذرا $0.087$ و $0.066$؛ مشترک $0.117$ و $0.112$.
+  \item تعلیق بازده را در فصل اول بالاتر می‌برد (در فعال ابتدا اندکی منفی است)، ولی میانگین تقریباً همان یا کمتر است.
+\end{itemize}
+\end{figreadbox}
+\jfig{18_irf_nominal_return_modePureDef2}{بازده اسمی: تعلیق واکنش تورمی بدون همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه سطر (سه شوک)؛ خط‌چین سیاه فعال، قرمز زودهنگام، نقطه‌چین سبز پنجرهٔ ثابت.
+  \item میانگین هشت‌فصله: پایدار $0.031$ و $0.042$؛ گذرا $0.087$ و $0.097$؛ مشترک $0.117$ و $0.128$.
+  \item این را انقباض نخوانید: رشد پایه در تعلیق بیشتر از قاعدهٔ فعال است و بازده کمی بالاتر همراه تورم بالاتر می‌آید.
+\end{itemize}
+\end{figreadbox}
+\jfig{18_irf_nominal_return_modeAccDef1}{بازده اسمی: انجماد کامل با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه سطر (سه شوک)؛ خط‌چین سیاه فعال، قرمز زودهنگام، نقطه‌چین سبز پنجرهٔ ثابت.
+  \item میانگین هشت‌فصله: پایدار $0.033$ و $0.034$؛ گذرا $0.068$ و $0.066$؛ مشترک $0.101$ و $0.112$.
+  \item \textbf{نزدیک به هم}؛ فقط در شوک مشترک کمی بالاتر. زیان بیشتر انجماد را با بازده توضیح ندهید.
+\end{itemize}
+\end{figreadbox}
+\jfig{18_irf_nominal_return_modeAccDef2}{بازده اسمی: تعلیق واکنش تورمی با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه سطر (سه شوک)؛ خط‌چین سیاه فعال، قرمز زودهنگام، نقطه‌چین سبز پنجرهٔ ثابت.
+  \item میانگین هشت‌فصله: پایدار $0.056$، گذرا $0.108$، مشترک $0.130$ (فعال: $0.033$، $0.068$، $0.101$).
+  \item جهش فصل اول ($0.28$ در گذرا و $0.31$ در مشترک) همراه تزریق بزرگ‌تر پول است: بازده بالاتر در اینجا نشانهٔ انبساط و تورم است، نه انقباض.
+\end{itemize}
+\end{figreadbox}
+\jfig{18_irf_nominal_return_modeAccDef3}{بازده اسمی: تعلیق قاعده با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه سطر (سه شوک)؛ خط‌چین سیاه فعال، قرمز زودهنگام، نقطه‌چین سبز پنجرهٔ ثابت.
+  \item میانگین هشت‌فصله: پایدار $0.025$ (فعال $0.033$)، گذرا $0.053$ ($0.068$)، مشترک $0.080$ ($0.101$).
+  \item بازده کمی پایین‌تر، در حالی که زیان تقریباً همان است.
+\end{itemize}
+\end{figreadbox}
+
+\clearpage
+\section{طول پنجره، آستانهٔ خروج، ابزار و حساسیت}
+\label{sec:window_sens}
+\subsection{طول پنجره و آستانه}
+شبکهٔ کامل: $W$ از $2$ تا $12$، $\theta$ از $0.4$ تا $0.8$ و سه روایت خروج.
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item بدون همراهی همهٔ خانه‌ها زیر یک‌اند ($0.76$ تا $0.97$).
+  \item با همراهی: انجماد کامل $1.02$ تا $1.27$ (همیشه بالای یک)، تعلیق قاعده $0.81$ تا $1.04$، تعلیق واکنش تورمی $0.87$ تا $1.07$.
+  \item در انجماد کامل بدون همراهی و $W\le 8$: کمترین میانگین $R$ در $W=4$ و $\theta\ge 0.5$ ($0.858$) و کمترینِ بیشینه در $W=8$ و $\theta\ge0.6$ ($0.888$). با افزودن $W=12$ این اعداد اندکی تغییر می‌کنند ($0.857$). پس «بهترین پنجره» فقط نسبت به شبکه و معیار معنا دارد.
+\end{itemize}
+\jfig{08_window_threshold_full_freeze_no_accom}{انجماد کامل بدون همراهی روی شبکهٔ پنجره و آستانه}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item دو نقشهٔ حرارتی: سمت یکی بیشینهٔ سه نسبت (معیار بدترین حالت)، دیگری میانگین. محورها $W$ و $\theta$؛ تیره‌تر یعنی کمتر.
+  \item \textbf{اول ببینید هیچ خانه‌ای بالای یک نیست.} تفاوت خانه‌ها در اندازهٔ سود است نه علامت آن.
+  \item دو معیار خانهٔ یکسانی را انتخاب نمی‌کنند. این «طراحی بهینه» نیست.
+\end{itemize}
+\end{figreadbox}
+\begin{table}[H]
+\centering
+\caption{انجماد و تعلیق با همراهی در طول‌های مختلف ($\theta=0.5$، با علامت‌ها)}
+\label{tab:window}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l ccccc}
+\toprule
+\textbf{طراحی و شوک} & $W=2$ & $4$ & $6$ & $8$ & $12$\\
+\midrule
+انجماد کامل P & $1.018$ & $1.035$ & $1.053$ & $1.061$ & $1.051$\\
+انجماد کامل T & $1.134$ & $1.083$ & $1.077$ & $1.083$ & $1.089$\\
+تعلیق واکنش تورمی P & $0.982$ & $0.961$ & $0.939$ & $0.934$ & $0.953$\\
+تعلیق واکنش تورمی T & $0.903$ & $0.935$ & $0.973$ & $1.010$ & $1.075$\\
+تعلیق قاعده P & $0.993$ & $0.991$ & $0.990$ & $0.989$ & $0.983$\\
+تعلیق قاعده T & $1.043$ & $1.006$ & $1.002$ & $1.006$ & $1.012$\\
+\bottomrule
+\end{tabular}}
+\par\smallskip{\footnotesize علامت نتیجهٔ تعلیق واکنش تورمی در شوک گذرا با بلند شدن پنجره برمی‌گردد.}
+\end{table}
+\jfig{08b_window_all_designs}{طول پنجره برای همهٔ طراحی‌ها}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سطرها پنج طراحی، ستون‌ها سه شوک، محور افقی $W$ از $2$ تا $12$. بنفش پیوسته «باور و علامت»، طلایی خط‌چین «فقط باور»، سبزآبی نقطه‌چین «ثابت»؛ خط افقی یک.
+  \item فاصلهٔ سه خط نشان می‌دهد \textbf{قرارداد خروج} چقدر مهم است.
+  \item در انجماد کامل با همراهی هیچ خطی زیر یک نمی‌رود؛ در تعلیق واکنش تورمی، شوک گذرا، خط از یک عبور می‌کند.
+\end{itemize}
+\end{figreadbox}
+\subsection{ابزار سیاست و تورم روند}
+\begin{table}[H]
+\centering
+\caption{انجماد کامل بدون همراهی، خروج زودهنگام ($R$)}
+\label{tab:instrument}
+\resizebox{\textwidth}{!}{%
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l ccc ccc}
+\toprule
+\textbf{قاعدهٔ مقایسه} & \multicolumn{3}{c}{\textbf{تورم روند $24.25\%$}} & \multicolumn{3}{c}{\textbf{تورم روند $2\%$}}\\ & P & T & J & P & T & J\\
+\midrule
+پایهٔ پولی & $0.897$ & $0.858$ & $0.834$ & $0.813$ & $0.932$ & $0.787$\\
+تیلور $\phi_\pi=1.5$ & $0.932$ & $1.100$ & $0.993$ & $0.819$ & $0.898$ & $0.854$\\
+تیلور $\phi_\pi=2$ & $0.857$ & $0.668$ & $0.814$ & $0.752$ & $0.802$ & $0.746$\\
+تیلور $1.5$ بدون هموارسازی & $0.930$ & $1.076$ & $1.042$ & $0.797$ & $0.796$ & $0.776$\\
+\bottomrule
+\end{tabular}}
+\end{table}
+\jfig{09_instrument_and_trend}{ابزار و تورم روند}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item دو پنل (تورم روند $24.25\%$ و $2\%$)؛ سطرها ابزارها؛ دایرهٔ قرمز شوک پایدار، مربع سبز گذرا، لوزی سیاه مشترک.
+  \item \textbf{هر ابزار با قاعدهٔ فعال خودش مقایسه می‌شود.} پس نسبت کوچک‌تر به معنی سیاست بهتر نیست؛ می‌تواند یعنی قاعدهٔ فعال آن ابزار بدتر است.
+  \item \textbf{نتیجهٔ مجاز:} فایدهٔ تعلیق به ابزار و ضریب قاعده حساس است. \textbf{نتیجهٔ غیرمجاز:} «پایهٔ پولی از تیلور بهتر است». با تیلور $\phi_\pi=2$ ترتیب برعکس می‌شود.
+\end{itemize}
+\end{figreadbox}
+\subsection{حساسیت تک‌پارامتری}
+هر پارامتر به دو کران $90\%$ پسین برده می‌شود و بقیه در مد می‌مانند.
+\jfig{07_sensitivity_P1}{حساسیت: انجماد کامل بدون همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item نمودار گردبادی: سه پنل (سه شوک)؛ نقطهٔ سفید $R$ در کران پایین، سیاه در کران بالا، خط طلایی مقدار مد. میلهٔ بلندتر یعنی حساسیت بیشتر؛ میله‌ای که از یک بگذرد یعنی علامت برمی‌گردد.
+  \item $\xi_p$ مهم‌ترین است: در $0.80$ هر سه نسبت بالای یک می‌روند ($1.08$، $1.07$، $1.08$). پس «همیشه زیر یک» فقط برای توزیع پسین مشترک گفته می‌شود، نه برای هر ترکیب دلخواه.
+  \item $\chi_p$ پایین ($0.16$) هم نسبت پایدار و مشترک را اندکی بالای یک می‌برد.
+\end{itemize}
+\end{figreadbox}
+\jfig{07_sensitivity_A1}{حساسیت: انجماد کامل با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item نمودار گردبادی: سه پنل (سه شوک)؛ نقطهٔ سفید $R$ در کران پایین، سیاه در کران بالا، خط طلایی مقدار مد. میلهٔ بلندتر یعنی حساسیت بیشتر؛ میله‌ای که از یک بگذرد یعنی علامت برمی‌گردد.
+  \item $\xi_p$: از $0.64$ تا $0.80$ نسبت پایدار در $0.64$ برابر $1.26$ و در $0.80$ برابر $1.05$ است (رابطه یکنوا نیست).
+  \item $\psi_{am}=0.35$: نسبت‌ها نزدیک یک ($0.99$، $1.00$، $0.98$)؛ $\psi_{am}=1.07$: $1.13$، $1.11$، $1.18$. هزینهٔ انجماد با شدت همراهی بالا می‌رود.
+\end{itemize}
+\end{figreadbox}
+\jfig{07_sensitivity_A2}{حساسیت: تعلیق واکنش تورمی با همراهی}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item نمودار گردبادی: سه پنل (سه شوک)؛ نقطهٔ سفید $R$ در کران پایین، سیاه در کران بالا، خط طلایی مقدار مد. میلهٔ بلندتر یعنی حساسیت بیشتر؛ میله‌ای که از یک بگذرد یعنی علامت برمی‌گردد.
+  \item بسیاری از میله‌ها از خط یک رد می‌شوند؛ شکنندگی علامت در این طراحی را اینجا ببینید.
+  \item $\psi_{am}$ کوچک‌تر: $R\approx 0.88$ تا $0.90$؛ بزرگ‌تر: تا $1.28$ در شوک گذرا.
+\end{itemize}
+\end{figreadbox}
+\begin{examplebox}[سه آزمون استحکام دیگر]
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item \textbf{افق زیان $60$ تا $500$ فصل:} هیچ نسبتی به اندازهٔ $0.01$ تغییر نمی‌کند.
+  \item \textbf{مشخصهٔ فصلی \lr{B1}:} انجماد بی‌همراهی $0.90$، $0.85$، $0.86$؛ انجماد با همراهی $1.04$، $1.06$، $1.08$؛ تعلیق واکنش تورمی $0.92$، $0.91$، $0.95$ (شوک گذرا زیر یک می‌رود).
+  \item \textbf{خطای اندازه‌گیری:} بدون آن یا با سقف $0.01$ برای پایه، انجماد کامل $0.98$ تا $1.02$ با همراهی و $0.91$ تا $0.97$ بی‌همراهی است. فاصله از یک کوچک‌تر می‌شود؛ انجماد با همراهی همچنان نامطلوب‌ترین طراحی است.
+\end{itemize}
+
+\end{examplebox}
+
+	% ==============================================================================
+	\clearpage
+	\section{خلاف‌واقع تاریخی ۱۳۹۷ تا ۱۴۰۴: آزمون مدل روی بحران واقعی ایران}
+	\label{sec:historical_j6}
+	% ==============================================================================
+	
+	آزمون نهایی سیاست‌گذاری آن بود که به‌جای یک تکانه منفرد، مدل پایه \lr{V3} را در معرض \textbf{دنباله واقعی و هم‌پوشانِ تمام ۷ شوک ساختاری ۳۰ فصل پرالتهاب ایران از تابستان ۱۳۹۷ تا پاییز ۱۴۰۴} (\lr{1397:Q2} تا \lr{1404:Q3}) قرار دهیم. ابتدا با هموارساز کالمن دنباله شوک‌ها را استخراج و تأیید کردیم که بازپخش آن‌ها تاریخ واقعی اقتصاد ایران را با خطای \textbf{حدود $1.5 \times 10^{-15}$} (دقت ماشینی) بازتولید می‌کند؛ سپس دقیقاً همان شوک‌ها را تحت ۸ رژیم سیاستی بازپخش نمودیم:
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{نتایج ۸ رژیم خلاف‌واقع تاریخی بر دوره ۳۰ فصلی ۱۳۹۷ تا ۱۴۰۴ (مد پسین مدل پایه \lr{V3})}
+		\label{tab:hist_j6}
+		\resizebox{\textwidth}{!}{%
+			\renewcommand{\arraystretch}{1.24}
+			\footnotesize
+			\setlength{\tabcolsep}{4.5pt}
+			\begin{tabular}{lccccccc}
+				\toprule
+				\rowcolor{NavyPrimary}
+				\textcolor{white}{\textbf{رژیم خلاف‌واقع (آغاز از \lr{1397:Q2})}} & \textcolor{white}{\textbf{میانگین $\Pi$}} & \textcolor{white}{\textbf{قله $\Pi$}} & \textcolor{white}{\textbf{میانگین $y$}} & \textcolor{white}{\textbf{قعر $y$}} & \textcolor{white}{\textbf{فصل خروج}} & \textcolor{white}{\textbf{زیان ($\times 10^4$)}} & \textcolor{white}{\textbf{نسبت ($R$)}} \\
+				\midrule
+				\rowcolor{NavySoft}
+				\textbf{۱. قاعده فعال پایه ($\hat{\phi}_\pi = 1.022$)} & \textbf{$47.41\%$} & $101.98\%$ & \textbf{$-7.29\%$} & $-11.42\%$ & --- & \textbf{$667.42$} & \textbf{$1.0000$} \\
+				۲. فریز ثابت \var{Def1} ($W=8$) & $46.15\%$ & $97.19\%$ & $-8.46\%$ & $-12.52\%$ & \lr{1399:Q2} & $726.40$ & $1.0884$ \\
+				\rowcolor{TealSoft}
+				\textbf{۳. خروج زودهنگام \var{Def1} ($W=8$، یک‌طرفه)} & $47.11\%$ & $100.96\%$ & $-7.65\%$ & $-11.40\%$ & \textbf{\lr{1398:Q3}} & \textbf{$685.34$} & \textbf{$1.0269$} \\
+				۴. خروج زودهنگام \var{Def1} ($W=8$، دوطرفه) & $46.15\%$ & $97.19\%$ & $-8.46\%$ & $-12.52\%$ & \lr{1399:Q2} & $726.40$ & $1.0884$ \\
+				\rowcolor{RowStripe}
+				۵. خروج زودهنگام \var{Def1} ($W=4$، یک‌طرفه) & $46.94\%$ & $100.66\%$ & $-7.75\%$ & $-11.39\%$ & \lr{1398:Q2} & $685.53$ & $1.0271$ \\
+				۶. خروج زودهنگام \var{Def2} ($W=8$، یک‌طرفه) & $49.88\%$ & $105.65\%$ & $-5.49\%$ & $-11.54\%$ & \lr{1398:Q3} & $696.77$ & $1.0440$ \\
+				\rowcolor{RowStripe}
+				۷. فریز ثابت \var{Def2} ($W=8$) & $50.65\%$ & $108.63\%$ & $-4.88\%$ & $-11.55\%$ & \lr{1399:Q2} & $688.48$ & $1.0316$ \\
+				\rowcolor{BurgundySoft}
+				\textbf{۸. قاعده تهاجمی ($1.5\hat{\phi}_\pi = 1.533$)} & \textbf{$43.52\%$} & $94.45\%$ & \textbf{$-9.88\%$} & \textbf{$-13.67\%$} & --- & \textbf{$767.75$} & \textbf{$1.1503$} \\
+				\bottomrule
+			\end{tabular}%
+		}
+	\end{table}
+	
+\begin{mechbox}[چهار قرارداد این تمرین (پیش از تفسیر بگویید)]
+\begin{itemize}[leftmargin=*, itemsep=3pt]
+  \item ماشهٔ خروج «فقط سهم» است، نه سه شرط شبیه‌سازی‌های تک‌شوک.
+  \item زیان \textbf{تنزیل‌نشده} است و شکاف تولید ($y-y^n$) را به کار می‌برد؛ پس با اعداد بخش‌های قبل مقایسه‌پذیر نیست.
+  \item انجماد کامل شوک‌های برآوردی سیاست پولی را هم در پنجره حذف می‌کند؛ تعلیق واکنش تورمی آن‌ها را نگه می‌دارد.
+  \item شوک‌ها ثابت فرض شده‌اند. این یک تمرین \textbf{شرطی} است، نه داوری دربارهٔ اینکه بانک مرکزی چه باید می‌کرد.
+  \item ضریب تهاجمی $1.5\hat\phi_\pi=1.533$ است. «یک‌طرفه» و «دوطرفه» به نحوهٔ ساخت باور بلادرنگ اشاره دارد.
+\end{itemize}
+
+\end{mechbox}
+\begin{examplebox}[سه خوانش از جدول]
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \textbf{هیچ‌یک از تعلیق‌های شبیه‌سازی‌شده زیان را کم نمی‌کرد.} انجماد ثابت میانگین تورم را $1.26$ واحد درصد کم و میانگین تولید را $1.17$ واحد پایین‌تر می‌برد ($R=1.088$). با خروج در \lr{1398:Q3}، نسبت $1.027$ می‌شود.
+  \item \textbf{تعلیق واکنش تورمی:} تولید میانگین بهتر ($-5.49$ و $-4.88$) در برابر تورم بالاتر (میانگین حدود $50\%$)، $R=1.03$ تا $1.04$.
+  \item \textbf{قاعدهٔ تهاجمی‌تر:} تورم میانگین $3.89$ واحد کمتر ولی تولید $-9.88$ و قعر $-13.67$؛ $R=1.150$. این هم با همین وزن $\lambda_y=0.25$ معنا دارد.
+\end{enumerate}
+
+\end{examplebox}
+\jfig{11_history_Fixed_LT_W8_Def1}{تاریخ: انجماد کامل با پنجرهٔ ثابت}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه پنل: تورم سالانه‌شده، انحراف تولید و رشد پایه. خط‌چین سیاه قاعدهٔ فعال (همان تاریخ)، قرمز بدیل؛ سایهٔ طلایی «بالاتر»، بنفش «پایین‌تر»، خط‌چین سبز فصل خروج. عنوان هر پنل فاصلهٔ میانگین است.
+  \item تا \lr{1399:Q2} رشد پایه صاف است؛ تولید پایین‌تر و تورم اندکی کمتر. میانگین‌ها: تورم $46.15$ در برابر $47.41$، تولید $-8.46$ در برابر $-7.29$.
+  \item پس از پایان پنجره فاصله فوراً صفر نمی‌شود، چون متغیرهای حالت (پول حقیقی، دستمزد) جابه‌جا شده‌اند.
+\end{itemize}
+\end{figreadbox}
+\jfig{11_history_Early_LT_W8_Def1_OS}{تاریخ: انجماد کامل با خروج زودهنگام}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه پنل: تورم سالانه‌شده، انحراف تولید و رشد پایه. خط‌چین سیاه قاعدهٔ فعال (همان تاریخ)، قرمز بدیل؛ سایهٔ طلایی «بالاتر»، بنفش «پایین‌تر»، خط‌چین سبز فصل خروج. عنوان هر پنل فاصلهٔ میانگین است.
+  \item خط سبز \lr{1398:Q3} است. فاصلهٔ تولید ($-7.65$) بسیار کمتر از پنجرهٔ ثابت است.
+  \item $R=1.027$ در برابر $1.088$: بیشترِ هزینه از ادامهٔ انجماد پس از آشکار شدن پایداری می‌آمد.
+\end{itemize}
+\end{figreadbox}
+\jfig{11_history_PartPi_W8_Def2_OS}{تاریخ: تعلیق واکنش تورمی با خروج زودهنگام}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه پنل: تورم سالانه‌شده، انحراف تولید و رشد پایه. خط‌چین سیاه قاعدهٔ فعال (همان تاریخ)، قرمز بدیل؛ سایهٔ طلایی «بالاتر»، بنفش «پایین‌تر»، خط‌چین سبز فصل خروج. عنوان هر پنل فاصلهٔ میانگین است.
+  \item این بار رشد پایه و تولید \emph{بالاتر} و تورم بالاتر است (میانگین $49.88$، اوج $105.65$).
+  \item علامت سایه‌ها برعکس انجماد کامل است؛ همان دو معنای متفاوت «نگاه‌گذرا».
+\end{itemize}
+\end{figreadbox}
+\jfig{11_history_Hawkish_150}{تاریخ: واکنش تورمی $50$ درصد قوی‌تر}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item سه پنل: تورم سالانه‌شده، انحراف تولید و رشد پایه. خط‌چین سیاه قاعدهٔ فعال (همان تاریخ)، قرمز بدیل؛ سایهٔ طلایی «بالاتر»، بنفش «پایین‌تر»، خط‌چین سبز فصل خروج. عنوان هر پنل فاصلهٔ میانگین است.
+  \item تورم میانگین $43.52$ و تولید $-9.88$. خط خروج ندارد چون تعلیقی در کار نیست.
+  \item ضریب جدید در کل دوره اعمال و انتظارات با آن سازگار فرض شده است؛ نقد لوکاس دربارهٔ پایداری بقیهٔ پارامترها پابرجاست.
+\end{itemize}
+\end{figreadbox}
+\jfig{11_history_overlay}{همهٔ مسیرهای اصلی روی هم}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item دو پنل (تورم، تولید): فعال خط‌چین سیاه، انجماد ثابت سبزآبی، خروج زودهنگام بنفش، تعلیق واکنش تورمی طلایی، تهاجمی خاکستری نقطه‌چین.
+  \item \textbf{نکتهٔ اصلی:} فاصلهٔ رژیم‌ها نسبت به خود نوسان تورم (اوج بالای $100\%$) کوچک است. هیچ قاعده‌ای در این مدل موج تورم را حذف نمی‌کند.
+\end{itemize}
+\end{figreadbox}
+\jfig{11_history_summary}{تغییر زیان دوره نسبت به قاعدهٔ فعال}
+\begin{figreadbox}
+\begin{itemize}[leftmargin=*, itemsep=2pt]
+  \item میله‌ها درصد تغییر زیان دوره‌اند؛ آبی کمتر، قرمز بیشتر. همه قرمزند.
+  \item از $+2.7\%$ (انجماد با خروج زودهنگام) تا $+15.0\%$ (تهاجمی).
+  \item بدون بازهٔ اطمینان است (فقط مد پسین)؛ اختلاف‌های چند درصدی را قطعی نخوانید.
+\end{itemize}
+\end{figreadbox}
+
+\clearpage
+\section{مسیرهای ادامهٔ پژوهش}
+\label{sec:phd_roadmap}
+این‌ها پیشنهاد برای کار بعدی‌اند، نه کاستی‌هایی که مقاله باید پیش از دفاع رفع کند:
+\begin{enumerate}[leftmargin=*, itemsep=3pt]
+  \item \textbf{تغییر رژیم:} تورم روند متغیر در یک الگوی تغییررژیم مارکفی، تا کارگزاران احتمال تغییر رژیم را در انتظارات لحاظ کنند (سطوح رژیم‌ها باید برآورد شوند، نه فرض).
+  \item \textbf{ریشهٔ همراهی پولی:} جایگزینی ضریب تقلیل‌یافتهٔ $\psi_{am}$ با قید بودجهٔ دولت، بدهی و درآمد نفت (\lr{Leeper, 1991}). تا آن زمان دربارهٔ سلطهٔ مالی ادعای تعادل عمومی نمی‌کنیم.
+  \item \textbf{داده:} تعدیل فصلی متغیر سری‌های خام و افزودن متغیر مالی و نرخ ارز.
+\end{enumerate}
+
+\clearpage
+\section{بانک دفاع: ۲۰ پرسش و پاسخ}
+\label{sec:master_qa}
+هر پاسخ کوتاه است و فقط ادعایی دارد که می‌توان از آن دفاع کرد.
+\subsection{معماری، پول و قیمت‌گذاری}
+\begin{defensebox}[پرسش‌های ۱ تا ۵]
+\textbf{\color{BurgundyDef}۱. مسئلهٔ مقاله و سهم آن نسبت به \lr{Bu\v{s}s \& Traficante (2025)} چیست؟}\\
+چارچوب استخراج سیگنال آن‌ها را به اقتصادی با تورم روند بالا، ابزار پایهٔ پولی و همراهی پولی برده و مدل را روی دادهٔ ایران برآورد کرده‌ایم. نشان می‌دهیم در چنین اقتصادی «نگاه‌گذرا» چند سیاست متفاوت است. مقالهٔ سیاست بهینه نیست.
+
+\medskip
+\textbf{\color{BurgundyDef}۲. چرا داینر $29$ معادله دارد و حل‌گر سیاستی $7\times 7$ است؟}\\
+فایل برآورد همهٔ اتحادها، فرایندهای شوک، خطاهای اندازه‌گیری و معادلات مشاهده را دارد. حل‌گر سیاستی آن‌ها را جایگذاری می‌کند و هستهٔ $[y,\pi,w,h,\mu,\tilde\psi,s_p]$ با هفت فرایند برون‌زا می‌ماند.
+
+\medskip
+\textbf{\color{BurgundyDef}۳. با مطلوبیت تفکیک‌پذیر، پول چگونه اثر دارد؟}\\
+ابزار، رشد پایه است؛ بازده اسمی از تسویهٔ بازار پول درون‌زا تعیین می‌شود و بر مصرف اثر می‌گذارد. با $\mu_t=0$ داریم $h_t=h_{t-1}-\pi_t$.
+
+\medskip
+\textbf{\color{BurgundyDef}۴. $\chi_p=0.44$ چه می‌گوید؟}\\
+تقریباً هیچ چیز قطعی: بازهٔ $90\%$ برابر $0.16$ تا $0.79$ است و داده‌ها آن را از $0.5$ تمیز نمی‌دهند. برآورد آن لگاریتم \lr{MDD} را نسبت به $\chi_p=1$ فقط $0.89$ بالا می‌برد ($992.64$ به $993.54$) ولی $\xi_p$ را از $0.817$ به $0.718$ می‌آورد.
+
+\medskip
+\textbf{\color{BurgundyDef}۵. خطای اندازه‌گیری بخش بزرگی از برازش را می‌سازد؛ نتایج به آن وابسته است؟}\\
+بله، برازش وابسته است: لگاریتم \lr{MDD} بدون خطا $934.4$ (پایه $993.5$) و مدل کم‌پیرایه با خطا $977.3$ در برابر $936.9$ بدون آن. نسبت‌ها بدون خطا به یک نزدیک‌تر می‌شوند، اما انجماد کامل با همراهی همچنان نامطلوب‌ترین است.
+
+\end{defensebox}
+\subsection{اطلاعات ناقص}
+\begin{defensebox}[پرسش‌های ۶ تا ۱۰]
+\textbf{\color{BurgundyDef}۶. داده‌ها اطلاعات ناقص را ترجیح می‌دهند؟}\\
+تا حدی: لگاریتم عامل بیز $2.67$ (لاپلاس) و $2.47$ (\lr{MHM})، یعنی $14.4$ و $11.8$. در مقیاس \lr{Kass--Raftery} «مثبت» است نه «قوی». بدون همراهی این عامل حدود $2.6$ است، پس بیشتر تفاوت از تعامل با همراهی می‌آید.
+
+\medskip
+\textbf{\color{BurgundyDef}۷. $L_{11}=0.094$ و $L_{21}=0.906$ یعنی چه؟}\\
+در نخستین فصلِ یک غافلگیری، حدود $9\%$ آن به جزء پایدار و $91\%$ به جزء گذرا نسبت داده می‌شود. ریشه‌اش $\sigma_T/\sigma_P=8.49$ است.
+
+\medskip
+\textbf{\color{BurgundyDef}۸. اطلاعات ناقص زیان قاعدهٔ فعال را چطور تغییر می‌دهد؟}\\
+به شوک بستگی دارد: بی‌همراهی پایدار $-46\%$، گذرا $+179\%$، مشترک $-7\%$. در شوک گذرا بخشی از غافلگیری به جزء پایدار نسبت داده می‌شود و باور پایدار دیر می‌میرد ($\rho_P\approx0.98$).
+
+\medskip
+\textbf{\color{BurgundyDef}۹. پس «ندانستن بهتر است»؟}\\
+خیر، چنین نتیجه‌ای نمی‌گیریم. این مقایسهٔ دو مدل زیر یک قاعدهٔ سادهٔ غیربهینه است و علامت آن با نوع شوک عوض می‌شود. دربارهٔ ارزش اطلاعات زیر سیاست بهینه ادعایی نداریم.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۰. چرا شرط $\tilde e_t\ge 0$ در خروج زودهنگام؟}\\
+در شوک گذرای خالص، در فصل دوم تورم زیر انتظار می‌آید ولی سهم باور پایدار از آستانه می‌گذرد. شرط علامت مانع خروج در حال فروکش شوک است. قرارداد «فقط سهم» را هم گزارش کرده‌ایم.
+
+\end{defensebox}
+\subsection{برآورد و اعتبارسنجی}
+\begin{defensebox}[پرسش‌های ۱۱ تا ۱۵]
+\textbf{\color{BurgundyDef}۱۱. همگرایی \lr{MCMC}؟}\\
+پنج زنجیرهٔ $500{,}000$ تایی با دورریز نیمی ($1{,}250{,}000$ برداشت): بیشینهٔ $\hat R=1.0014$، کمینهٔ \lr{Bulk-ESS} $3558$ و \lr{Tail-ESS} $1966$؛ \lr{Geweke} در $18$ از $20$ پارامتر درون $\pm2$؛ لاپلاس $993.54$ و \lr{MHM} $993.53$.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۲. شناسایی؟}\\
+رتبهٔ \lr{ISKREV} برابر $20$ از $20$ و عدد شرطی $1359$. ولی $\xi_p$ و $\chi_p$ سخت تفکیک می‌شوند (کسینوس $0.998$، همبستگی پسین $0.67$). رتبهٔ کامل فقط شناسایی موضعی است.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۳. چرا ۶ گشتاور از ۱۸ بیرون است؟}\\
+کاستی مدل است، به‌ویژه تداوم تورم در افق چهار فصل. پوشش نسبت به مدل کم‌پیرایه از $6$ به $12$ و میانگین $|Z|$ از $3.58$ به $1.32$ رسیده است.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۴. چرا \lr{B1} با \lr{MDD} بالاتر مدل پایه نیست؟}\\
+پس از عارضه‌یابی فصلی و برای آزمون حساسیت ساخته شد ($999.32$ در برابر $993.54$). یک حکم را عوض می‌کند (تعلیق واکنش تورمی، شوک گذرا: $1.01$ به $0.91$) و آن را گزارش می‌کنیم.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۵. برتری در پیش‌بینی؟}\\
+تورم چهار فصل بعد: \lr{RMSE} برابر $4.46$ در برابر $4.65$ برای \lr{VAR(1)} ($p=0.018$)، حدود $4\%$ بهتر؛ در برابر گام تصادفی $p=0.071$. ارزیابی شبه‌زمان‌واقعی است.
+
+\end{defensebox}
+\subsection{سیاست و مرزهای پژوهش}
+\begin{defensebox}[پرسش‌های ۱۶ تا ۲۰]
+\textbf{\color{BurgundyDef}۱۶. چرا انجماد کامل با همراهی زیان را بالا می‌برد؟}\\
+قاعدهٔ فعال هنگام شوک پایه را خالص منبسط می‌کند و انجماد آن را قطع می‌کند: تورم کمی کمتر و تولید بسیار پایین‌تر. $R=1.06$ تا $1.09$ و سهم برد $3.8$ تا $5.2$ درصد.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۷. آیا پایهٔ پولی ابزار بهتری از نرخ بهره است؟}\\
+مدل به این پرسش پاسخ نمی‌دهد. هر ابزار با قاعدهٔ فعال خودش سنجیده می‌شود و رتبه با ضریب تیلور عوض می‌شود.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۸. اگر $\xi_p$ بالا باشد نتیجه برمی‌گردد؟}\\
+در آزمون تک‌پارامتری با $\xi_p=0.80$ بله، چون $\theta_2$ به $0.94$ می‌رسد. اما $\xi_p$ و $\chi_p$ در پسین با هم حرکت می‌کنند و در برداشت‌های مشترک سهم $R<1$ برای انجماد بی‌همراهی بالای $99\%$ است.
+
+\medskip
+\textbf{\color{BurgundyDef}۱۹. برای سیاست‌گذار چه پیامی دارد؟}\\
+اعلام «به شوک عرضه واکنش نمی‌دهیم» کافی نیست؛ باید گفت با رشد پایه‌ای که برای همراهی تزریق می‌شد چه می‌شود. رتبهٔ طراحی‌ها هم به وزن تولید و پارامترهای نامطمئن بستگی دارد.
+
+\medskip
+\textbf{\color{BurgundyDef}۲۰. مهم‌ترین محدودیت‌ها؟}\\
+همراهی تقلیل‌یافته است؛ زیان فقط تورم و تولید دارد (دستمزد نه) و معیار رفاه نیست؛ $\chi_p$ کم‌شناخته است؛ تداوم تورم کم‌برآورد می‌شود؛ خروج زودهنگام غافلگیرکننده است نه قاعدهٔ اعلام‌شده؛ و تورم روند ثابت فرض شده است.
+
+\end{defensebox}
+
+	% ==============================================================================
+	\section{منابع مرجع کلیدی جزوه ششم}
+	\label{sec:refs_j6}
+	% ==============================================================================
+	
+	\begin{latin}
+		\footnotesize
+		\begin{itemize}[leftmargin=*, itemsep=3pt]
+			\item Ascari, G., \& Sbordone, A. M. (2014). The macroeconomics of trend inflation. \textit{Journal of Economic Literature}, 52(3), 679--739.
+			\item Beaudry, P., Carter, T. J., \& Lahiri, A. (2023). The central bank's dilemma: Look through supply shocks or control inflation expectations? \textit{NBER Working Paper} No.\ 31741.
+			\item Bu\v{s}s, G., \& Traficante, G. (2025). The return of inflation: Look-through policy under incomplete information. \textit{Dynare Working Papers} No.\ 85 (CEPREMAP).
+			\item Klein, P. (2000). Using the generalized Schur form to solve a multivariate linear rational expectations model. \textit{Journal of Economic Dynamics and Control}, 24(10), 1405--1423.
+			\item Leeper, E. M. (1991). Equilibria under `active' and `passive' monetary and fiscal policies. \textit{Journal of Monetary Economics}, 27(1), 129--147.
+			\item Sims, C. A. (2002). Solving linear rational expectations models. \textit{Computational Economics}, 20(1--2), 1--20.
+		\end{itemize}
+	\end{latin}
+	
+\end{document}

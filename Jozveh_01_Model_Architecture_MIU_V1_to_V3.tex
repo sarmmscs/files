@@ -1,0 +1,1054 @@
+% !TEX program = xelatex
+% ==============================================================================
+% مجموعه جزوه‌های تسلط بر پژوهش و آمادگی دفاع — جزوه ۱ از ۶ (نسخه اصلاح‌شده)
+% عنوان: معماری مدل پایه، پول در مطلوبیت (MIU) و تکامل ساختاری از V1 تا V3
+% کامپایلر مورد نیاز: XeLaTeX (دو بار متوالی برای تکمیل فهرست مطالب و ارجاعات)
+% ==============================================================================
+
+\documentclass[12pt,a4paper]{article}
+
+% --- تنظیمات حاشیه و صفحه (عرض متن دقیقاً 16.8cm) ---
+\usepackage[top=2.4cm, bottom=2.3cm, left=2.1cm, right=2.1cm, headheight=18pt]{geometry}
+
+% --- بسته‌های ریاضی، گرافیک، رنگ و جدول ---
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[table,dvipsnames,svgnames]{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, shadows, backgrounds, fit, calc}
+\usepackage[most]{tcolorbox}
+
+% --- پالت رنگی اختصاصی آکادمیک ---
+\definecolor{NavyPrimary}{HTML}{16324F}   % سرمه‌ای عمیق (عناوین و ساختار اصلی)
+\definecolor{NavySoft}{HTML}{EFF4F8}      % سرمه‌ای بسیار روشن (پس‌زمینه کادرهای فنی)
+\definecolor{TealAccent}{HTML}{156B63}    % سبز زمردی تیره (شهود اقتصادی)
+\definecolor{TealSoft}{HTML}{ECF7F6}      % سبز روشن (پس‌زمینه شهود)
+\definecolor{AmberWarm}{HTML}{B45309}     % کهربایی گرم (هشدار و شاخه‌های ردشده)
+\definecolor{AmberSoft}{HTML}{FEF7EC}     % کهربایی روشن
+\definecolor{BurgundyDef}{HTML}{7F1D1D}   % زرشکی رسمی (پرسش و پاسخ داور)
+\definecolor{BurgundySoft}{HTML}{FDF2F2}  % زرشکی بسیار روشن
+\definecolor{SlateMuted}{HTML}{475569}    % خاکستری متین (سربرگ و زیرنویس)
+\definecolor{RowStripe}{HTML}{F7FAFC}     % رنگ سطرهای یک‌درمیان جدول
+
+% --- هایپرلینک‌ها ---
+\usepackage[colorlinks=true,
+linkcolor=NavyPrimary,
+citecolor=TealAccent,
+urlcolor=NavyPrimary,
+bookmarksnumbered=true]{hyperref}
+
+% --- بارگذاری xepersian (حتماً آخرین بسته) ---
+\usepackage{xepersian}
+\settextfont[Scale=1.05]{IRNazanin}
+\setlatintextfont[Scale=0.90]{Times New Roman}
+\setdigitfont{IRNazanin}
+
+% --- فاصله خطوط و پاراگراف‌ها ---
+\onehalfspacing
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+
+% --- طراحی تیترهای بخش‌ها و زیربخش‌ها ---
+\titleformat{\section}
+{\Large\bfseries\color{NavyPrimary}}
+{\colorbox{NavyPrimary}{\textcolor{white}{\;\thesection\;}}}
+{0.6em}
+{}
+[\vspace{-4pt}\textcolor{NavyPrimary!40}{\titlerule[1.2pt]}]
+
+\titleformat{\subsection}
+{\large\bfseries\color{TealAccent}}
+{\thesubsection}
+{0.5em}
+{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{NavyPrimary}}
+{\thesubsubsection}
+{0.4em}
+{}
+
+% --- سربرگ و پاورقی حرفه‌ای ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.8pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyPrimary!60}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{SlateMuted!40}\leaders\hrule height \footrulewidth\hfill}}
+\fancyhead[R]{\small\color{SlateMuted}\textbf{جزوه ۱ از ۶:} معماری مدل پایه، \lr{MIU} و تکامل \lr{V1} تا \lr{V3}}
+\fancyhead[L]{\small\color{NavyPrimary}\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\color{SlateMuted} صفحه \textbf{\thepage}}
+\fancyfoot[L]{\footnotesize\color{SlateMuted}\lr{When Inflation Never Left — Study Guide}}
+\fancyfoot[R]{\footnotesize\color{SlateMuted}مجموعه تسلط بر پژوهش و آمادگی دفاع}
+
+% --- تعریف جعبه‌های رنگی کاملاً ضدبیرون‌زدگی (نوار عنوان تمام‌عرض + شکست خودکار) ---
+\tcbset{
+	commonbox/.style={
+		enhanced,
+		breakable,
+		width=\textwidth,
+		arc=3pt,
+		boxrule=0.7pt,
+		rightrule=4.2pt,
+		titlerule=0pt,
+		top=7pt, bottom=7pt, left=10pt, right=10pt,
+		toptitle=4.5pt, bottomtitle=4.5pt, lefttitle=10pt, righttitle=10pt,
+		before skip=10pt, after skip=10pt,
+		fonttitle=\bfseries\normalsize,
+		coltitle=white
+	}
+}
+
+\newtcolorbox{intuitionbox}[1][شهود اقتصادی به زبان ساده]{
+	commonbox,
+	colback=TealSoft,
+	colframe=TealAccent,
+	colbacktitle=TealAccent,
+	title={#1}
+}
+
+\newtcolorbox{mechbox}[1][سازوکار ساختاری و معادله کلیدی]{
+	commonbox,
+	colback=NavySoft,
+	colframe=NavyPrimary,
+	colbacktitle=NavyPrimary,
+	title={#1}
+}
+
+\newtcolorbox{warnbox}[1][هشدار روش‌شناختی و خطای رایج]{
+	commonbox,
+	colback=AmberSoft,
+	colframe=AmberWarm,
+	colbacktitle=AmberWarm,
+	title={#1}
+}
+
+\newtcolorbox{defensebox}[1][پرسش احتمالی داور و پاسخ استاندارد دفاع]{
+	commonbox,
+	colback=BurgundySoft,
+	colframe=BurgundyDef,
+	colbacktitle=BurgundyDef,
+	segmentation style={draw=BurgundyDef!55, dashed, line width=0.7pt},
+	title={#1}
+}
+
+\newtcolorbox{checkpointbox}[1][جمع‌بندی طلایی این بخش]{
+	enhanced, breakable,
+	width=\textwidth,
+	colback=RowStripe,
+	colframe=NavyPrimary!55,
+	colbacktitle=NavyPrimary!15,
+	coltitle=NavyPrimary,
+	boxrule=0.7pt,
+	rightrule=3.5pt,
+	arc=3pt,
+	top=6pt, bottom=6pt, left=10pt, right=10pt,
+	toptitle=4pt, bottomtitle=4pt, lefttitle=10pt, righttitle=10pt,
+	before skip=8pt, after skip=10pt,
+	fonttitle=\bfseries\small,
+	title={#1}
+}
+
+% --- شکل‌ها: فایل‌ها را در پوشه figures کنار همین فایل بگذارید ---
+\newtcolorbox{figreadbox}[1][چگونه این شکل را بخوانیم]{
+	commonbox,
+	colback=white,
+	colframe=NavyPrimary!75,
+	colbacktitle=NavyPrimary!75,
+	title={#1}
+}
+\newcommand{\jfig}[2]{%
+	\begin{figure}[H]
+		\centering
+		\IfFileExists{figures/#1.pdf}%
+		{\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/#1.pdf}}%
+		{\fbox{\parbox[c][3.5cm][c]{0.9\textwidth}{\centering محل شکل:\\ \lr{\texttt{\detokenize{figures/#1.pdf}}}}}}
+		\caption{#2}
+		\label{fig:#1}
+	\end{figure}%
+}
+
+% --- دستور کمکی برای نمایش برجسته نام متغیرها ---
+\newcommand{\var}[1]{\textcolor{NavyPrimary}{\lr{\texttt{#1}}}}
+
+% ==============================================================================
+\begin{document}
+	% ==============================================================================
+	
+	% ==============================================================================
+	% صفحه جلد اختصاصی
+	% ==============================================================================
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\begin{tikzpicture}[remember picture, overlay]
+			\fill[NavyPrimary] (current page.north east) rectangle ([xshift=-1.4cm]current page.south east);
+			\fill[TealAccent] ([xshift=-1.4cm]current page.north east) rectangle ([xshift=-1.65cm]current page.south east);
+			\fill[NavySoft] ([xshift=-1.65cm]current page.north east) rectangle ([yshift=-4.3cm]current page.north west);
+		\end{tikzpicture}
+		
+		\vspace*{0.6cm}
+		\begin{flushright}
+			{\small\bfseries\color{TealAccent} مجموعه جزوه‌های تخصصی تسلط بر پژوهش و آمادگی دفاع (۶ جلد)}\\[0.3cm]
+			\colorbox{NavyPrimary}{\textcolor{white}{\bfseries\normalsize\quad جزوه اول از شش جزوه \quad}}\\[1.3cm]
+			
+			{\Huge\bfseries\color{NavyPrimary} معماری مدل پایه، پول در تابع مطلوبیت (\lr{MIU})}\\[0.35cm]
+			{\Huge\bfseries\color{NavyPrimary} و سیر تکاملی ساختار از \lr{V1} تا \lr{V3}}\\[0.8cm]
+			
+			{\large\color{SlateMuted} راهنمای مفهومی، ساختاری و مستند به ادبیات روز اقتصاد کلان برای پروژه:}\\[0.25cm]
+			{\large\bfseries\color{TealAccent}\lr{When Inflation Never Left: Looking Through Cost-Push Shocks under Monetary-Base Rules}}
+		\end{flushright}
+		
+		\vspace{1.0cm}
+		
+		\begin{tcolorbox}[
+			enhanced,
+			width=\textwidth,
+			colback=white,
+			colframe=NavyPrimary!70,
+			boxrule=0.9pt,
+			rightrule=5pt,
+			arc=4pt,
+			top=10pt, bottom=10pt, left=14pt, right=14pt
+			]
+			\textbf{\color{NavyPrimary}اهداف یادگیری و تسلط پس از مطالعه این جزوه:}
+			\begin{enumerate}[leftmargin=*, itemsep=4pt]
+				\item تسلط بر فلسفه الگوهای تعادل عمومی پویای تصادفی (\lr{DSGE})، \textbf{نقد لوکاس (\lr{1976})} و دلیل ناتوانی الگوهای شکل تقلیل‌یافته در ارزیابی تغییر رژیم‌های سیاستی.
+				\item درک عمیق چرایی انتخاب چارچوب \textbf{پول در تابع مطلوبیت (\lr{MIU})}، تفاوت آن با اقتصادهای بدون پول دارای قاعده تیلور، و نقش نهادی \textbf{ضریب فزاینده پولی} ($m_t = h_t + v_t$) در ایران.
+				\item شناخت دقیق جراحی ساختاری انجام‌شده روی مدل اولیه (\lr{V1}) تا رسیدن به مدل پایه نهایی (\lr{V3}): نقش \textbf{عادت مصرفی}، \textbf{همراهی پولی}، \textbf{خطای اندازه‌گیری سطح} و \textbf{شاخص‌بندی ناقص}.
+				\item تسلط کامل بر \textbf{چرایی رد شدن} انشعاب‌های اضافی ($\phi_m$، آزادسازی شوک فناوری $z_t$ و انتخاب نشدن مشخصه فصلی \lr{B1} به‌عنوان پایه).
+				\item آشنایی خط‌به‌خط با \textbf{نقشه کامل ۲۹ معادله مدل پایه}، شناسنامه ۴ متغیر مشاهده‌پذیر ایران و پاسخ استاندارد به ۶ پرسش چالشی داور.
+			\end{enumerate}
+		\end{tcolorbox}
+		
+		\vfill
+		
+		\begin{center}
+			\resizebox{\textwidth}{!}{%
+				\renewcommand{\arraystretch}{1.25}
+				\begin{tabular}{>{\bfseries\color{NavyPrimary}}r l >{\bfseries\color{NavyPrimary}}r l}
+					\toprule
+					مدل پایه نهایی: & \lr{Baseline Incomplete-Info (V3)} & تعداد معادلات: & ۲۹ معادله (هسته ۷ معادله‌ای \lr{QZ}) \\
+					پارامترهای برآوردی: & ۲۰ پارامتر (۱٬۲۵۰٬۰۰۰ نمونه \lr{MCMC}) & بازه داده ایران: & \lr{1370:Q2--1404:Q3} (۱۳۸ فصل) \\
+					منابع محوری این جزوه: & \multicolumn{3}{l}{\lr{Lucas (1976), Sidrauski (1967), Walsh (2010), Fuhrer (2000), Smets \& Wouters (2007),}} \\
+					& \multicolumn{3}{l}{\lr{Benchimol \& Four\c{c}ans (2012), Pfeifer (2013), Ascari \& Sbordone (2014), Bu\v{s}s \& Traficante (2025)}} \\
+					\bottomrule
+				\end{tabular}%
+			}
+		\end{center}
+	\end{titlepage}
+	
+	% ==============================================================================
+	% صفحه ۲: فهرست مطالب
+	% ==============================================================================
+	\newpage
+	\setcounter{page}{2}
+	\tableofcontents
+	\vspace{1cm}
+	
+	\begin{checkpointbox}[چگونه این جزوه را بخوانیم؟]
+		این جزوه به‌گونه‌ای طراحی شده است که بدون نیاز به باز کردن کدهای متلب یا ده‌ها مقاله انگلیسی، در یک مطالعه متمرکز ۲ تا ۳ ساعته کل \textbf{استخوان‌بندی نظری و معماری مدل پایه} را در ذهن شما تثبیت کند. اگر هنگام مطالعه به فرمولی برخوردید، ابتدا \textbf{جعبه شهود سبز} قبل یا بعد از آن را بخوانید و در پایان حتماً بخش \textbf{پرسش‌های داور (جعبه‌های زرشکی)} را یک بار با صدای بلند برای خودتان تمرین کنید. جزئیات ریاضی عمیق‌تر منحنی فیلیپس تعمیم‌یافته (\lr{GNKPC}) در \textbf{جزوه ۲} و جزئیات فیلتر کالمن و برآورد بیزی در \textbf{جزوه‌های ۳ و ۴} باز خواهند شد.
+	\end{checkpointbox}
+	
+	\clearpage
+	
+	% ==============================================================================
+	\section{چرا \texorpdfstring{\lr{DSGE}}{DSGE}؟ از نقد لوکاس تا مسیر رشد متوازن در اقتصاد ایران}
+	\label{sec:why_dsge}
+	% ==============================================================================
+	
+	نقطه شروع هر پژوهش در اقتصاد کلان مدرن پاسخ به یک پرسش بنیادین است: \emph{چرا برای بررسی سیاست پولی در ایران به‌سراغ یک الگوی نسبتاً پیچیده تعادل عمومی پویای تصادفی (\lr{DSGE}) رفتیم و به یک رگرسیون ساده یا الگوی خودرگرسیون برداری (\lr{VAR}) بسنده نکردیم؟} پاسخ به این پرسش مستقیماً به یکی از مشهورترین مقالات تاریخ اقتصاد کلان یعنی \textbf{نقد لوکاس (\lr{Lucas, 1976})} بازمی‌گردد.
+	
+	\subsection{نقد لوکاس و تفاوت پارامترهای عمیق با شکل تقلیل‌یافته}
+	
+	تا پیش از دهه ۱۹۷۰، اقتصاددانان برای ارزیابی سیاست‌های پولی و مالی از معادلات آماری برآوردشده روی داده‌های گذشته (الگوهای شکل تقلیل‌یافته یا \lr{Reduced-Form}) استفاده می‌کردند. فرض ضمنی آن‌ها این بود که اگر در گذشته رابطه مشخصی میان رشد پول، تورم و تولید وجود داشته است، می‌توان همان ضرایب را ثابت گرفت و شبیه‌سازی کرد که «اگر بانک مرکزی سیاست خود را عوض کند چه می‌شود؟».
+	
+	\lr{Lucas (1976)} نشان داد که این فرض در اساس غلط است. کارگزاران اقتصادی (خانوارها و بنگاه‌ها) موجودات مکانیکی نیستند که واکنش ثابتی داشته باشند؛ آن‌ها \textbf{آینده‌نگر} هستند و با توجه به قاعده رفتاری بانک مرکزی، انتظارات و تصمیمات قیمت‌گذاری خود را شکل می‌دهند. هنگامی که بانک مرکزی قاعده سیاستی خود را تغییر می‌دهد — برای مثال، در مقاله ما وقتی بانک مرکزی به‌جای واکنش فعال و سخت‌گیرانه، سیاست \textbf{نگاه‌گذرا (\lr{Look-Through Policy})} را اعلام می‌کند و بخشی یا تمام قاعده رشد پایه پولی را برای چند فصل تعلیق می‌کند (سه تعریف آن در بخش \ref{sec:miu_multiplier} آمده است) — ضرایب روابط آماریِ شکل تقلیل‌یافته نیز هم‌زمان تغییر می‌کنند.
+	
+	\begin{intuitionbox}[مثال ملموس برای جلسه دفاع: چرا \lr{VAR} برای سیاست نگاه‌گذرا ناتوان است؟]
+		فرض کنید با یک الگوی \lr{VAR} روی داده‌های سال‌های ۱۳۷۰ تا ۱۴۰۴ رابطه تاریخی میان رشد پایه پولی و تورم را برآورد کرده‌اید. این \lr{VAR} به‌خوبی می‌تواند بگوید در گذشته به‌طور متوسط چه اتفاقی افتاده و حتی برای پیش‌بینی کوتاه‌مدت ابزار خوبی است. اما حالا از شما می‌پرسند: \textbf{«اگر در بهار ۱۳۹۷، بانک مرکزی به‌جای قاعده قبلی، یک سیاست جدید اجرا می‌کرد و رشد پایه پولی را تا ۸ فصل با شرط خروج زودهنگام روی روند ثابت نگه می‌داشت، تورم و تولید چه می‌شدند؟»}
+		
+		الگوی \lr{VAR} هیچ درکی از اینکه انتظارات بنگاه‌های قیمت‌گذار تحت این قاعده جدید چگونه تغییر می‌کند ندارد؛ زیرا ضرایب \lr{VAR} ترکیبی درهم‌تنیده از سلیقه مردم، چسبندگی قیمت‌ها و همان قاعده سیاستی گذشته هستند. در مقابل، در یک الگوی \lr{DSGE} ما \textbf{پارامترهای عمیق (\lr{Deep Parameters})} — یعنی ترجیحات خانوار ($\beta, \sigma, h, \nu$)، فناوری و چسبندگی قیمت بنگاه‌ها ($\xi_p, \iota_p, \chi_p$) — را به‌طور مجزا از قاعده بانک مرکزی ($\rho_\mu, \phi_\pi, \phi_y$) برآورد می‌کنیم. به همین دلیل وقتی قاعده بانک مرکزی را در شبیه‌سازی سیاستی عوض می‌کنیم، انتظارات عقلایی بنگاه‌ها و خانوارها به‌طور خودکار خود را با قاعده جدید وفق می‌دهند.
+	\end{intuitionbox}
+	
+	\subsection{مسئله منحصربه‌فرد ایران: وقتی تورم هرگز نرفت}
+	
+	بخش عمده ادبیات نوین سیاست نگاه‌گذرا پس از سال ۲۰۲۱ — به‌ویژه مقاله مرجع نزدیک به کار ما یعنی \lr{Bu\v{s}s \& Traficante (2025)} با عنوان \emph{«بازگشت تورم»} (\lr{The Return of Inflation}) و نیز \lr{Beaudry, Carter \& Lahiri (2023)} — برای اقتصادهای پیشرفته (آمریکا و منطقه یورو) نوشته شده است. در آن اقتصادها، سه فرض نهادی کلیدی حاکم است:
+	\begin{enumerate}[leftmargin=*, itemsep=2pt]
+		\item \textbf{تورم روندی پایین ($\approx 2\%$ سالانه):} پس از دو دهه ثبات قیمتی، تورم ناگهان «برگشته» است و لنگر انتظارات بلندمدت در نزدیکی ۲ درصد قرار دارد.
+		\item \textbf{ابزار نرخ بهره سیاستی (قاعده تیلور):} بانک مرکزی نرخ بهره کوتاه‌مدت بین‌بانکی را تنظیم می‌کند و حجم پول نقشی منفعل و حاشیه‌ای دارد.
+		\item \textbf{استقلال نسبی بانک مرکزی از کسری بودجه:} شوک‌های عرضه به‌طور خودکار به خلق پایه پولی از مسیر همراهی مالی یا شبه‌مالی منجر نمی‌شوند.
+	\end{enumerate}
+	
+	در اقتصاد ایران، \textbf{هر سه فرض یادشده نقض می‌شود}. طی ۳۴ سال نمونه پژوهش ما (\lr{1370:Q2--1404:Q3}؛ معادل \lr{1991--2025})، میانگین تورم سالانه $24/25\%$ بوده است؛ یعنی تورم مهمان تازه‌برگشته نیست، بلکه همواره در پس‌زمینه اقتصاد حضور داشته است (\lr{When Inflation Never Left}). ابزار عملیاتی اصلی بانک مرکزی به‌جای نرخ بهره سیاستی، مدیریت کل‌های پولی و \textbf{رشد پایه پولی} بوده و هم‌زمان فشارهای مالی و شبه‌مالی می‌توانند به \textbf{همراهی پولی} در زمان شوک‌های تورمی منجر شوند (در مدل به‌صورت تقلیل‌یافته). هدف معماری مدل ما دقیقاً ترجمه همین سه ویژگی نهادی ایران به زبان استاندارد \lr{DSGE} است.
+	
+	\subsection{مسیر رشد متوازن (\texorpdfstring{\lr{BGP}}{BGP}) و پیوند مستقیم با میانگین داده‌های ایران}
+	
+	یک خطای رایج در برخی مطالعات \lr{DSGE} داخلی آن است که متغیرها را با فیلتر هودریک–پرسکات (\lr{HP Filter}) روندزدایی می‌کنند و مدل را حول نرخ رشد صفر و تورم صفر خطی‌سازی می‌نمایند. مطابق راهنمای استاندارد \lr{Pfeifer (2013)}، فیلتر \lr{HP} دوطرفه است و اطلاعات آینده را وارد گذشته می‌کند و هم‌زمان پیوند نظری میان نرخ رشد بلندمدت، تورم روندی و وضعیت پایدار مدل را قطع می‌کند.
+	
+	در پژوهش ما، تمامی معادلات حول یک \textbf{مسیر رشد متوازن (\lr{Balanced-Growth Path, BGP})} با نرخ رشد حقیقی ثابت $g_Y > 1$ و تورم روندی مثبت ثابت $\bar{\Pi} > 1$ خطی‌سازی شده‌اند. در این مسیر، متغیرهای حقیقی (تولید، مصرف، دستمزد حقیقی و مانده حقیقی پول) با نرخ ثابت $g_Y$ رشد می‌کنند و ساعات کار $N_t$ پایا است. اگر متغیرهای حقیقی روندزدایی‌شده را با $\widetilde{X}_t \equiv X_t / g_Y^t$ تعریف کنیم، معادله اویلر خانوار در وضعیت پایدار دقیقاً پیوند زیر را برقرار می‌کند:
+	
+	\begin{mechbox}[اتصال مستقیم میانگین داده‌های ایران به وضعیت پایدار مدل]
+		میانگین لگاریتمی تفریق‌شده از داده‌های فصلی ایران مستقیماً وارد پارامترهای مسیر رشد متوازن می‌شوند:
+		\begin{itemize}[leftmargin=*, itemsep=2pt]
+			\item میانگین فصلی لگاریتم تورم: $0/054307$ (معادل \textbf{$24/25\%$ سالانه}) $\;\Longrightarrow\;$ $\bar{\Pi} = \exp(0/054307) = 1/0558085$.
+			\item میانگین فصلی لگاریتم رشد تولید حقیقی: $0/008448$ (معادل \textbf{$3/44\%$ سالانه}) $\;\Longrightarrow\;$ $g_Y = \exp(0/008448) = 1/0084833$.
+		\end{itemize}
+		با عامل تنزیل $\beta = 0/99$ و عکس کشش جانشینی بین‌دوره‌ای $\sigma = 1/50$، مقادیر وضعیت پایدار عبارت‌اند از:
+		\[
+		\bar{R} = \frac{\bar{\Pi}\, g_Y^{\sigma}}{\beta} = 1/0801, \quad
+		\bar{i} = \bar{R} - 1 = 0/0801, \quad
+		\tilde{\beta} \equiv \beta\, g_Y^{1-\sigma} = 0/9858 < 1, \quad
+		h_c \equiv \frac{h}{g_Y}.
+		\]
+		\textbf{معنای اقتصادی:} عدد $\bar{i} = 0/0801$ یعنی نرخ بازده اسمی فصلی در وضعیت پایدار حدود $8\%$ در فصل (معادل بیش از $36\%$ سالانه) است که با بازده اسمی بلندمدت در اقتصاد با تورم ۲۴ درصدی و رشد ۳٫۴ درصدی سازگار است (این عدد از معادلات مدل نتیجه می‌شود و نرخ سود مشاهده‌شده بانکی نیست). همچنین $\tilde{\beta} = 0/9858$ عامل تنزیل مؤثر پس از تعدیل برای رشد اقتصادی است.
+	\end{mechbox}
+	
+	% ==============================================================================
+	\section{چرا «پول در تابع مطلوبیت (\texorpdfstring{\lr{MIU}}{MIU})» و «ضریب فزاینده پولی»؟}
+	\label{sec:miu_multiplier}
+	% ==============================================================================
+	
+	در بخش اعظم ادبیات کینزی جدید متعارف (مانند \lr{Gal\'{i}, 2008} و \lr{Smets \& Wouters, 2007})، مدل‌ها در «حد بدون پول» (\lr{Cashless Limit}) نوشته می‌شوند؛ یعنی بانک مرکزی نرخ بهره اسمی را با قاعده تیلور تعیین می‌کند و حتی اگر معادله تقاضای پول هم در مدل باشد، تنها پس از تعیین تورم و تولید می‌گوید چه مقدار پول برای تسویه بازار لازم است (نقش کاملاً منفعل). اما در اقتصاد ایران این فرض با واقعیت نهادی سازگار نیست.
+	
+	\subsection{مبانی نظری پول در مطلوبیت: از سیدروسکی تا والش و بنچیمول}
+	
+	برای آنکه \textbf{پایه پولی} به‌عنوان ابزار اصلی سیاست پولی وارد مدل شود و تغییر آن بتواند نرخ بهره اسمی را به‌صورت درون‌زا حرکت دهد و به بخش حقیقی منتقل شود، باید تقاضای مشخص و خردبنیاد برای پول وجود داشته باشد. قدیمی‌ترین و استانداردترین روش در اقتصاد پولی، رهیافت \textbf{پول در تابع مطلوبیت (\lr{Money-in-the-Utility, MIU})} است که نخستین بار توسط \lr{Sidrauski (1967)} معرفی شد و در کتاب مرجع \lr{Walsh (2010)} به‌عنوان ستون اصلی مدل‌سازی پولی تشریح شده است.
+	
+	ایده شهودی \lr{Sidrauski (1967)} ساده اما عمیق است: خانوارها پول را به‌خاطر خود کاغذ اسکناس یا رقم حساب بانکی نگه نمی‌دارند، بلکه نگهداری \textbf{مانده حقیقی پول ($M_t / P_t$)} جریانِ پیوسته‌ای از «خدمات نقدشوندگی و تسهیل مبادلات» ایجاد می‌کند و در زمان و هزینه جست‌وجوی معاملات صرفه‌جویی می‌نماید. ازاین‌رو مانده حقیقی پول مانند مصرف کالاها وارد تابع مطلوبیت لحظه‌ای خانوار می‌شود:
+	\begin{equation}
+		U_t = D_t \left[
+		\frac{(C_t - h \bar{C}_{t-1})^{1-\sigma}}{1-\sigma}
+		- \chi_n \frac{N_t^{1+\eta}}{1+\eta}
+		+ \chi_m \frac{(M_t/P_t)^{1-\nu}}{1-\nu}
+		\right],
+		\label{eq:utility_j1}
+	\end{equation}
+	که در آن $C_t$ مصرف، $\bar{C}_{t-1}$ مصرف کل دوره قبل (عادت مصرفی خارجی)، $N_t$ ساعات کار، $M_t/P_t$ مانده حقیقی پول معاملاتی (\lr{M1})، $D_t$ شوک ترجیحات بین‌دوره‌ای (تقاضا) و $\nu > 0$ پارامتر انحنای مطلوبیت پول حقیقی (عکس کشش بهره‌ای تقاضای پول) است.
+	
+	\begin{warnbox}[تفاوت دقیق تابع مطلوبیت ما با \lr{Benchimol \& Four\c{c}ans (2012)}]
+		اگر داور درباره تفاوت مدل \lr{MIU} شما با مقالات \lr{Benchimol \& Four\c{c}ans (2012)} پرسید، این تمایز دقیق را بدانید:
+		\begin{itemize}[leftmargin=*, itemsep=2pt]
+			\item در \lr{Benchimol \& Four\c{c}ans (2012)} تابع مطلوبیت نسبت به مصرف و پول \textbf{تفکیک‌ناپذیر (\lr{Non-separable CES})} است تا پول مستقیماً وارد معادله اویلر و منحنی فیلیپس شود (چون سیاست پولی آن‌ها قاعده نرخ بهره تیلور است و اگر تفکیک‌پذیر می‌بود، پول عملاً بی‌اثر می‌شد).
+			\item در مدل ما تابع مطلوبیت \textbf{جمع‌پذیر و تفکیک‌پذیر (\lr{Additively Separable})} است، اما \textbf{پول به‌هیچ‌وجه خنثی یا حاشیه‌ای نیست}! چرا؟ زیرا ابزار سیاست‌گذار به‌جای نرخ بهره، \textbf{قاعده رشد پایه پولی} است. بنابراین نرخ بهره اسمی $\widetilde{i}_t^R$ دیگر برون‌زا نیست، بلکه باید به‌صورت درون‌زا از تسویه بازار پول تعیین شود تا سپس وارد معادله اویلر شود. به بیان دقیق‌تر، در نظام کنترل پایه پولی، حتی با مطلوبیت تفکیک‌پذیر نیز کانال انتقال پولی کاملاً فعال است و هم‌زمان از شلوغی و عدم‌شناسایی پارامترهای تفکیک‌ناپذیری جلوگیری می‌شود.
+		\end{itemize}
+	\end{warnbox}
+	
+	\subsection{کانال طلایی انتقال پولی: چرا تثبیت پایه پولی مثل تثبیت نرخ بهره نیست؟}
+	
+	با مشتق‌گیری بهینه از تابع مطلوبیت \eqref{eq:utility_j1} نسبت به مصرف و مانده حقیقی پول و خطی‌سازی حول مسیر رشد متوازن، وزن مقیاس $\chi_m$ به‌طور کامل حذف می‌شود و معادله تقاضای پول به دست می‌آید:
+	\begin{equation}
+		m_t = \frac{\sigma}{\nu(1-h_c)}\left(c_t - h_c c_{t-1}\right) - \frac{1}{\nu \bar{i}}\,\widetilde{i}_t^R.
+		\label{eq:md_j1}
+	\end{equation}
+	به ضریب دوم یعنی $-\frac{1}{\nu \bar{i}}$ دقت کنید! اینجاست که حتی قبل از ورود منحنی فیلیپس عسکری، \textbf{تورم روندی بالا ($\bar{\Pi}$)} مستقیماً وارد بخش پولی می‌شود: هرچه تورم روندی بالاتر باشد، نرخ بهره اسمی وضعیت پایدار ($\bar{i}$) بزرگ‌تر و در نتیجه حساسیت تقاضای پول به تغییرات نرخ بهره ($\frac{1}{\nu \bar{i}}$) کوچک‌تر می‌شود (یا به‌طور معکوس، برای تعدیل یک انحراف مشخص در مانده حقیقی پول $m_t$، نرخ بهره اسمی درون‌زا $\widetilde{i}_t^R$ باید با شدت بیشتری حرکت کند!).
+	
+\begin{intuitionbox}[تثبیت رشد پایه پولی دقیقاً چه می‌کند و چه نمی‌کند]
+	اگر ابزار نرخ بهره باشد و تعلیق یعنی ثابت‌ماندن نرخ اسمی، بالا رفتن تورم انتظاری نرخ حقیقی را پایین می‌آورد. اما با تثبیت رشد پایه پولی ($\mu_t = 0$) داریم:
+	\[
+	h_t = h_{t-1} - \pi_t ,
+	\]
+	یعنی تورم مانده حقیقی پول را کم می‌کند و طبق معادله \eqref{eq:md_j1} نرخ بازده اسمی درون‌زا بالا می‌رود.
+
+	\textbf{اما مراقب باشید:} این افزایش در مدل برآوردشده \textbf{کوچک} است. برای شوک پایدار با اطلاعات کامل، بازده حقیقی ۶ تا ۸ فصل منفی می‌ماند (بیشتر از رژیم فعال). پس نگویید «فریز پایه پولی ترمز خودکاری است که از قاعده فعال هم سخت‌گیرتر است».
+\end{intuitionbox}
+
+\begin{mechbox}[سه تعریف نگاه‌گذرا و نتیجه اصلی (هر سه هم‌وزن گزارش می‌شوند)]
+	$R$ نسبت زیان نگاه‌گذرا به زیان قاعده فعال در همان اقتصاد است؛ $R<1$ یعنی نگاه‌گذرا زیان کمتری دارد. زیان: $\pi^2 + 0/25\,y^2$، افق ۶۰ فصل، پنجره ۸ فصل با خروج وابسته به داده.
+
+	\begin{center}
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{lccc}
+			\toprule
+			طرح تعلیق & شوک پایدار & شوک گذرا & شوک مشترک \\
+			\midrule
+			\multicolumn{4}{c}{\textbf{اقتصاد بدون همراهی پولی}} \\
+			تعلیق کامل (= تعلیق قاعده) & $0/897$ & $0/858$ & $0/834$ \\
+			تعلیق واکنش به تورم & $0/885$ & $0/808$ & $0/849$ \\
+			\midrule
+			\multicolumn{4}{c}{\textbf{اقتصاد با همراهی پولی}} \\
+			تعلیق کامل (قاعده و همراهی) & $1/061$ & $1/083$ & $1/088$ \\
+			تعلیق قاعده (همراهی باقی می‌ماند) & $0/989$ & $1/006$ & $1/021$ \\
+			تعلیق واکنش به تورم & $0/934$ & $1/010$ & $0/983$ \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	\textbf{تفاوت سه طرح در معادله رشد پایه:}
+	\begin{itemize}[leftmargin=*, itemsep=1pt]
+		\item تعلیق کامل: $\mu_t = 0$
+		\item تعلیق قاعده: $\mu_t = mpol_t$ (فقط همراهی باقی می‌ماند)
+		\item تعلیق واکنش به تورم: فقط جمله $\phi_\pi \pi_t$ حذف می‌شود
+	\end{itemize}
+	\textbf{جمله دفاعی:} نتیجه به این بستگی دارد که \emph{چه چیزی} تعلیق شود. تعلیق قاعده در اقتصاد بدون همراهی زیان را کم می‌کند؛ تعلیق هم‌زمان قاعده و همراهی آن را زیاد می‌کند.
+\end{mechbox}
+	
+	\subsection{چرا ضریب فزاینده پولی (\texorpdfstring{$m_t = h_t + v_t$}{m = h + v}) ضروری بود؟}
+	
+	یکی از نقاط قوت نهادی مدل ما که هم در بخش نظری و هم در برازش داده‌ها اثر تعیین‌کننده داشت، تفکیک صریح میان \textbf{پایه پولی ($H_t$)} و \textbf{پول معاملاتی ($M_t$, یعنی \lr{M1})} است.
+	
+	اگر در یک مدل ساده، پایه پولی را مستقیماً به‌جای پول در تابع مطلوبیت خانوار بگذاریم، دچار یک خطای مفهومی–نهادی می‌شویم: بخش مهمی از پایه پولی شامل ذخایر قانونی و اضافی بانک‌ها نزد بانک مرکزی است که اصلاً در جیب خانوار نیست و خدمات معاملاتی ایجاد نمی‌کند. آنچه خانوار برای خرید و فروش نگه می‌دارد پول معاملاتی ($M_t$) است؛ در حالی که ابزار تحت کنترل (نسبی) بانک مرکزی، پایه پولی ($H_t$) است. پیوند این دو از طریق هویت ضریب فزاینده پولی برقرار می‌شود:
+	\[
+	M_t = V_t \cdot H_t \quad \xrightarrow{\text{تقسیم بر } P_t \text{ و لگاریتم‌گیری}} \quad
+	\underbrace{m_t}_{\text{پول حقیقی \lr{M1}}} = \underbrace{h_t}_{\text{پایه پولی حقیقی}} + \underbrace{v_t}_{\text{ضریب فزاینده پولی}},
+	\]
+	که در آن $v_t = \rho_v v_{t-1} + \sigma_v \varepsilon_t^v$ یک فرآیند خودرگرسیون مرتبه اول برون‌زا است و تغییرات رفتار خلق پول شبکه بانکی، نسبت اسکناس به سپرده و سپرده‌گیری را نمایندگی می‌کند.
+	
+	\textbf{شاهد تجربی قدرتمند از برآورد مدل ما:} در داده‌های ایران، پارامتر پایداری ضریب فزاینده بسیار بالا ($\rho_v \approx 0/97$) و انحراف معیار آن قابل توجه ($\sigma_v \approx 0/039$) برآورد شد. در جدول تجزیه واریانس خطای پیش‌بینی (\lr{FEVD}) مدل پایه، \textbf{شوک ضریب فزاینده پولی به‌تنهایی $68/1\%$ از نوسانات یک‌فصله و $58/4\%$ از نوسانات بلندمدت رشد پول حقیقی (\lr{obs\_dm}) را توضیح می‌دهد}. این یعنی اگر ضریب فزاینده را وارد مدل نمی‌کردیم، مدل مجبور می‌شد تمام نوسانات بانکی و \lr{M1} را به گردن شوک پایه پولی یا شوک تقاضا بیندازد و همبستگی میان متغیرهای پولی و حقیقی احتمالاً آسیب می‌دید (این حالت را جداگانه برآورد نکرده‌ایم).
+
+\jfig{12_sources_of_fluctuations}{سهم شوک‌ها در واریانس خطای پیش‌بینی چهار متغیر مشاهده‌پذیر (درصد)}
+
+\begin{figreadbox}
+	\textbf{ساختار شکل:} چهار جدول رنگی برای افق‌های ۱، ۴، ۸ فصل و بلندمدت. ستون‌ها متغیرها (\lr{Inflation, Base growth, GDP growth, Real M1 growth}) و سطرها شوک‌ها هستند. هر \textbf{ستون} جمعاً ۱۰۰ است؛ آبی پررنگ‌تر یعنی سهم بیشتر و خانه خالی یعنی کمتر از نیم درصد. شکل را ستون به ستون بخوانید.
+
+	\textbf{چه می‌بینیم:}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item \textbf{تورم:} فشار هزینه از $97\%$ (یک فصل) به $90\%$ (بلندمدت) می‌رسد و سهم دستمزد و سیاست کم‌کم به حدود $4$ تا $5\%$ بالا می‌رود.
+		\item \textbf{رشد پایه پولی:} خطای اندازه‌گیری $77$ تا $80\%$، شوک سیاست $16$ تا $18\%$ و فشار هزینه (از مسیر همراهی) فقط $3$ تا $5\%$.
+		\item \textbf{رشد تولید:} خطای اندازه‌گیری $46$ تا $57\%$، تقاضا $29$ تا $41\%$، سیاست حدود $6$ تا $7\%$.
+		\item \textbf{رشد پول حقیقی:} ضریب فزاینده $68\%$ تا $58\%$، فشار هزینه $22$ تا $23\%$ (تورم مانده حقیقی را می‌فرساید)، سیاست $7$ تا $10\%$.
+	\end{itemize}
+
+	\textbf{معنای اقتصادی:} متغیرهای پولی و تولید در داده فصلی ایران نویز فرکانس‌بالای زیادی دارند و مدل آن را از سیگنال جدا می‌کند. تورم خطای اندازه‌گیری ندارد و شوک تقاضا کوچک برآورد شده، پس تقریباً همه نوسان آن به فشار هزینه می‌رسد.
+
+	\textbf{تله دفاع:} نگویید «$90\%$ تورم ایران طرف عرضه است». این تجزیه‌ای مشروط به ساختار همین مدل است و سهم فشار هزینه، همراهی پولیِ القاشده را هم در خود دارد. فناوری صفر است چون $\sigma_z$ کوچک کالیبره شده، نه اینکه داده آن را رد کرده باشد.
+\end{figreadbox}
+	
+	\subsection{نقشه بصری معماری و کانال‌های انتقال مدل پایه (\texorpdfstring{\lr{V3}}{V3})}
+	
+	نمودار زیر، تصویر یکپارچه تمام بلوک‌های مدل پایه نهایی ما و مسیر انتقال یک شوک فشار هزینه به کل اقتصاد را نمایش می‌دهد:
+	
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{0.96\textwidth}{!}{%
+			\begin{tikzpicture}[
+				node distance=1.1cm and 1.2cm,
+				block/.style={
+					rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+					line width=1.1pt, align=center, minimum height=1.35cm,
+					text width=3.9cm, font=\small, drop shadow={opacity=0.12}
+				},
+				shockbox/.style={
+					rectangle, rounded corners=3pt, draw=AmberWarm, fill=AmberSoft,
+					line width=1pt, align=center, minimum height=1.0cm,
+					text width=3.5cm, font=\footnotesize\bfseries
+				},
+				arrow/.style={-{Stealth[length=2.8mm, width=2mm]}, line width=1pt, draw=NavyPrimary},
+				dasharrow/.style={-{Stealth[length=2.6mm, width=1.8mm]}, line width=0.95pt, dashed, draw=BurgundyDef}
+				]
+				
+				\node[shockbox] (truea) {شوک واقعی فشار هزینه\\$a_t = a_t^P + a_t^T$ (مشاهده‌ناپذیر)};
+				\node[block=TealAccent, left=1.6cm of truea, text width=4.8cm] (kalman)
+				{\textbf{فیلتر کالمن حالت پایدار}\\تفکیک سیگنال به جزء پایدار و گذرا\\$\hat{a}_{t|t}^P,\;\hat{a}_{t|t}^T$ با بهره $L_{11}=0/094$};
+				
+				\node[block=NavyPrimary, below=1.35cm of kalman, text width=5.1cm] (gnkpc)
+				{\textbf{بنگاه‌ها و \lr{GNKPC} عسکری}\\شاخص‌بندی ناقص ($\chi_p=0/44$) حول $\bar{\Pi}=24/25\%$\\متغیرهای کمکی $\tilde{\psi}_t$ و پراکندگی قیمت $s_{p,t}$};
+				
+				\node[block=NavyPrimary, right=1.4cm of gnkpc, text width=4.6cm] (hh)
+				{\textbf{خانوارها (\lr{MIU} + عادت مصرفی)}\\معادله اویلر با عادت $h=0/58$\\دستمزد چسبنده ($\pi_t^w$) و تقاضای پول $m_t$};
+				
+				\node[block=BurgundyDef, below=1.45cm of gnkpc, text width=5.1cm] (cb)
+				{\textbf{بانک مرکزی: قاعده پایه پولی ($\mu_t$)}\\واکنش ضدتورمی ($\phi_\pi=1/02,\;\phi_y=0/10$)\\همراهی پولی تقلیل‌یافته ($\psi_{am}=0/64$)};
+				
+				\node[block=TealAccent, right=1.4cm of cb, text width=4.6cm] (banks)
+				{\textbf{تراز حقیقی و شبکه بانکی}\\فرسایش پایه پولی: $h_t = h_{t-1}+\mu_t-\pi_t$\\ضریب فزاینده: $m_t = h_t + v_t$};
+				
+				\draw[arrow] (truea) -- node[above, font=\scriptsize] {مشاهده $a_t$} (kalman);
+				\draw[arrow] (kalman) -- node[right, font=\scriptsize] {$\hat{a}_{t|t}$} (gnkpc);
+				\draw[dasharrow] (kalman.east) to[out=-25, in=25, looseness=0.75]
+				node[left, font=\scriptsize\color{BurgundyDef}, xshift=-2pt] {غافلگیری $\tilde{e}_t \to +\psi_{am}\tilde{e}_t$} (cb.north east);
+				\draw[arrow] (gnkpc) -- node[above, font=\scriptsize] {$\pi_t$} (hh);
+				\draw[arrow] (hh.south west) -- node[above, font=\scriptsize, sloped] {$mc_t, y_t$} (gnkpc.south east);
+				\draw[arrow] (gnkpc.south) -- node[right, font=\scriptsize] {$\pi_t$} (cb.north);
+				\draw[arrow] (cb.east) -- node[above, font=\scriptsize] {$\mu_t$} (banks.west);
+				\draw[arrow] (banks.north) -- node[right, font=\scriptsize] {$m_t \Rightarrow \widetilde{i}_t^R$ درون‌زا} (hh.south);
+				
+			\end{tikzpicture}%
+		}
+		\caption{معماری یکپارچه مدل پایه نهایی (\lr{Baseline Incomplete-Information Model, V3}) و کانال‌های انتقال شوک}
+		\label{fig:arch_j1}
+	\end{figure}
+	
+	% ==============================================================================
+	\section{سیر تکاملی مدل از \texorpdfstring{\lr{V1}}{V1} تا \texorpdfstring{\lr{V3}}{V3}: جراحی ساختاری و شاخه‌های ردشده}
+	\label{sec:evolution}
+	% ==============================================================================
+	
+	یکی از ارزشمندترین ویژگی‌های پژوهش شما این است که مدل نهایی از هوا نیامده، بلکه حاصل یک \textbf{فرآیند علمی گام‌به‌گام، آزمون‌پذیر و صادقانه} بوده است. در این بخش دقیقاً می‌بینید هر تغییر چه زخمی از مدل قبلی را درمان کرد و چرا در برخی مسیرهای دیگر آگاهانه «توقف (\lr{No-Go})» اعلام کردیم.
+	
+	\begin{figure}[htbp]
+		\centering
+		\resizebox{0.98\textwidth}{!}{%
+			\begin{tikzpicture}[
+				node distance=0.85cm and 0.9cm,
+				stage/.style={
+					rectangle, rounded corners=4pt, draw=#1, fill=#1!10,
+					line width=1.1pt, align=center, text width=4.1cm, minimum height=1.25cm,
+					font=\footnotesize, drop shadow={opacity=0.10}
+				},
+				rej/.style={
+					rectangle, rounded corners=3pt, draw=AmberWarm, fill=AmberSoft,
+					line width=0.9pt, dashed, align=center, text width=3.9cm, minimum height=1.05cm,
+					font=\scriptsize
+				},
+				arr/.style={-{Stealth[length=2.6mm]}, line width=1pt, draw=NavyPrimary},
+				rarr/.style={-{Stealth[length=2.4mm]}, line width=0.9pt, dashed, draw=AmberWarm}
+				]
+				
+				\node[stage=SlateMuted] (v1) {\textbf{نسخه اول (\lr{V1} — بنچمارک)}\\۱۴ پارامتر | ۲۴ معادله\\\lr{MDD = 936.92} | \lr{PPC = 6/18}};
+				
+				\node[stage=NavyPrimary, below=0.95cm of v1] (v2) {\textbf{نسخه دوم (\lr{V2} — شاخص‌بندی کامل)}\\۱۹ پارامتر | ۲۷ معادله\\\lr{MDD = 992.64} ($\Delta = +55/72$) | \lr{PPC = 12/18}};
+				
+				\node[rej, left=1.5cm of v2] (v3abc) {\textbf{شاخه‌های ردشده (\lr{V3a/b/c})}\\افزودن $\phi_m$ و آزادسازی شوک $z_t$\\\lr{$\Delta\text{MDD} = -0/69,\; -0/24,\; -0/93$}\\(اجرای قبلی) \textbf{توقف (\lr{No-Go})}};
+				
+				\node[stage=TealAccent, below=1.05cm of v2, line width=1.6pt] (v3) {\textbf{مدل پایه نهایی (\lr{V3 — GNKPC})}\\۲۰ پارامتر | ۲۹ معادله\\\lr{MDD = 993.54} | \lr{PPC = 12/18} | \lr{Mean $|Z|$ = 1.48}};
+				
+				\node[rej, left=1.5cm of v3] (b1) {\textbf{مشخصه استحکام فصلی (\lr{B1})}\\۲۲ پارامتر (+ $\sigma_{me,\pi},\,\rho_{4,me}$)\\\lr{MDD = 999.32} ($\Delta = +5/79$)\\پایه نشد: افت \lr{ACF1($\pi$)} به $0/355$};
+				
+				\node[stage=BurgundyDef, right=1.5cm of v3, text width=3.9cm] (v3f) {\textbf{همتای اطلاعات کامل (\lr{FullInfo})}\\برآورد مستقل روی همان داده\\\lr{MDD = 990.87}\\\lr{BF = 14.4} به نفع \lr{V3}};
+				
+				\draw[arr] (v1) -- node[right, font=\scriptsize\color{NavyPrimary}] {+ عادت $h$، همراهی $\psi_{am}$، خطای سطح} (v2);
+				\draw[rarr] (v2) -- node[above, font=\scriptsize\color{AmberWarm}] {آزمون گام ۱} (v3abc);
+				\draw[arr] (v2) -- node[right, font=\scriptsize\color{TealAccent}] {+ \lr{GNKPC} عسکری ($\chi_p$ آزاد)} (v3);
+				\draw[rarr] (v3) -- node[above, font=\scriptsize\color{AmberWarm}] {آزمون فصلی} (b1);
+				\draw[arr, <->] (v3) -- node[above, font=\scriptsize\color{BurgundyDef}] {آزمون بیزی} (v3f);
+				
+			\end{tikzpicture}%
+		}
+		\caption{نقشه درختی تکامل مدل‌های پژوهش از بنچمارک اولیه (\lr{V1}) تا مدل پایه نهایی (\lr{V3}) و شاخه‌های استحکام}
+		\label{fig:evo_j1}
+	\end{figure}
+	
+	\subsection{گام اول تکامل: جهش بزرگ از \texorpdfstring{\lr{V1}}{V1} به \texorpdfstring{\lr{V2}}{V2} ($\Delta\text{\lr{MDD}} = +55/72$)}
+	
+	مدل اولیه (\lr{V1} یا \lr{Parsimonious MIU Benchmark}) با ۱۴ پارامتر برآوردی و ۲۴ معادله، یک الگوی تمیز و ابتدایی بود اما در آزمون پیش‌بینی پسین (\lr{PPC}) دچار یک شکست ساختاری آشکار شد: \textbf{فقط ۶ گشتاور از ۱۸ گشتاور واقعی داده‌های ایران} در بازه ۹۰ درصد شبیه‌سازی آن قرار می‌گرفتند و میانگین قدرمطلق نمره \lr{Z} برابر با $3/58$ (بسیار بزرگ) بود. عارضه‌یابی دقیق نشان داد مدل \lr{V1} چهار مشکل مشخص دارد:
+	\begin{enumerate}[leftmargin=*, itemsep=2pt]
+		\item نوسان تولید (\lr{SD(dy)}) و پول حقیقی (\lr{SD(dm)}) را بیش‌ازحد برآورد می‌کرد ($Z=-4/54$ و $Z=-7/47$).
+		\item همبستگی تورم و رشد پایه پولی (\lr{Corr(pi, mu)}) را منفی ($-0/11$) تولید می‌کرد، در حالی که در ایران مثبت ($+0/18$) است!
+		\item خودهمبستگی وقفه اول رشد پایه پولی (\lr{ACF1(mu)}) را مثبت ($+0/10$) درمی‌آورد، در حالی که در داده‌های ایران منفی ($-0/24$) است!
+		\item هم‌حرکتی متغیرهای پولی و تولید (\lr{Corr(mu, dy)} و \lr{Corr(mu, dm)}) را به‌شدت اغراق‌آمیز نشان می‌داد ($Z=-6/67$ و $Z=-8/80$).
+	\end{enumerate}
+	
+	برای درمان علمی این چهار بیماری — بدون دستکاری داده‌ها — سه سازوکار استاندارد از ادبیات \lr{DSGE} به مدل اضافه شد:
+	
+	\subsubsection{۱. عادت مصرفی خارجی ($h$ — \texorpdfstring{\lr{Fuhrer, 2000; Smets \& Wouters, 2007}}{Fuhrer, 2000; Smets \& Wouters, 2007})}
+	در مدل \lr{V1} بدون عادت مصرفی ($h=0$)، خانوارها هرگاه شوک نرخ بهره یا تقاضا وارد می‌شد، مصرف و تولید را بلافاصله با یک جهش تیز تعدیل می‌کردند. با افزودن عادت مصرفی خارجی $C_t - h\bar{C}_{t-1}$، مطلوبیت فعلی خانوار به سطح مصرف کل دوره قبل گره می‌خورد. نتیجه آن است که مصرف و تولید پاسخ نرم‌تر و \textbf{قوسی‌شکل (\lr{Hump-Shaped})} به شوک‌ها می‌دهند. در برآورد نهایی \lr{V3}، پارامتر عادت مصرفی برابر $h = 0/5836$ در مد (بازه ۹۰٪ \lr{HPD}: $[0/372,\, 0/735]$) به دست آمد که کاملاً منطبق با محدوده متعارف ادبیات ($0/5$ تا $0/7$) است و نوسان بیش‌ازحد تولید را مهار کرد.
+	
+	\subsubsection{۲. همراهی پولی تقلیل‌یافته ($\psi_{am}$)}
+	چرا در \lr{V1} همبستگی تورم و پایه پولی منفی شده بود؟ چون قاعده پولی صرفاً ضدتورمی بود ($-\phi_\pi \pi_t$)؛ یعنی هر بار شوک هزینه تورم را بالا می‌برد، بانک مرکزی در مدل بلافاصله رشد پایه پولی را کم می‌کرد! اما در اقتصاد ایران، به‌دلیل کسری بودجه، فشارهای مالی و شبه‌مالی یا نیاز بنگاه‌ها به سرمایه در گردش در زمان جهش هزینه، بخش قابل توجهی از شوک‌های تورمی با \textbf{انبساط هم‌زمان پایه پولی} همراه می‌شوند. با افزودن جمله $+\psi_{am}\tilde{e}_t$ به قاعده رشد پایه پولی، داده‌های ایران به‌قوت آن را مثبت و معنادار برآورد کردند ($\psi_{am} = 0/6408$ در مد؛ میانگین پسین $0/705$؛ بازه ۹۰٪ \lr{HPD}: $[0/345,\, 1/069]$). در مدل نهایی همبستگی تورم و پایه پولی به واقعیت ایران نزدیک است ($+0/19$ در برابر $+0/18$)، در حالی که \lr{V1} همراه با خطای اندازه‌گیری ولی بدون همراهی هنوز علامت غلط می‌دهد ($-0/05$). این سازوکار و همان‌طور که در جزوه ۶ خواهیم دید، کلید کشف محوری مقاله شد.
+	
+	\subsubsection{۳. خطاهای اندازه‌گیری روی «سطح» متغیرها ($\Delta me_t^y, \Delta me_t^m, \Delta me_t^h$ — \texorpdfstring{\lr{Pfeifer, 2013}}{Pfeifer, 2013})}
+	این یکی از ظریف‌ترین تصمیمات اقتصادسنجی کل پروژه است. بسیاری از پژوهشگران اگر بخواهند خطای اندازه‌گیری اضافه کنند، یک نویز سفید ساده ($+me_t$) به نرخ رشد اضافه می‌کنند. اما \textbf{خطای اندازه‌گیری آماری در حساب‌های ملی و آمارهای پولی، در سطح متغیر (مثلاً سطح \lr{GDP} یا سطح پایه پولی) رخ می‌دهد}. وقتی از لگاریتم یک سریِ دارای خطای سطح تفاضل می‌گیرید تا نرخ رشد بسازید، خطای اندازه‌گیری به‌شکل \textbf{تفاضل مرتبه اول ($\Delta me_t = me_t - me_{t-1}$)} وارد معادله مشاهده می‌شود:
+	\[
+	\mathrm{obs\_mu}_t = \mu_t + \left(me_t^h - me_{t-1}^h\right).
+	\]
+	از نظر آمار سری‌های زمانی، تفاضل یک نویز سفید یک فرآیند میانگین متحرک \lr{MA(1)} با \textbf{خودهمبستگی وقفه اول منفی ($-0/5$)} تولید می‌کند! همین یک سازوکار تمیز باعث شد:
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item خودهمبستگی منفی رشد پایه پولی در ایران (\lr{ACF1(obs\_mu)} = $-0/242$) به‌دقت توسط مدل بازتولید شود ($-0/201$)؛
+		\item مدل دیگر مجبور نباشد نویزهای گزارش‌دهی فصلی و تعدیل‌های حسابداری پایان فصل را به شوک‌های ساختاری نسبت دهد، در نتیجه همبستگی‌های مصنوعی \lr{mu--dy} و \lr{mu--dm} اصلاح شدند؛
+		\item و نکته بسیار مهم: \textbf{برای تورم هیچ خطای اندازه‌گیری نگذاشتیم ($\sigma_{me,\pi} = 0$)} تا تمام نوسانات متغیر هدف اصلی مقاله توسط سازوکارهای اقتصادی مدل توضیح داده شود.
+	\end{itemize}
+	
+	\textbf{نتیجه جمعی گام اول:} افزودن این ۵ پارامتر در \lr{V2}، لگاریتم چگالی حاشیه‌ای داده‌ها (\lr{Laplace MDD}) را به اندازه خیره‌کننده \textbf{$+55/72$ واحد لگاریتمی} جهش داد (از $936/92$ به $992/64$) و امتیاز آزمون \lr{PPC} را دو برابر کرد (از \textbf{۶/۱۸ به ۱۲/۱۸} و کاهش میانگین $|Z|$ از $3/58$ به $1/52$).
+
+\begin{warnbox}[سهم هر سازوکار را جدا بدانید (نکته‌ای که داور حتماً می‌پرسد)]
+	از جهش حدود ۵۷ واحدی، حدود \textbf{۴۰ واحد} فقط از خطای اندازه‌گیری است:
+	\begin{center}
+		\renewcommand{\arraystretch}{1.2}
+		\begin{tabular}{lcc}
+			\toprule
+			مشخصه & \lr{Laplace MDD} & افزایش \\
+			\midrule
+			\lr{V1} & $936/92$ & --- \\
+			\lr{V1} + خطای اندازه‌گیری (\lr{ME}) & $977/30$ & $+40/4$ نسبت به \lr{V1} \\
+			\lr{V1+ME} + همراهی پولی & $990/46$ & $+13/2$ نسبت به \lr{V1+ME} \\
+			\lr{V1+ME} + عادت مصرفی & $985/28$ & $+8/0$ نسبت به \lr{V1+ME} \\
+			\lr{V1+ME} + $\chi_p$ آزاد & $979/43$ & $+2/1$ نسبت به \lr{V1+ME} \\
+			\bottomrule
+		\end{tabular}
+	\end{center}
+	سه سطر آخر هر کدام جداگانه روی \lr{V1+ME} اضافه شده‌اند و نباید با هم جمع زده شوند.
+\end{warnbox}
+	
+	\subsection{گام دوم تکامل: ارتقا از \texorpdfstring{\lr{V2}}{V2} به مدل پایه نهایی \texorpdfstring{\lr{V3}}{V3} (\texorpdfstring{\lr{GNKPC}}{GNKPC} عسکری)}
+	
+	در مدل \lr{V2}، اگرچه تورم روندی ۲۴٫۲۵ درصدی در بخش پولی حضور داشت، اما در بخش قیمت‌گذاری بنگاه‌ها فرض کرده بودیم بنگاه‌هایی که فرصت بهینه‌سازی قیمت ندارند، قیمت خود را \textbf{۱۰۰ درصد} به ترکیبی از تورم گذشته و تورم روندی شاخص‌بندی می‌کنند ($\chi_p = 1$). پیامد این فرض غیرواقعی آن بود که تورم روندی ۲۴ درصدی هیچ اثری روی شیب منحنی فیلیپس و پراکندگی قیمت‌ها نمی‌گذاشت و در نتیجه مدل مجبور می‌شد چسبندگی قیمت کالو را به‌طور مصنوعی بسیار بالا ($\xi_p = 0/817$، معادل ۵٫۵ فصل ثابت ماندن قیمت!) برآورد کند.
+	
+	با پیاده‌سازی \textbf{منحنی فیلیپس نیوکنزیان تعمیم‌یافته (\lr{GNKPC})} از \lr{Ascari \& Sbordone (2014)} و آزاد گذاشتن درجه شاخص‌بندی به تورم روندی ($\chi_p \in [0,1]$)، دو معادله جدید (متغیر کمکی ارزش حال درآمدها $\tilde{\psi}_t$ و پراکندگی قیمت مرتبه اول $s_{p,t}$) اضافه شد و مدل به \textbf{۲۹ معادله و ۲۰ پارامتر} رسید. پیامدهای این گام (که جزئیات ریاضی آن موضوع \textbf{جزوه ۲} است):
+	\begin{enumerate}[leftmargin=*, itemsep=2pt]
+		\item \textbf{معیار بیزی تقریباً بی‌تفاوت است:} \lr{Laplace MDD} از $992/64$ به $993/54$ می‌رسد ($+0/90$؛ شاهد بسیار ضعیف). فاکتور بیز $14/4$ مربوط به مقایسه دیگری است: اطلاعات ناقص در برابر اطلاعات کامل.
+		\item \textbf{ساختار قیمت‌گذاری:} $\chi_p$ در مد $0/44$ (میانگین $0/47$) اما بازه آن بسیار پهن است ($[0/16,\,0/79]$)؛ پس \textbf{نگویید داده شاخص‌بندی ناقص را تأیید کرده است}. $\xi_p$ از $0/817$ به $0/718$ می‌رسد (ماندگاری قیمت حدود $3/5$ فصل).
+		\item \textbf{برازش و پیش‌بینی:} تعداد گشتاورهای پوشش‌داده‌شده همان ۱۲ است و میانگین $|Z|$ کمی کم می‌شود ($1/52$ به $1/48$). در پیش‌بینی خارج از نمونه، تورم یک‌فصله مدل پایه با \lr{VAR(1)} تفاوت معنادار ندارد ($p=0/52$) و در چهارفصله بهتر است ($p=0/018$).
+		\item \textbf{ابزار سیاست:} در تورم روندی برآوردی، برای شوک گذرا تعلیق زیر قاعده تیلور با $\phi_\pi=1/5$ زیان را زیاد می‌کند ($R=1/10$) ولی زیر قاعده پایه پولی کم می‌کند ($R=0/86$). این \textbf{برتری کلی} قاعده پایه پولی نیست: با $\phi_\pi=2$ نسبت قاعده تیلور $0/67$ است.
+	\end{enumerate}
+	
+	\subsection{چرا شاخه‌های \texorpdfstring{\lr{V3a/b/c}}{V3a/b/c} و \texorpdfstring{\lr{B1}}{B1} را به‌عنوان مدل پایه انتخاب نکردیم؟}
+	
+	(اعداد آزمون‌های ۱ و ۲ از اجرای قبلی روی \lr{V2} است و در خروجی‌های نهایی مقاله نیست؛ پیش از نقل در دفاع دوباره تأییدشان کنید.) در مسیر تحقیق، سه ایده اضافی دیگر را نیز به‌طور جدی آزمودیم اما به‌دلیل \textbf{انضباط علمی بیزی و اقتصادی} آن‌ها را کنار گذاشتیم یا به پیوست استحکام منتقل کردیم:
+	
+	\begin{itemize}[leftmargin=*, itemsep=4pt]
+		\item \textbf{آزمون ۱ — وارد کردن رشد پول در قاعده پولی ($\phi_m$, مدل \lr{V3a\_PhiM}):} افزودن واکنش به رشد پول یا انحراف پول باعث شد لگاریتم درست‌نمایی کالمن عملاً تغییر نکند ($1026/94$ در برابر $1026/96$)، اما به‌خاطر «تیغ اوکام بیزی» (جریمه پیچیدگی پارامتر اضافی)، \lr{Laplace MDD} به اندازه \textbf{$-0/6929$ واحد افت کرد} و برآورد $\phi_m = 0/388$ با انحراف معیار بزرگ ($0/516$) کاملاً بی‌معنا بود.
+		\item \textbf{آزمون ۲ — آزادسازی شوک فناوری ($\sigma_z, \rho_z$, مدل‌های \lr{V3b\_FreeTech} و \lr{V3c\_Both}):} وقتی انحراف معیار و پایداری شوک فناوری را از مقدار کالیبره‌شده ($\sigma_z=0/003, \rho_z=0/80$) آزاد کردیم، نه‌تنها هیچ بهبودی در پوشش \lr{PPC} و نتایج سیاستی رخ نداد، بلکه \lr{MDD} در حالت \lr{V3b} به میزان \textbf{$-0/2358$} و در حالت ترکیبی \lr{V3c} به میزان \textbf{$-0/9265$} کاهش یافت. دلیلش روشن است: در یک مدل بدون سرمایه و ساعات کار مشاهده‌پذیر، داده‌ها اطلاعات کافی برای شناسایی مستقل شوک فناوری در کنار شوک تقاضا و خطای اندازه‌گیری تولید ندارند.
+		\item \textbf{آزمون ۳ — مشخصه خطای اندازه‌گیری فصلی \lr{AR(4)} (مدل \lr{B1} با ۲۲ پارامتر و ۳۰ معادله):} برای عارضه‌یابی فصل‌مندی باقی‌مانده در داده‌های ایران، مدلی برآورد کردیم که در آن هر ۴ متغیر (از جمله تورم) خطای اندازه‌گیری با وقفه فصلی مشترک $\rho_{4,me}$ دارند. اگرچه \lr{Laplace MDD} با جهش $+5/79$ به \textbf{$999/32$} رسید و میانگین $|Z|$ به $1/23$ کاهش یافت، اما \textbf{به دو دلیل علمی آن را مدل پایه نکردیم}: (الف) ورود خطای اندازه‌گیری روی تورم ($\sigma_{me,\pi} = 0/0194$) باعث افت شدید خودهمبستگی وقفه اول تورم شبیه‌سازی‌شده از $0/419$ به $0/355$ و خروج آن از بازه ۹۰٪ شد (مقدار واقعی ایران $0/523$ است)؛ (ب) در یک مقاله با محوریت تورم، نسبت دادن بخش مهمی از نوسان تورم به خطای اندازه‌گیری از نظر اقتصادی ضعیف است. بنابراین \lr{B1} را صرفاً در بخش استحکام گزارش کردیم. نتایج سیاستی تقریباً همان است، جز یک حکم: تعلیق واکنش به تورم با همراهی برای شوک گذرا از $1/01$ به $0/91$ می‌رود؛ پس آن را «نزدیک یک» گزارش کنید.
+	\end{itemize}
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{مقایسه جامع تمامی نسخه‌های برآوردشده در طول پژوهش (از بنچمارک \lr{V1} تا مدل پایه \lr{V3} و استحکام \lr{B1})}
+		\label{tab:models_comp_j1}
+		\resizebox{\textwidth}{!}{%
+			\renewcommand{\arraystretch}{1.24}
+			\footnotesize
+			\setlength{\tabcolsep}{5pt}
+			\begin{tabular}{lcccccc}
+				\toprule
+				\rowcolor{NavyPrimary}
+				\textcolor{white}{\textbf{نام مدل}} & \textcolor{white}{\textbf{پارامتر / معادله}} & \textcolor{white}{\textbf{\lr{Laplace MDD}}} & \textcolor{white}{\textbf{$\Delta\text{\lr{MDD}}$}} & \textcolor{white}{\textbf{\lr{PPC (90\%)}}} & \textcolor{white}{\textbf{میانگین $|Z|$}} & \textcolor{white}{\textbf{تصمیم نهایی}} \\
+				\midrule
+				\lr{V1} (بنچمارک ساده \lr{MIU}) & ۱۴ / ۲۴ & $936/92$ & $-56/62$ & ۶ / ۱۸ & $3/58$ & مبنای اولیه \\
+				\rowcolor{RowStripe}
+				\lr{V1+ME} & ۱۷ / ۲۷ & $977/30$ & $-16/24$ & ۶ / ۱۸ & $2/23$ & مقایسه منصفانه \\
+				\lr{V2} (شاخص‌بندی کامل $\chi_p=1$) & ۱۹ / ۲۷ & $992/64$ & $-0/90$ & ۱۲ / ۱۸ & $1/52$ & مدل میانی \\
+				\midrule
+				\rowcolor{TealSoft}
+				\textbf{\lr{V3} (مدل پایه نهایی)} & \textbf{۲۰ / ۲۹} & \textbf{$993/54$} & \textbf{مبنا} & \textbf{۱۲ / ۱۸} & \textbf{$1/48$} & \textbf{مدل اصلی} \\
+				\lr{V3 FullInfo} & ۲۰ / --- & $990/87$ & $-2/67$ & ۹ / ۱۸ & $1/65$ & مقایسه (\lr{BF=14.4}) \\
+				\rowcolor{RowStripe}
+				بدون همراهی پولی & ۱۹ / --- & $988/68$ & $-4/85$ & ۱۱ / ۱۸ & $1/56$ & اقتصاد بدون همراهی \\
+				بدون عادت مصرفی & ۱۹ / --- & $990/76$ & $-2/78$ & ۹ / ۱۸ & $1/70$ & استحکام \\
+				\rowcolor{RowStripe}
+				\lr{B1} (فصلی \lr{AR(4)}) & ۲۲ / ۳۰ & $999/32$ & $+5/79$ & ۱۱ / ۱۸ & $1/23$ & فقط استحکام \\
+				\bottomrule
+			\end{tabular}%
+		}
+		
+		\vspace{3pt}
+		{\scriptsize\color{SlateMuted} \textit{یادداشت:} $\Delta$ نسبت به مدل پایه است. \lr{PPC} و میانگین $|Z|$ همه ردیف‌ها در مد پسین با ۵۰۰ نمونه و بذر مشترک محاسبه شده است.}
+	\end{table}
+
+\jfig{30_model_comparison}{داده کدام اجزا را می‌خواهد؟ اختلاف لگاریتم چگالی حاشیه‌ای با مدل پایه}
+
+\begin{figreadbox}
+	\textbf{ساختار شکل:} هر میله افقی یک مشخصه است و طول آن $\ln p(Y|M) - \ln p(Y|\text{\lr{base}})$. صفر یعنی مدل پایه؛ راست صفر یعنی داده آن مشخصه را ترجیح می‌دهد و چپ یعنی رد می‌کند. رنگ: سیاه مدل پایه، سبز بیش از $+5$، قرمز کمتر از $-5$، خاکستری بین این دو.
+
+	\textbf{قاعده خواندن (\lr{Kass--Raftery})}، بر حسب قدرمطلق اختلاف: زیر ۱ ناچیز؛ ۱ تا ۳ مثبت؛ ۳ تا ۵ قوی؛ بیش از ۵ بسیار قوی.
+
+	\textbf{چه می‌بینیم و معنای آن:}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item حذف خطای اندازه‌گیری ($-59/1$)، \lr{V1} ($-56/6$) و محدود کردن خطای پایه پولی ($-35/4$): داده فصلی ایران نویز دارد و مدلی که آن را نپذیرد به‌شدت رد می‌شود.
+		\item حذف همراهی ($-4/9$ با اطلاعات ناقص و $-5/8$ با اطلاعات کامل): شاهد قوی تا بسیار قوی که پایه پولی به فشار هزینه واکنش مثبت داشته است.
+		\item حذف عادت ($-2/8$) و اطلاعات کامل ($-2/7$): شاهد مثبت ولی متوسط. $e^{2/67}\approx 14/4$ همان فاکتور بیز است.
+		\item تغییر $\chi_p$ (صفر، نیم یا یک) و $\beta=0/97$ (همه بین $-0/9$ و $-0/1$): داده تقریباً بی‌تفاوت است.
+		\item مشخصه فصلی ($+5/8$): تنها مشخصه‌ای که داده بر مدل پایه ترجیح می‌دهد.
+	\end{itemize}
+
+	\textbf{تله دفاع:} خاکستری بودن به معنی «هم‌ارز» نیست؛ آستانه رنگ شکل ($\pm 5$) سخت‌گیرانه‌تر از جدول \lr{Kass--Raftery} است. ردیف \lr{V1+ME} در این شکل نیست (در جدول بالا آمده است).
+\end{figreadbox}
+
+\jfig{31_estimates_across_models}{آیا برآوردهای کلیدی میان مشخصه‌ها جابه‌جا می‌شوند؟}
+
+\begin{figreadbox}
+	\textbf{ساختار شکل:} سطرها مشخصه‌ها و ستون‌ها $\chi_p$، $\xi_p$، $\iota_p$، $h$، $\rho_\mu$، $\phi_\pi$، $\psi_{am}$ و انحراف معیار خطای اندازه‌گیری \textbf{پایه پولی} هستند. عدد داخل خانه برآورد مد است؛ رنگ، تغییر درصدی نسبت به مدل پایه (قرمز بالاتر، آبی پایین‌تر، اشباع در $\pm 60\%$)؛ خط تیره یعنی صفر یا غایب. ستون به ستون بخوانید: ستون کم‌رنگ یعنی پارامتر پایدار.
+
+	\textbf{چه می‌بینیم:}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item $\xi_p$ نسبتاً پایدار است ($0/64$ تا $0/83$).
+		\item $\chi_p$ با تغییر جزئی مشخصه از $0/22$ تا $0/51$ جابه‌جا می‌شود (جز مواردی که ثابت شده): شناسایی ضعیف.
+		\item بدون خطای اندازه‌گیری، $h$ از $0/58$ به $0/16$ و $\rho_\mu$ از $0/75$ به $0/11$ سقوط می‌کند.
+		\item $\phi_\pi$ و $\psi_{am}$ با هم حرکت می‌کنند (بدون عادت: $1/40$ و $0/85$).
+		\item بدون همراهی، $\phi_\pi$ تقریباً نصف می‌شود ($0/47$).
+	\end{itemize}
+
+	\textbf{معنای اقتصادی:} اگر نویز داده جدا نشود، مدل آن را «قاعده پولی بدون هموارسازی» می‌خواند. وقتی همراهی حذف می‌شود، هم‌حرکتی مثبت تورم و پایه پولی، قاعده را کم‌واکنش‌تر نشان می‌دهد. هم‌حرکتی $\phi_\pi$ و $\psi_{am}$ همان هم‌خطی است که در آزمون شناسایی دیده می‌شود (کسینوس $0/95$)؛ واکنش ضدتورمی و همراهی را باید با هم تفسیر کرد.
+\end{figreadbox}
+	
+	% ==============================================================================
+	\clearpage
+	\section{نقشه کامل ۲۹ معادله مدل پایه نهایی (\texorpdfstring{\lr{V3}}{V3})}
+	\label{sec:29_equations}
+	% ==============================================================================
+	
+	برای آنکه در جلسه دفاع هیچ‌گاه درباره «مدل دقیقاً چند معادله دارد و هر معادله چه کار می‌کند؟» دچار تردید نشوید، تمام ۲۹ معادله (و ۲۹ متغیر درون‌زا) فایل داینر مدل پایه نهایی را در شش بلوک منطقی در جدول بلند \ref{tab:29eqs} آورده‌ایم. در این چینش، هر معادله روی یک خط مستقل و عریض نمایش داده شده است تا تمام نمادها کاملاً شفاف و خوانا باشند.
+	
+	\begin{checkpointbox}[چطور ۲۹ معادله در حل‌گر متلب به ۷ معادله تبدیل می‌شوند؟]
+		در فایل \lr{Dynare} برای برآورد بیزی و اتصال به داده‌ها، تمام ۲۹ معادله (شامل اتحادهای تعریفی مثل $y_t=c_t$، فرآیندهای شوک‌های برون‌زا، خطاهای اندازه‌گیری و معادلات مشاهده) به‌صورت صریح نوشته می‌شوند. اما در حل‌گر سیاستی متلب (روش تجزیه شُر تعمیم‌یافته \lr{QZ} با بازگشت رو به عقب برای شبیه‌سازی رژیم فعال و طرح‌های تعلیق)، تمام اتحادهای جبری و شوک‌ها جایگذاری می‌شوند و تنها \textbf{۷ متغیر درون‌زای هسته‌ای} باقی می‌مانند:
+		\[
+		\mathbf{x}_t = \big[\; y_t,\; \pi_t,\; w_t,\; h_t,\; \mu_t,\; \tilde{\psi}_t,\; s_{p,t} \;\big]'
+		\]
+		به همین دلیل است که در کد متلب ماتریس‌های \lr{A, B, C, D} ابعاد $7 \times 7$ دارند و شرط پایداری و یکتایی بلانشار–کان (\lr{Blanchard--Kahn / QZ}) بررسی می‌کند که دقیقاً \textbf{۷ ریشه پایدار} درون دایره واحد وجود داشته باشد.
+	\end{checkpointbox}
+	
+	% --- دستور کمکی اختصاصی برای نمایش تمیز هر سطر معادله بدون بیرون‌زدگی ---
+	\newcommand{\eqrow}[3]{%
+		\textbf{\color{NavyPrimary}#1} &
+		\textbf{\color{NavyPrimary}#2:} #3 \\
+	}
+	\newcommand{\eqrowmath}[4]{%
+		\textbf{\color{NavyPrimary}#1} &
+		\textbf{\color{NavyPrimary}#2} \quad {\small\color{SlateMuted}(#3)} \par\vspace{3pt}
+		\hfill $\displaystyle #4$ \hfill\null \\
+	}
+	
+	{\small
+		\renewcommand{\arraystretch}{1.25}
+		\setlength{\tabcolsep}{5pt}
+		\begin{longtable}{>{\centering\arraybackslash}p{0.9cm} p{14.8cm}}
+			\caption{نقشه کامل ۲۹ معادله ساختاری، پولی، اطلاعاتی و مشاهده‌ای مدل پایه نهایی (\lr{V3})}
+			\label{tab:29eqs} \\
+			\toprule
+			\rowcolor{NavyPrimary}
+			\textcolor{white}{\textbf{شماره}} & \textcolor{white}{\textbf{نام معادله، توضیح شهودی و شکل خطی‌شده در مدل}} \\
+			\midrule
+			\endfirsthead
+			
+			\multicolumn{2}{r}{\footnotesize\itshape\color{SlateMuted} ادامه جدول \ref{tab:29eqs} (نقشه ۲۹ معادله مدل پایه نهایی)} \\
+			\toprule
+			\rowcolor{NavyPrimary}
+			\textcolor{white}{\textbf{شماره}} & \textcolor{white}{\textbf{نام معادله، توضیح شهودی و شکل خطی‌شده در مدل}} \\
+			\midrule
+			\endhead
+			
+			\midrule
+			\multicolumn{2}{l}{\footnotesize\itshape\color{SlateMuted} ادامه در صفحه بعد...} \\
+			\endfoot
+			
+			\bottomrule
+			\multicolumn{2}{p{15.9cm}}{\scriptsize\color{SlateMuted}\textit{یادداشت:} حروف کوچک نشان‌دهنده انحراف لگاریتمی از مسیر رشد متوازن (\lr{BGP}) هستند. در معادلات \lr{GNKPC} داریم: $\omega=(1-\chi_p)(1-\iota_p)$، $\theta_1=\xi_p\bar{\Pi}^{\omega(\varepsilon_p-1)}$، $\theta_2=\xi_p\bar{\Pi}^{\omega\varepsilon_p}$، $\alpha_1=\tilde{\beta}\theta_1$، $\alpha_2=\tilde{\beta}\theta_2$، $\kappa_p=(1-\theta_1)(1-\alpha_2)/\theta_1$، $\kappa_\psi=\tilde{\beta}(1-\theta_1)(\bar{\Pi}^\omega-1)$ و $\gamma_s=\varepsilon_p(\theta_2-\theta_1)/(1-\theta_1)$.} \\
+			\endlastfoot
+			
+			% --- بلوک ۱ ---
+			\rowcolor{NavySoft}
+			\multicolumn{2}{r}{\textbf{\color{NavyPrimary}بلوک ۱: بخش حقیقی، قیمت‌گذاری \lr{GNKPC} عسکری و دستمزدهای چسبنده (۱۰ معادله)}} \\
+			\specialrule{0.5pt}{2pt}{4pt}
+			
+			\eqrowmath{۱}{تسویه بازار کالا}{در اقتصاد بسته بدون سرمایه‌گذاری و دولت، کل تولید صرف مصرف می‌شود}
+			{y_t = c_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲}{تابع تولید با پراکندگی قیمت}{پراکندگی قیمت نسبی ($s_{p,t}$) کارایی تخصیصی را می‌کاهد و تولید را کم می‌کند}
+			{y_t = z_t + n_t - s_{p,t}}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۳}{هزینه نهایی حقیقی}{با فناوری خطی نیروی کار، هزینه نهایی برابر دستمزد حقیقی منهای بهره‌وری است}
+			{mc_t = w_t - z_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۴}{نرخ نهایی جانشینی (\lr{MRS})}{میل به کار و مصرف با لحاظ عادت مصرفی خارجی تعدیل‌شده ($h_c=h/g_Y$)}
+			{mrs_t = \frac{\sigma}{1-h_c}\left(c_t - h_c c_{t-1}\right) + \eta n_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۵}{معادله اویلر مصرف (منحنی \lr{IS} پویا)}{پیوند مصرف امروز با گذشته (عادت)، آینده، نرخ بهره حقیقی و شوک تقاضا}
+			{c_t = \frac{h_c}{1+h_c}c_{t-1} + \frac{1}{1+h_c}\mathbb{E}_t c_{t+1} - \frac{1-h_c}{(1+h_c)\sigma}\left(\widetilde{i}_t^R - \mathbb{E}_t\pi_{t+1}\right) + d_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۶}{منحنی فیلیپس تعمیم‌یافته (\lr{GNKPC})}{هسته تورمی مدل حول $\bar{\Pi}=24/25\%$ با ضریب انتظارات $\tilde{\beta}\bar{\Pi}^\omega \approx 1/01$؛ بازه آن شامل مقدار کمتر از ۱ هم هست}
+			{\pi_t - \iota_p\pi_{t-1} = \tilde{\beta}\bar{\Pi}^{\omega}\left(\mathbb{E}_t\pi_{t+1} - \iota_p\pi_t\right) + \kappa_p\,mc_t + \kappa_\psi\,\tilde{\psi}_t + \hat{a}_{t|t}}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۷}{متغیر کمکی درآمد آتی بنگاه‌ها}{ارزش حال تنزیل‌شده فروش آتی؛ در شاخص‌بندی ناقص به تورم روندی فعال می‌شود}
+			{\tilde{\psi}_t = \alpha_1\mathbb{E}_t\tilde{\psi}_{t+1} + (\varepsilon_p-1)\left(\mathbb{E}_t\pi_{t+1}-\iota_p\pi_t\right) + \left(\mathbb{E}_t y_{t+1}-y_t\right) - \left(\widetilde{i}_t^R-\mathbb{E}_t\pi_{t+1}\right)}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۸}{پویایی پراکندگی قیمت مرتبه اول}{در تورم روندی بالا، تورم جدید فاصله قیمتی میان بنگاه‌ها را تشدید می‌کند}
+			{s_{p,t} = \theta_2\,s_{p,t-1} + \gamma_s\left(\pi_t - \iota_p\pi_{t-1}\right)}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۹}{اتحاد تورم دستمزد اسمی}{رابطه تورم دستمزد اسمی با تورم قیمت‌ها و رشد دستمزد حقیقی}
+			{\pi_t^w = \pi_t + w_t - w_{t-1}}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۰}{منحنی فیلیپس دستمزد (\lr{Erceg et al., 2000})}{چسبندگی دستمزد اسمی در برابر شکاف دستمزد حقیقی و شوک فشار دستمزد}
+			{\pi_t^w = \tilde{\beta}\,\mathbb{E}_t\pi_{t+1}^w + \kappa_w\left(mrs_t - w_t\right) + u_t^w}
+			
+			\midrule
+			% --- بلوک ۲ ---
+			\rowcolor{NavySoft}
+			\multicolumn{2}{r}{\textbf{\color{NavyPrimary}بلوک ۲: بخش پولی \lr{MIU}، ضریب فزاینده و قاعده پایه پولی (۴ معادله)}} \\
+			\specialrule{0.5pt}{2pt}{4pt}
+			
+			\eqrowmath{۱۱}{تقاضای پول حقیقی (\lr{MIU})}{مستخرج از بهینه‌سازی خانوار؛ نرخ بهره اسمی درون‌زا $\widetilde{i}_t^R$ را از بازار پول تعیین می‌کند}
+			{m_t = \frac{\sigma}{\nu(1-h_c)}\left(c_t - h_c c_{t-1}\right) - \frac{1}{\nu\bar{i}}\,\widetilde{i}_t^R}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۲}{پیوند ضریب فزاینده پولی}{پول معاملاتی حقیقی (\lr{M1}) برابر پایه پولی حقیقی به‌علاوه شوک ضریب فزاینده است}
+			{m_t = h_t + v_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۳}{قانون حرکت پایه پولی حقیقی}{کانال مانده حقیقی: با $\mu_t=0$ تورم پایه حقیقی را کم می‌کند}
+			{h_t = h_{t-1} + \mu_t - \pi_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۴}{قاعده رشد پایه پولی (رژیم فعال)}{هموارسازی + واکنش ضدتورمی و تولید + همراهی پولی تقلیل‌یافته ($\psi_{am}$)}
+			{\mu_t = \rho_\mu\,\mu_{t-1} - (1-\rho_\mu)\left(\phi_\pi\pi_t + \phi_y y_t\right) + \psi_{am}\,\tilde{e}_t + mpol_t}
+			
+			\midrule
+			% --- بلوک ۳ ---
+			\rowcolor{NavySoft}
+			\multicolumn{2}{r}{\textbf{\color{NavyPrimary}بلوک ۳: اطلاعات ناقص و فیلتر کالمن حالت پایدار (۳ معادله)}} \\
+			\specialrule{0.5pt}{2pt}{4pt}
+			
+			\eqrowmath{۱۵}{فشار هزینه ادراک‌شده کل}{چون خود $a_t$ مشاهده می‌شود این جمع برابر $a_t$ است؛ فقط سهم هر مؤلفه نامعلوم است}
+			{\hat{a}_{t|t} = \hat{a}_{t|t}^P + \hat{a}_{t|t}^T}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۶}{به‌روزرسانی کالمن جزء پایدار}{تنها $9/4\%$ از غافلگیری تورمی به جزء پایدار نسبت داده می‌شود (یادگیری تدریجی)}
+			{\hat{a}_{t|t}^P = \rho_P\,\hat{a}_{t-1|t-1}^P + L_{11}\,\tilde{e}_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۷}{به‌روزرسانی کالمن جزء گذرا}{بخش عمده غافلگیری ($L_{21}=1-L_{11}=90/6\%$) ابتدا گذرا تلقی می‌شود}
+			{\hat{a}_{t|t}^T = \rho_T\,\hat{a}_{t-1|t-1}^T + L_{21}\,\tilde{e}_t}
+			
+			\midrule
+			% --- بلوک ۴ ---
+			\rowcolor{NavySoft}
+			\multicolumn{2}{r}{\textbf{\color{NavyPrimary}بلوک ۴: فرآیندهای شوک‌های ساختاری برون‌زا (۵ معادله)}} \\
+			\specialrule{0.5pt}{2pt}{4pt}
+			
+			\eqrowmath{۱۸}{شوک تقاضا (ترجیحات)}{انحرافات برون‌زای تقاضای کل ($\rho_d=0/80$ ثابت؛ $\sigma_d$ برآوردی)}
+			{d_t = \rho_d\,d_{t-1} + \sigma_d\,\varepsilon_t^d}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۱۹}{شوک فناوری (بهره‌وری)}{کالیبره‌شده ($\rho_z=0/80,\; \sigma_z=0/003$) برای جلوگیری از افت \lr{MDD}}
+			{z_t = \rho_z\,z_{t-1} + \sigma_z\,\varepsilon_t^z}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۰}{شوک فشار دستمزد}{کالیبره‌شده ($\rho_w=0/80,\; \sigma_w=0/003$) به‌دلیل نبود داده فصلی دستمزد}
+			{u_t^w = \rho_w\,u_{t-1}^w + \sigma_w\,\varepsilon_t^w}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۱}{شوک سیاست پایه پولی}{انحراف تصادفی از قاعده ($\rho_m=0$؛ سفید و بدون همبستگی پیاپی)}
+			{mpol_t = \rho_m\,mpol_{t-1} + \sigma_\mu\,\varepsilon_t^\mu}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۲}{شوک ضریب فزاینده پولی}{هر دو پارامتر برآوردی ($\rho_v \approx 0/97,\; \sigma_v \approx 0/039$)}
+			{v_t = \rho_v\,v_{t-1} + \sigma_v\,\varepsilon_t^v}
+			
+			\midrule
+			% --- بلوک ۵ ---
+			\rowcolor{NavySoft}
+			\multicolumn{2}{r}{\textbf{\color{NavyPrimary}بلوک ۵: خطاهای اندازه‌گیری روی سطح متغیرها (۳ معادله)}} \\
+			\specialrule{0.5pt}{2pt}{4pt}
+			
+			\eqrowmath{۲۳}{خطای اندازه‌گیری سطح تولید}{جذب نویز آماری و بازنگری حساب‌های ملی فصلی ($\sigma_{me,y}\approx 0/0197$)}
+			{me_t^y = \sigma_{me,y}\,\varepsilon_t^{me,y}}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۴}{خطای اندازه‌گیری سطح \lr{M1}}{بسیار کوچک ($\sigma_{me,m}\approx 0/0060$)}
+			{me_t^m = \sigma_{me,m}\,\varepsilon_t^{me,m}}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۵}{خطای اندازه‌گیری سطح پایه پولی}{جذب جهش‌های حسابداری پایان فصل ($\sigma_{me,h}\approx 0/0308$)}
+			{me_t^h = \sigma_{me,h}\,\varepsilon_t^{me,h}}
+			
+			\midrule
+			% --- بلوک ۶ ---
+			\rowcolor{NavySoft}
+			\multicolumn{2}{r}{\textbf{\color{NavyPrimary}بلوک ۶: معادلات مشاهده متصل به ۴ سری داده فصلی ایران (۴ معادله)}} \\
+			\specialrule{0.5pt}{2pt}{4pt}
+			
+			\eqrowmath{۲۶}{مشاهده تورم (\lr{CPI})}{بدون هیچ خطای اندازه‌گیری ($\sigma_{me,\pi}=0$)}
+			{\mathrm{obs\_pi}_t = \pi_t}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۷}{مشاهده رشد پایه پولی اسمی}{تفاضل خطای سطح، خودهمبستگی منفی وقفه ۱ را می‌سازد}
+			{\mathrm{obs\_mu}_t = \mu_t + \left(me_t^h - me_{t-1}^h\right)}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۸}{مشاهده رشد تولید حقیقی (\lr{GDP})}{پیوند رشد مشاهده‌شده با تفاضل تولید و تفاضل خطای سطح}
+			{\mathrm{obs\_dy}_t = \left(y_t - y_{t-1}\right) + \left(me_t^y - me_{t-1}^y\right)}
+			\specialrule{0.25pt}{3pt}{4pt}
+			
+			\eqrowmath{۲۹}{مشاهده رشد پول حقیقی (\lr{M1})}{پیوند رشد \lr{M1} حقیقی با مدل \lr{MIU}}
+			{\mathrm{obs\_dm}_t = \left(m_t - m_{t-1}\right) + \left(me_t^m - me_{t-1}^m\right)}
+		\end{longtable}
+	}
+	
+	% ==============================================================================
+	\clearpage
+	\section{شناسنامه داده‌های ایران و منطق کالیبراسیون در برابر برآورد}
+	\label{sec:data_calib}
+	% ==============================================================================
+	
+	برای برآورد مدل از \textbf{۱۳۸ مشاهده فصلی} اقتصاد ایران در بازه \textbf{تابستان ۱۳۷۰ تا پاییز ۱۴۰۴} (\lr{1370:Q2--1404:Q3}؛ معادل \lr{1991:Q2--2025:Q3}) استفاده شده است. تمام چهار متغیر به‌صورت \textbf{تغییرات لگاریتمی فصلی و میانگین‌زدایی‌شده} (بدون ضرب در ۱۰۰ و بدون فیلتر \lr{HP}) وارد مدل شده‌اند. تولید در منبع تعدیل فصلی شده و اثر فصلی سه سری دیگر در سطح لگاریتمی حذف شده است؛ با این حال فصلی‌بودن باقی‌مانده وجود دارد (شکل‌های \ref{fig:34_seasonal_autocorrelation} و \ref{fig:35_seasonality_tests}).
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{شناسنامه آماری چهار سری مشاهده‌پذیر داده‌های ایران (\lr{iran\_data.csv} — ۱۳۸ فصل)}
+		\label{tab:data_j1}
+		\resizebox{\textwidth}{!}{%
+			\renewcommand{\arraystretch}{1.24}
+			\footnotesize
+			\setlength{\tabcolsep}{6pt}
+			\begin{tabular}{llcccc}
+				\toprule
+				\rowcolor{NavyPrimary}
+				\textcolor{white}{\textbf{نماد داده}} & \textcolor{white}{\textbf{تعریف اقتصادی متغیر}} & \textcolor{white}{\textbf{انحراف معیار فصلی}} & \textcolor{white}{\textbf{\lr{ACF(1)}}} & \textcolor{white}{\textbf{\lr{ACF(4)}}} & \textcolor{white}{\textbf{نقش در مدل}} \\
+				\midrule
+				\var{obs\_pi} & تورم فصلی شاخص بهای مصرف‌کننده (\lr{CPI}) & $0/0370$ & $+0/523$ & $+0/389$ & متغیر هدف اصلی (بدون \lr{ME}) \\
+				\rowcolor{RowStripe}
+				\var{obs\_mu} & نرخ رشد فصلی پایه پولی اسمی & $0/0481$ & $-0/242$ & $+0/178$ & ابزار سیاستی + همراهی \\
+				\var{obs\_dy} & نرخ رشد فصلی تولید ناخالص داخلی حقیقی & $0/0348$ & $-0/320$ & $+0/137$ & بخش حقیقی و عادت مصرفی \\
+				\rowcolor{RowStripe}
+				\var{obs\_dm} & نرخ رشد فصلی پول حقیقی (\lr{M1}) & $0/0432$ & $+0/052$ & $+0/282$ & تقاضای پول و ضریب فزاینده \\
+				\bottomrule
+			\end{tabular}%
+		}
+	\end{table}
+
+\jfig{00_data}{چهار سری مشاهده‌پذیر؛ سایه از \lr{1397Q2}}
+
+\begin{figreadbox}
+	\textbf{ساختار شکل:} چهار نمودار زیر هم: تورم، رشد پایه پولی، رشد تولید و رشد \lr{M1} حقیقی. محور عمودی $100\times$ تغییر لگاریتمی فصلیِ منهای میانگین است. \textbf{خط صفر یعنی میانگین نمونه، نه تورم صفر}؛ میانگین تورم حدود $5/6\%$ در فصل ($24/25\%$ سالانه) است. سایه فقط راهنمای چشم است و در برآورد شکست ساختاری وارد نشده است.
+
+	\textbf{چه می‌بینیم:}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item تورم در دسته‌های هم‌علامت حرکت می‌کند (ماندگاری). بیشینه $+12/7$ در \lr{1373Q4} و کمینه $-5/5$ در \lr{1395Q3} (تورم خام تقریباً صفر).
+		\item رشد پایه پولی و تولید دندانه‌ای‌اند: یک فصل بالا، فصل بعد پایین.
+		\item از \lr{1397Q2} میانگین تورم از $-1/1$ به $+4/1$ می‌رود (تورم لگاریتمی فصلی حدود $4/3\%$ در برابر $9/5\%$)، رشد پایه از $-0/5$ به $+1/7$ و رشد تولید از $+0/2$ به $-0/75$.
+		\item نوسان \lr{M1} حقیقی در دوره سایه بیشتر است (انحراف معیار $3/9$ در برابر $5/7$).
+	\end{itemize}
+
+	\textbf{معنای اقتصادی:} تورم بالاتر، تولید ضعیف‌تر و رشد پایه بیشتر در دوره اخیر با فشار هزینه همراه با همراهی پولی سازگار است (این نمودار علیت را ثابت نمی‌کند).
+
+	\textbf{محدودیت:} مدل یک تورم روندی ثابت دارد؛ پس دوره طولانیِ بالای میانگین پس از \lr{1397} را ناچار با دنباله شوک‌ها توضیح می‌دهد.
+\end{figreadbox}
+
+\jfig{34_seasonal_autocorrelation}{خودهمبستگی نمونه‌ای چهار سری تا وقفه ۸}
+
+\begin{figreadbox}
+	\textbf{ساختار شکل:} سطرها چهار متغیر و ستون‌ها وقفه ۱ تا ۸ فصل. قرمز مثبت و آبی منفی؛ کادرها وقفه‌های فصلی ۴ و ۸ هستند. قاعده سرانگشتی: با ۱۳۸ مشاهده، قدرمطلق کمتر از حدود $0/17$ را از صفر جدا ندانید.
+
+	\textbf{چه می‌بینیم و معنای آن:}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item \textbf{تورم:} همه وقفه‌ها مثبت ($0/52$، $0/37$، $0/37$، $0/39$ و در وقفه ۸ دوباره $0/45$): حافظه طولانی همراه با الگوی سالانه.
+		\item \textbf{رشد پایه پولی:} علامت یک‌درمیان عوض می‌شود ($-0/24$، $+0/29$، $-0/21$، $+0/18$): احتمالاً جابه‌جایی زمانی ثبت‌ها و برگشت آن.
+		\item \textbf{رشد تولید:} فقط وقفه ۱ بزرگ و منفی است ($-0/32$): سازگار با خطای اندازه‌گیری در سطح.
+		\item \textbf{پول حقیقی:} قله در وقفه ۴ و ۸ ($0/28$ و $0/25$): الگوی سالانه.
+	\end{itemize}
+
+	\textbf{ارتباط با \lr{PPC}:} خودهمبستگی وقفه ۴ تورم و \lr{M1} و وقفه ۱ تولید را \emph{هیچ‌یک} از ۱۴ مشخصه بازتولید نمی‌کند. این محدودیت را خودتان زودتر از داور بگویید.
+\end{figreadbox}
+
+\jfig{35_seasonality_tests}{آزمون‌های رسمی فصلی‌بودن}
+
+\begin{figreadbox}
+	\textbf{بالا:} \lr{p-value} آزمون \lr{F} متغیرهای مجازی فصلی روی محور لگاریتمی؛ چپِ خط‌چین $0/05$ یعنی فصلی. دایره سبز کل نمونه و مربع قرمز فقط از \lr{1393Q2}.
+
+	\textbf{پایین:} خودهمبستگی وقفه ۴ برای داده استفاده‌شده (خاکستری) و پس از تعدیل ساختاری مؤلفه‌های مشاهده‌ناپذیر (بنفش).
+
+	\textbf{چه می‌بینیم:}
+	\begin{itemize}[leftmargin=*, itemsep=2pt]
+		\item تورم: در کل نمونه فصلی ($p=0/003$) ولی از \lr{1393} نه ($p=0/69$).
+		\item پایه پولی و \lr{M1}: در کل نمونه نه ($p=0/69$ و $0/89$) ولی از \lr{1393} به‌روشنی فصلی ($p\le 0/001$).
+		\item تولید: هیچ‌کدام.
+		\item پس از تعدیل، وقفه ۴ پایه و \lr{M1} تقریباً صفر می‌شود ($0/18\to 0/00$ و $0/28\to 0/00$)، اما تورم فقط از $0/39$ به $0/31$ می‌رسد.
+	\end{itemize}
+
+	\textbf{معنای اقتصادی:} الگوی فصلی ایران در طول زمان تغییر کرده است، پس متغیر مجازی ثابت آن را کامل حذف نمی‌کند. حافظه سالانه تورم عمدتاً فصلی‌بودن نیست و ماندگاری واقعی است. ما داده مبنای استاد راهنما را نگه داشتیم و حساسیت را با مشخصه \lr{B1} سنجیدیم.
+\end{figreadbox}
+	
+	\subsection{چرا برخی پارامترها را کالیبره (ثابت) و ۲۰ پارامتر را برآورد کردیم؟}
+	
+	در اقتصادسنجی بیزی \lr{DSGE} (مطابق \lr{Smets \& Wouters, 2007} و \lr{An \& Schorfheide, 2007})، هرگز همه پارامترهای مدل را هم‌زمان برآورد نمی‌کنند؛ زیرا وقتی تنها ۴ متغیر مشاهده‌پذیر دارید، پارامترهایی که مستقیماً به متغیرهای مشاهده‌نشده (مثل دستمزد یا ساعات کار) وصل هستند، توسط داده‌ها \textbf{شناسایی نمی‌شوند}. جدول \ref{tab:calib_j1} منطق دقیق ثابت‌نگه‌داشتن پارامترهای کالیبره‌شده را خلاصه می‌کند:
+	
+	\begin{table}[htbp]
+		\centering
+		\caption{پارامترهای کالیبره‌شده (ثابت) مدل پایه و توجیه علمی آن‌ها}
+		\label{tab:calib_j1}
+		\renewcommand{\arraystretch}{1.24}
+		\footnotesize
+		\setlength{\tabcolsep}{5pt}
+		\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{2.3cm} >{\centering\arraybackslash}p{2.6cm} X}
+			\toprule
+			\rowcolor{NavyPrimary}
+			\textcolor{white}{\textbf{پارامتر}} & \textcolor{white}{\textbf{مقدار ثابت}} & \textcolor{white}{\textbf{دلیل کالیبراسیون و پشتوانه ادبیات}} \\
+			\midrule
+			$\beta$ & $0/99$ & عامل تنزیل استاندارد فصلی؛ آزمون حساسیت با $\beta=0/97$ نشان داد \lr{MDD} تقریباً تغییر نمی‌کند ($\Delta=-0/06$: $993/48$ در برابر $993/54$) و پویایی ساختاری تغییر محسوسی ندارد. \\
+			\rowcolor{RowStripe}
+			$\sigma,\; \eta$ & $1/50,\; 1/50$ & مقادیر استاندارد ریسک‌گریزی و عکس کشش فریش در ادبیات \lr{DSGE} ایران و جهان؛ به‌دلیل نبود داده ساعات کار و تداخل با $h$ و $\nu$ ثابت نگه داشته شدند. \\
+			$\xi_w,\; \theta_p,\; \theta_w$ & $0/75,\; 0/20,\; 0/20$ & چسبندگی دستمزد و حاشیه سود ۲۰٪ ($\varepsilon_p=\varepsilon_w=6$)؛ به‌دلیل نبود سری فصلی دستمزد در داده، $\xi_w$ و $\theta_w$ کالیبره شدند ($\kappa_w=0/0087$) و $\theta_p$ برای شناسایی شیب \lr{GNKPC} استاندارد ثابت است. \\
+			\rowcolor{RowStripe}
+			$\rho_d,\; \rho_z,\; \rho_w$ & $0/80$ & پایداری متعارف شوک‌های تقاضا، فناوری و دستمزد؛ برای جلوگیری از هم‌خطی شدید با پایداری شوک فشار هزینه ($\rho_P$) و عادت مصرفی ($h$). \\
+			$\sigma_z,\; \sigma_w,\; \rho_m$ & $0/003,\; 0/003,\; 0$ & شوک سیاست پولی سفید ($\rho_m=0$) است چون هموارسازی در $\rho_\mu$ دیده شده؛ همان‌طور که در تست \lr{V3b} ثابت شد آزادسازی $\sigma_z,\rho_z$ باعث افت \lr{MDD} می‌شود. \\
+			\bottomrule
+		\end{tabularx}
+	\end{table}
+	
+	% ==============================================================================
+	\clearpage
+	\section{اگر داور این سوال را پرسید چه بگویم؟ (بانک دفاع جزوه ۱)}
+	\label{sec:defense_j1}
+	% ==============================================================================
+	
+	این شش پرسش دقیقاً همان سوالاتی هستند که یک داور کهنه‌کار \lr{DSGE} روی معماری بخش اول مدل شما خواهد پرسید. پاسخ‌ها به‌گونه‌ای نوشته شده‌اند که هم کوتاه و دقیق باشند و هم صداقت علمی شما را نشان دهند.
+	
+	\begin{defensebox}[پرسش داور ۱ — ابزار سیاستی پایه پولی در برابر قاعده تیلور]
+		\textbf{\color{BurgundyDef}سوال داور:} چرا مدل بدون پول با قاعده تیلور ننوشتید؟ مگر الان بانک مرکزی ایران عملیات بازار باز ندارد؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} نمونه برآورد ما ۳۴ سال (۱۳۷۰ تا ۱۴۰۴) را پوشش می‌دهد که در بخش اعظم این دوره، ابزار عملیاتی اصلی بانک مرکزی کنترل کل‌های پولی و پایه پولی بوده است و نه نرخ بهره سیاستی کوتاه‌مدت در قالب قاعده تیلور؛ حتی عملیات بازار باز نیز از اواخر دهه ۱۳۹۰ و در حضور محدودیت‌های ساختاری آغاز شده است. به همین دلیل استفاده از چارچوب \lr{MIU} با ضریب فزاینده پولی ($m_t = h_t + v_t$) بازنمایی دقیق‌تری از ساختار تاریخی اقتصاد ایران می‌دهد. افزون بر این، تعلیق کامل بدون همراهی را زیر قاعده تیلور هم روی همین اقتصاد برآوردشده آزمودیم: حکم به ضریب واکنش و نوع شوک حساس است (برای شوک گذرا $R=1/10$ با $\phi_\pi=1/5$ و $R=0/67$ با $\phi_\pi=2$). ادعا نمی‌کنیم قاعده پایه پولی بهتر از قاعده نرخ بهره است.
+	\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۲ — سهم بالای خطای اندازه‌گیری در پایه پولی]
+		\textbf{\color{BurgundyDef}سوال داور:} خطای اندازه‌گیری پایه پولی ($\sigma_{me,h} \approx 0/031$) حدود ۷۷٪ واریانس \lr{obs\_mu} را می‌گیرد! آیا این یعنی مدل شما پایه پولی را توضیح نمی‌دهد؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} خیر؛ این رقم اتفاقاً یک ویژگی آماری شناخته‌شده در سری‌های تفاضل‌گیری‌شده فصلی است. در داده‌های واقعی ایران، رشد فصلی پایه پولی نوسان بسیار تند و خودهمبستگی وقفه اول منفی ($-0/242$) دارد که احتمالاً ناشی از تسویه‌های حسابداری پایان فصل، نوسانات تنخواه و تغییرات فصلی است. چون خطای اندازه‌گیری را روی \emph{سطح} گذاشتیم، تفاضل آن ($\Delta me_t^h$) دقیقاً همین نویز فرکانس بالا را جدا می‌کند و به قاعده پولی اجازه می‌دهد سیگنال ساختاری را تمیز برآورد کند. دو شاهد فنی هم از درستی این تصمیم داریم: اولاً در آزمون شناسایی \lr{Iskrev (2010)}، پارامتر $\sigma_{me,h}$ \textbf{کم‌هم‌خط‌ترین پارامتر کل مدل} است (بیشینه کسینوس $0/28$)؛ یعنی به‌طور کامل از همراهی پولی ($\psi_{am}$) و شوک سیاست ($\sigma_\mu$) تفکیک شده است. اما صادقانه: وقتی خطای اندازه‌گیری حذف یا $\sigma_{me,h}$ محدود شود، نسبت زیان تعلیق کامل با همراهی از $1/06$ تا $1/09$ به حدود $0/98$ تا $1/02$ می‌رسد (بدون همراهی از $0/83$ تا $0/90$ به $0/91$ تا $0/97$). این طرح همچنان نامطلوب‌ترین است، ولی «زیان را زیاد می‌کند» به «تقریباً بی‌اثر» ضعیف می‌شود. (این اعداد از بازتولید پایتونی است، نه \lr{Dynare}.)
+	\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۳ — تقلیل‌یافته بودن همراهی پولی و نبود بخش مالی صریح]
+		\textbf{\color{BurgundyDef}سوال داور:} چرا همراهی پولی ($\psi_{am}$) را به‌صورت تقلیل‌یافته وارد کردید و قید بودجه دولت و درآمد نفتی را صریح مدل‌سازی نکردید؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} این یک انتخاب آگاهانه برای حفظ \textbf{اصل امساک (\lr{Parsimony})} و \textbf{شناسایی‌پذیری بیزی} بوده است. هدف محوری مقاله ما مطالعه تعامل میان اطلاعات ناقص، تورم روندی بالا و سیاست نگاه‌گذرا است. مدل پایه ما همین الان با ۲۰ پارامتر روی ۱۳۸ مشاهده فصلی به رتبه کامل شناسایی (۲۰ از ۲۰) رسیده است. افزودن قید بودجه دولت، بدهی، مالیات و بخش نفت دست‌کم ۱۰ تا ۱۵ پارامتر جدید وارد می‌کرد که بدون افزودن سری‌های مالی فصلی همگن، شناسایی بخش یادگیری کالمن را به‌شدت تضعیف می‌کرد. با این حال، ما هیچ ادعایی درباره خردبنیاد بودن $\psi_{am}$ نکرده‌ایم و صریحاً در بخش محدودیت‌های مقاله نوشته‌ایم که خردبنیاد کردن همراهی مالی–پولی (در چارچوب \lr{Leeper, 1991}) مهم‌ترین مسیر توسعه برای پژوهش‌های آتی (و رساله دکترا) است.
+	\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۴ — چرا مدل فصلی \lr{B1} با \lr{MDD} بالاتر را مدل پایه نکردید؟]
+		\textbf{\color{BurgundyDef}سوال داور:} مشخصه فصلی \lr{B1} چگالی حاشیه‌ای داده‌ها (\lr{MDD}) را ۵٫۸ واحد بالا برد (تا $999/32$)؛ چرا همان را مدل پایه نکردید؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} به دو دلیل مشخص اقتصادی و تجربی. اول اینکه مدل \lr{B1} برای دستیابی به این جهش، یک \textbf{خطای اندازه‌گیری مستقیم روی تورم} ($\sigma_{me,\pi} = 0/0194$) وارد کرد؛ در حالی که تورم متغیر هدف اصلی پژوهش است و از نظر اقتصادی مطلوب نیست بخش مهمی از نوسانات تورم به خطای اندازه‌گیری نسبت داده شود. دوم اینکه از نظر تجربی، ورود خطای اندازه‌گیری روی تورم باعث شد \textbf{خودهمبستگی وقفه اول تورم شبیه‌سازی‌شده} از $0/419$ به $0/355$ افت کند و از بازه ۹۰٪ خارج شود (مقدار واقعی ایران $0/523$ است). بنابراین مدل بدون خطای اندازه‌گیری تورم (\lr{V3}) را به‌عنوان پایه حفظ کردیم و \lr{B1} را به‌عنوان آزمون استحکام گزارش نمودیم که در آن حکم‌ها تقریباً حفظ می‌شوند، جز تعلیق واکنش به تورم با همراهی برای شوک گذرا ($1/01$ به $0/91$).
+	\end{defensebox}
+	
+	\begin{defensebox}[پرسش داور ۵ — چرا با افزودن پارامتر جدید، \lr{MDD} منفی شد؟]
+		\textbf{\color{BurgundyDef}سوال داور:} در آزمون‌هایتان وقتی پارامترهای اضافی ($\phi_m$ یا آزادسازی $z_t$) را اضافه کردید، چرا \lr{MDD} منفی شد؟ مگر اضافه کردن پارامتر همیشه برازش را بهتر نمی‌کند؟
+		\tcblower
+		\textbf{پاسخ استاندارد:} در روش حداکثر درست‌نمایی کلاسیک (\lr{MLE}) یا $R^2$، افزودن پارامتر جدید هرگز برازش درون‌نمونه را بدتر نمی‌کند. اما در اقتصادسنجی بیزی، معیار مقایسه ما \textbf{چگالی حاشیه‌ای داده‌ها (\lr{MDD})} است که به‌طور خودکار \textbf{«تیغ اوکام» (\lr{Occam's Razor})} را اعمال می‌کند؛ یعنی به ازای هر پارامتر جدید، اگر داده بهبود قابل توجهی در درست‌نمایی ایجاد نکند، مدل به‌خاطر اتلاف جرم احتمال در فضای پارامتریِ بزرگ‌تر جریمه می‌شود. منفی شدن $\Delta\text{\lr{MDD}}$ در \lr{V3a} ($-0/69$) و \lr{V3b} ($-0/24$) (اعداد اجرای قبلی) نشان داد داده‌های ایران از پیچیده‌تر کردن مدل در آن دو جهت حمایت نمی‌کنند.
+	\end{defensebox}
+
+\begin{defensebox}[پرسش داور ۶ — بیشتر بهبود برازش از خطای اندازه‌گیری است؛ اقتصاد مدل چه اضافه می‌کند؟]
+	\textbf{\color{BurgundyDef}سوال داور:} از حدود ۵۷ واحد بهبود، ۴۰ واحد فقط خطای اندازه‌گیری است. پس سازوکارهای اقتصادی شما تزئینی نیستند؟
+	\tcblower
+	\textbf{پاسخ استاندارد:} خیر. خطای اندازه‌گیری نویز فصلی را جدا می‌کند اما هم‌حرکتی‌ها را توضیح نمی‌دهد: \lr{V1+ME} هنوز فقط ۶ گشتاور از ۱۸ را پوشش می‌دهد و همبستگی تورم و پایه پولی را منفی می‌سازد ($-0/05$ در برابر $+0/18$ در داده). مدل پایه ۱۲ گشتاور را پوشش می‌دهد. همراهی پولی روی همان \lr{V1+ME} حدود $13$ واحد، عادت $8$ واحد و $\chi_p$ آزاد فقط $2$ واحد می‌افزاید.
+\end{defensebox}
+	
+	% ==============================================================================
+	\section{منابع مرجع کلیدی جزوه اول}
+	\label{sec:refs_j1}
+	% ==============================================================================
+	
+	\begin{latin}
+		\footnotesize
+		\begin{itemize}[leftmargin=*, itemsep=3pt]
+			\item An, S., \& Schorfheide, F. (2007). Bayesian analysis of DSGE models. \textit{Econometric Reviews}, 26(2--4), 113--172.
+			\item Ascari, G., \& Sbordone, A. M. (2014). The macroeconomics of trend inflation. \textit{Journal of Economic Literature}, 52(3), 679--739.
+			\item Beaudry, P., Carter, T. J., \& Lahiri, A. (2023). Looking through supply shocks versus controlling inflation expectations. \textit{NBER Working Paper} No.\ 30972.
+			\item Benchimol, J., \& Four\c{c}ans, A. (2012). Money and risk in a DSGE framework: A Bayesian application to the Eurozone. \textit{Journal of Macroeconomics}, 34(1), 95--111.
+			\item Bu\v{s}s, G., \& Traficante, G. (2025). The return of inflation: Look-through policy under incomplete information. \textit{Dynare Working Papers} No.\ 85 (CEPREMAP).
+			\item Erceg, C. J., Henderson, D. W., \& Levin, A. T. (2000). Optimal monetary policy with staggered wage and price contracts. \textit{Journal of Monetary Economics}, 46(2), 281--313.
+			\item Fuhrer, J. C. (2000). Habit formation in consumption and its implications for monetary-policy models. \textit{American Economic Review}, 90(3), 367--390.
+			\item Iskrev, N. (2010). Local identification in DSGE models. \textit{Journal of Monetary Economics}, 57(2), 189--202.
+			\item Leeper, E. M. (1991). Equilibria under `active' and `passive' monetary and fiscal policies. \textit{Journal of Monetary Economics}, 27(1), 129--147.
+			\item Lucas, R. E., Jr. (1976). Econometric policy evaluation: A critique. \textit{Carnegie--Rochester Conference Series on Public Policy}, 1, 19--46.
+			\item Pfeifer, J. (2013). \textit{A Guide to Specifying Observation Equations for the Estimation of DSGE Models}. Technical Guide (revised 2020).
+			\item Sidrauski, M. (1967). Rational choice and patterns of growth in a monetary economy. \textit{American Economic Review}, 57(2), 534--544.
+			\item Smets, F., \& Wouters, R. (2007). Shocks and frictions in US business cycles: A Bayesian DSGE approach. \textit{American Economic Review}, 97(3), 586--606.
+			\item Walsh, C. E. (2010). \textit{Monetary Theory and Policy} (3rd ed.). MIT Press, Cambridge, MA.
+		\end{itemize}
+	\end{latin}
+	
+\end{document}
