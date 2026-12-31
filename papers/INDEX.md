@@ -45,7 +45,6 @@ Direct PDF links for the current archive on the `main` branch.
 - [`Erceg, Christopher J., Henderson, Dale W., Levin, Andrew T. (2000).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Erceg%2C%20Christopher%20J.%2C%20Henderson%2C%20Dale%20W.%2C%20Levin%2C%20Andrew%20T.%20(2000).pdf)
 - [`Eugenio Gaiotti 2004.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Eugenio%20Gaiotti%202004.pdf)
 - [`ezad 1397.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/ezad%201397.pdf)
-- [`feldman2004.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/feldman2004.pdf)
 - [`Fernandez-Villaverde (2009) - The Econometrics of DSGE Models \[NBER w14677\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Fernandez-Villaverde%20(2009)%20-%20The%20Econometrics%20of%20DSGE%20Models%20%5BNBER%20w14677%5D.pdf)
 - [`Fernandez-Villaverde (2010) - The Econometrics of DSGE Models \[SERIEs 1(1-2)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Fernandez-Villaverde%20(2010)%20-%20The%20Econometrics%20of%20DSGE%20Models%20%5BSERIEs%201(1-2)%5D.pdf)
 - [`Fuhrer (2000) - Habit Formation in Consumption and Its Implications for Monetary Policy Models \[AER 90(3)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Fuhrer%20(2000)%20-%20Habit%20Formation%20in%20Consumption%20and%20Its%20Implications%20for%20Monetary%20Policy%20Models%20%5BAER%2090(3)%5D.pdf)
