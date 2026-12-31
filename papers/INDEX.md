@@ -1,6 +1,6 @@
 # Research Papers Archive
 
-Total PDF files: 109
+Total PDF files: 113
 
 Direct PDF links for the current archive on the `main` branch.
 
@@ -12,6 +12,7 @@ Direct PDF links for the current archive on the `main` branch.
 - [`Ascari-Sbordone (2014) - The Macroeconomics of Trend Inflation \[JEL 52(3)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Ascari-Sbordone%20(2014)%20-%20The%20Macroeconomics%20of%20Trend%20Inflation%20%5BJEL%2052(3)%5D.pdf)
 - [`Ball-Mazumder (2011) - Inflation Dynamics and the Great Recession \[IMF WP 11-121\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Ball-Mazumder%20(2011)%20-%20Inflation%20Dynamics%20and%20the%20Great%20Recession%20%5BIMF%20WP%2011-121%5D.pdf)
 - [`Bandera, Nicolò, Barnes, Lauren, Chavaz, Matthieu, Tenreyro, Silvana, von dem Berge, Lukas.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Bandera%2C%20Nicol%C3%B2%2C%20Barnes%2C%20Lauren%2C%20Chavaz%2C%20Matthieu%2C%20Tenreyro%2C%20Silvana%2C%20von%20dem%20Berge%2C%20Lukas.pdf)
+- [`Beaudry-Carter-Lahiri (2023) - The Central Bank's Dilemma - Look Through Supply Shocks or Control Inflation Expectations \[NBER WP31741\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Beaudry-Carter-Lahiri%20(2023)%20-%20The%20Central%20Bank's%20Dilemma%20-%20Look%20Through%20Supply%20Shocks%20or%20Control%20Inflation%20Expectations%20%5BNBER%20WP31741%5D.pdf)
 - [`Beaudry, Hou, Portier (2024) - Dominant Role of Expectations \[NBER w32322\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Beaudry%2C%20Hou%2C%20Portier%20(2024)%20-%20Dominant%20Role%20of%20Expectations%20%5BNBER%20w32322%5D.pdf)
 - [`Belongia-Ireland (2019) - A Reconsideration of Money Growth Rules \[BC WP976\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Belongia-Ireland%20(2019)%20-%20A%20Reconsideration%20of%20Money%20Growth%20Rules%20%5BBC%20WP976%5D.pdf)
 - [`Benchimol (2016) - Money and Monetary Policy in Israel \[J Policy Modeling 38(1)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Benchimol%20(2016)%20-%20Money%20and%20Monetary%20Policy%20in%20Israel%20%5BJ%20Policy%20Modeling%2038(1)%5D.pdf)
@@ -28,6 +29,7 @@ Direct PDF links for the current archive on the `main` branch.
 - [`Christiano, Lawrence J., Eichenbaum, Martin, Evans, Charles L. (2005).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Christiano%2C%20Lawrence%20J.%2C%20Eichenbaum%2C%20Martin%2C%20Evans%2C%20Charles%20L.%20(2005).pdf)
 - [`Christopher Erceg, Jesper Lindé, and Mathias Trabandt 2024.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Christopher%20Erceg%2C%20Jesper%20Lind%C3%A9%2C%20and%20Mathias%20Trabandt%202024.pdf)
 - [`Clarida, Galí & Gertler (1999).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Clarida%2C%20Gal%C3%AD%20%26%20Gertler%20(1999).pdf)
+- [`Coenen et al (2025) - Inflation and Monetary Policy in Medium-Sized New Keynesian DSGE Models \[ECB WP3137\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Coenen%20et%20al%20(2025)%20-%20Inflation%20and%20Monetary%20Policy%20in%20Medium-Sized%20New%20Keynesian%20DSGE%20Models%20%5BECB%20WP3137%5D.pdf)
 - [`Coibion-Gorodnichenko (2015) - Information Rigidity and the Expectations Formation Process \[AER 105(8)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Coibion-Gorodnichenko%20(2015)%20-%20Information%20Rigidity%20and%20the%20Expectations%20Formation%20Process%20%5BAER%20105(8)%5D.pdf)
 - [`Coibion-Gorodnichenko (2015) - ONLINE APPENDIX ONLY \[AER 105(8)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Coibion-Gorodnichenko%20(2015)%20-%20ONLINE%20APPENDIX%20ONLY%20%5BAER%20105(8)%5D.pdf)
 - [`Cuciniello, Vincenzo (2009).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Cuciniello%2C%20Vincenzo%20(2009).pdf)
@@ -40,6 +42,7 @@ Direct PDF links for the current archive on the `main` branch.
 - [`Demir (2022) - A new measure of the output gap \[bmij\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Demir%20(2022)%20-%20A%20new%20measure%20of%20the%20output%20gap%20%5Bbmij%5D.pdf)
 - [`Druant et al (2009) - How are firms wages and prices linked \[NBB WP174\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Druant%20et%20al%20(2009)%20-%20How%20are%20firms%20wages%20and%20prices%20linked%20%5BNBB%20WP174%5D.pdf)
 - [`Druant et al (2012) - Firms Price and Wage Adjustment in Europe Survey Evidence on Nominal Stickiness \[Labour Economics 19(5)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Druant%20et%20al%20(2012)%20-%20Firms%20Price%20and%20Wage%20Adjustment%20in%20Europe%20Survey%20Evidence%20on%20Nominal%20Stickiness%20%5BLabour%20Economics%2019(5)%5D.pdf)
+- [`ECB (2025) - Report on Monetary Policy Tools, Strategy and Communication \[Occasional Paper 372\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/ECB%20(2025)%20-%20Report%20on%20Monetary%20Policy%20Tools%2C%20Strategy%20and%20Communication%20%5BOccasional%20Paper%20372%5D.pdf)
 - [`en_tema_802.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/en_tema_802.pdf)
 - [`Erceg-Levin (2003) - Imperfect Credibility and Inflation Persistence \[JME 50(4)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Erceg-Levin%20(2003)%20-%20Imperfect%20Credibility%20and%20Inflation%20Persistence%20%5BJME%2050(4)%5D.pdf)
 - [`Erceg, Christopher J., Henderson, Dale W., Levin, Andrew T. (2000).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Erceg%2C%20Christopher%20J.%2C%20Henderson%2C%20Dale%20W.%2C%20Levin%2C%20Andrew%20T.%20(2000).pdf)
@@ -69,6 +72,7 @@ Direct PDF links for the current archive on the `main` branch.
 - [`JESÚS FERNÁNDEZ-VILLAVERDE 2007.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/JES%C3%9AS%20FERN%C3%81NDEZ-VILLAVERDE%202007.pdf)
 - [`Juillard, Michel (2018).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Juillard%2C%20Michel%20(2018).pdf)
 - [`Kass-Raftery (1995) - Bayes Factors \[JASA 90(430)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Kass-Raftery%20(1995)%20-%20Bayes%20Factors%20%5BJASA%2090(430)%5D.pdf)
+- [`Kostyshyna-Petersen-Yang (2026) - Beyond Looking Through - Monetary Policy Responses and Communication Under Supply-Driven Inflation \[Bank of Canada SWP 2026-39\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Kostyshyna-Petersen-Yang%20(2026)%20-%20Beyond%20Looking%20Through%20-%20Monetary%20Policy%20Responses%20and%20Communication%20Under%20Supply-Driven%20Inflation%20%5BBank%20of%20Canada%20SWP%202026-39%5D.pdf)
 - [`Kydland 1982.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Kydland%201982.pdf)
 - [`Leitemo-Soderstrom (2001) - Simple Monetary Policy Rules and Exchange Rate Uncertainty.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Leitemo-Soderstrom%20(2001)%20-%20Simple%20Monetary%20Policy%20Rules%20and%20Exchange%20Rate%20Uncertainty.pdf)
 - [`Leon Berkelmans (2008).pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Leon%20Berkelmans%20(2008).pdf)
@@ -79,6 +83,7 @@ Direct PDF links for the current archive on the `main` branch.
 - [`Mahboobeh Khadem Nematollahya, Teymour Mohammadia, Abbas Shakeria, Ali Asghar Salem.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Mahboobeh%20Khadem%20Nematollahya%EF%80%AA%2C%20Teymour%20Mohammadia%2C%20Abbas%20Shakeria%2C%20Ali%20Asghar%20Salem.pdf)
 - [`McCallum (1988) - Robustness Properties of a Rule for Monetary Policy \[Carnegie-Rochester 29\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/McCallum%20(1988)%20-%20Robustness%20Properties%20of%20a%20Rule%20for%20Monetary%20Policy%20%5BCarnegie-Rochester%2029%5D.pdf)
 - [`Merkl (2008) - BOOK REVIEW of Gali 1st ed \[J Economics\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Merkl%20(2008)%20-%20BOOK%20REVIEW%20of%20Gali%201st%20ed%20%5BJ%20Economics%5D.pdf)
+- [`Murchison (2026) - Optimal Policy with Supply Shocks of Unknown Persistence \[Bank of Canada SAP 2026-57\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Murchison%20(2026)%20-%20Optimal%20Policy%20with%20Supply%20Shocks%20of%20Unknown%20Persistence%20%5BBank%20of%20Canada%20SAP%202026-57%5D.pdf)
 - [`Nakamura-Steinsson (2008) - Five Facts About Prices A Reevaluation of Menu Cost Models \[QJE 123(4)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Nakamura-Steinsson%20(2008)%20-%20Five%20Facts%20About%20Prices%20A%20Reevaluation%20of%20Menu%20Cost%20Models%20%5BQJE%20123(4)%5D.pdf)
 - [`nelson 2000.pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/nelson%202000.pdf)
 - [`Newey-West (2014) - A Simple Positive Semi-Definite Heteroskedasticity and Autocorrelation Consistent Covariance Matrix \[Applied Econometrics 33(1)\].pdf`](https://raw.githubusercontent.com/sarmmscs/files/main/papers/Newey-West%20(2014)%20-%20A%20Simple%20Positive%20Semi-Definite%20Heteroskedasticity%20and%20Autocorrelation%20Consistent%20Covariance%20Matrix%20%5BApplied%20Econometrics%2033(1)%5D.pdf)
