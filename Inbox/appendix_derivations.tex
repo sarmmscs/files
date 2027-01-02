@@ -1,0 +1,165 @@
+% پیوست؛ پیش از appendix1 وارد شود
+
+\chapter{استخراج ریاضی الگو}
+\label{sec:ch4-derivations}
+
+حروف بزرگ سطح متغیرها و حروف کوچک انحراف لگاریتمی از مسیر رشد متوازن‌اند. تعریف می‌کنیم $\tilde\beta=\beta g^{1-\sigma}$، $\tilde h=h/g$ و $\hat\imath_t=\log(1+i_t)-\log(1+\bar\imath)$.
+
+\section{مسئله خانوار}
+خانوار $k$ مطلوبیت زیر را بیشینه می‌کند:
+\begin{equation}
+\mathbb{E}_0\sum_{t=0}^\infty\beta^t\,\Xi_t\left[\frac{(C_t-hC^{agg}_{t-1})^{1-\sigma}}{1-\sigma}+\frac{\psi_{m,t}}{1-\nu}\left(\frac{M_t}{P_t}\right)^{1-\nu}-\frac{\psi_{n,t}}{1+\eta}N_t(k)^{1+\eta}\right],
+\end{equation}
+با قید بودجه
+\begin{equation}
+P_tC_t+M_t+B^{n}_t=W_t(k)N_t(k)+M_{t-1}+(1+i_{t-1})B^{n}_{t-1}+Div_t+T_t .
+\end{equation}
+$B^n_t$ اوراق اسمی، $Div_t$ سود و $T_t$ انتقال یکجاست. بیمه کامل درون خانوار مصرف را میان اعضا یکسان می‌کند.
+
+$\Xi_t$ اختلال ترجیحات است که کل مطلوبیت دوره را ضرب می‌کند.
+از این رو $\Xi_t$ در تقاضای پول و نرخ نهایی جانشینی حذف می‌شود و تنها از راه معادله مصرف اثر می‌گذارد.
+
+با $\Lambda_t$ به‌عنوان ضریب قید بودجه حقیقی، شرایط مرتبه اول عبارت‌اند از:
+\begin{align}
+C_t:&\quad \Lambda_t=\Xi_t\,(C_t-hC_{t-1})^{-\sigma}, \label{eq:focC}\\
+B^n_t:&\quad \Lambda_t=\beta\,\mathbb{E}_t\Lambda_{t+1}\frac{1+i_t}{\Pi_{t+1}}, \label{eq:focB}\\
+M_t:&\quad \Xi_t\psi_{m,t}\left(\frac{M_t}{P_t}\right)^{-\nu}=\Lambda_t-\beta\,\mathbb{E}_t\frac{\Lambda_{t+1}}{\Pi_{t+1}}=\Lambda_t\frac{i_t}{1+i_t}. \label{eq:focM}
+\end{align}
+
+\section{روندها و وضعیت پایدار}
+در مسیر متوازن $C$، $M/P$ و $W/P$ با نرخ $g$ رشد می‌کنند و $N$ و $i$ ثابت‌اند؛ پس $\Lambda_t\propto g^{-\sigma t}$. برای آنکه \eqref{eq:focM} و شرط عرضه کار روی این مسیر برقرار بمانند، وزن‌های مطلوبیت چنین فرض می‌شوند
+\begin{equation}
+\psi_{m,t}=\psi_m g^{(\nu-\sigma)t},\qquad\psi_{n,t}=\psi_n g^{(1-\sigma)t},
+\end{equation}
+و از \eqref{eq:focB} نتیجه می‌شود $1+\bar\imath=\bar\Pi g^{\sigma}/\beta$.
+
+\section{معادله اویلر، تقاضای پول و \lr{MRS}}
+تعریف $\lambda_t$ به‌صورت انحراف $\Lambda_t$ و $\xi_t$ انحراف $\Xi_t$ و استفاده از $c_t=y_t$ از \eqref{eq:focC} می‌دهد
+\begin{equation}
+\lambda_t=\xi_t-\frac{\sigma}{1-\tilde h}\left(y_t-\tilde h y_{t-1}\right).
+\label{eq:lambda}
+\end{equation}
+خطی‌سازی \eqref{eq:focB} نتیجه می‌دهد
+\begin{equation}
+\lambda_t=\mathbb{E}_t\lambda_{t+1}+\hat\imath_t-\mathbb{E}_t\pi_{t+1}.
+\label{eq:lambdaEuler}
+\end{equation}
+با جای‌گذاری \eqref{eq:lambda} در \eqref{eq:lambdaEuler} و حل برای $y_t$:
+\begin{equation}
+y_t=\frac{\tilde h}{1+\tilde h}y_{t-1}+\frac{1}{1+\tilde h}\mathbb{E}_ty_{t+1}-\frac{1-\tilde h}{(1+\tilde h)\sigma}\left(\hat\imath_t-\mathbb{E}_t\pi_{t+1}\right)+d_t,
+\end{equation}
+که $d_t=\dfrac{1-\tilde h}{(1+\tilde h)\sigma}\,(\xi_t-\mathbb{E}_t\xi_{t+1})$.
+
+برای تقاضای پول، از \eqref{eq:focM} لگاریتم می‌گیریم. چون $\partial\log\frac{i}{1+i}/\partial\log(1+i)=1/\bar\imath$،
+\[
+\xi_t-\nu m_t=\lambda_t+\hat\imath_t/\bar\imath .
+\]
+با \eqref{eq:lambda}، جمله $\xi_t$ حذف می‌شود:
+\begin{equation}
+m_t=\frac{\sigma}{\nu(1-\tilde h)}\left(y_t-\tilde h y_{t-1}\right)-\frac{1}{\nu\bar\imath}\hat\imath_t .
+\label{eq:md}
+\end{equation}
+نرخ نهایی جانشینی برابر $\Xi\psi_nN^{\eta}/\Lambda$ است، پس
+\begin{equation}
+mrs_t=\frac{\sigma}{1-\tilde h}\left(y_t-\tilde hy_{t-1}\right)+\eta n_t .
+\end{equation}
+
+\section{تولید، تقاضا و تنظیم قیمت}
+کالای نهایی $Y_t=\left(\int_0^1Y_t(i)^{(\varepsilon_p-1)/\varepsilon_p}di\right)^{\varepsilon_p/(\varepsilon_p-1)}$ تقاضای $Y_t(i)=(P_t(i)/P_t)^{-\varepsilon_p}Y_t$ را می‌دهد و $Y_t(i)=Z_tN_t(i)$. بنابراین هزینه نهایی حقیقی $MC_t=(W_t/P_t)/Z_t$ برای همه بنگاه‌ها یکسان است: $mc_t=w_t-z_t$.
+
+بنگاهی که در $t$ بهینه می‌کند مسئله زیر را دارد:
+\[
+\max_{P^*_t}\ \mathbb{E}_t\sum_{j=0}^\infty(\xi_p\beta)^j\frac{\Lambda_{t+j}}{\Lambda_t}\left[\frac{P^*_t\,\Gamma_{t,t+j}}{P_{t+j}}-MC_{t+j}\right]Y_{t+j}(i),
+\]
+که $\Gamma_{t,t+j}=\prod_{s=1}^{j}\Gamma_{p,t+s}$. شرط مرتبه اول، با $p^*_t=P^*_t/P_t$ و $\Pi_{t,t+j}=P_{t+j}/P_t$:
+\begin{equation}
+p^*_t=\frac{\varepsilon_p}{\varepsilon_p-1}\frac{\mathcal N_t}{\mathcal D_t},
+\end{equation}
+\begin{align}
+\mathcal N_t&=\Lambda_tY_tMC_t+\xi_p\beta\,\mathbb{E}_t\left(\frac{\Pi_{t+1}}{\Gamma_{p,t+1}}\right)^{\varepsilon_p}\mathcal N_{t+1},\\
+\mathcal D_t&=\Lambda_tY_t+\xi_p\beta\,\mathbb{E}_t\left(\frac{\Pi_{t+1}}{\Gamma_{p,t+1}}\right)^{\varepsilon_p-1}\mathcal D_{t+1}.
+\end{align}
+در وضعیت پایدار $\Pi/\Gamma=\bar\Pi^{\omega}$. تعریف کنید $\theta_1=\xi_p\bar\Pi^{\omega(\varepsilon_p-1)}$ و $\theta_2=\xi_p\bar\Pi^{\omega\varepsilon_p}$. همگرایی مجموع‌ها $\tilde\beta\theta_2<1$ را لازم دارد. شاخص قیمت
+\begin{equation}
+1=\xi_p\left(\frac{\Pi_t}{\Gamma_{p,t}}\right)^{\varepsilon_p-1}+(1-\xi_p)\,p_t^{*\,1-\varepsilon_p}
+\end{equation}
+پس از خطی‌سازی، با $\tilde\pi_t=\pi_t-\iota_p\pi_{t-1}$، می‌دهد
+\begin{equation}
+\hat p^*_t=\frac{\theta_1}{1-\theta_1}\tilde\pi_t .
+\label{eq:pstar}
+\end{equation}
+
+\section{منحنی فیلیپس تحت تورم روند}
+خطی‌سازی بازگشت‌ها ($\mathsf n_t,\mathsf d_t$ انحراف‌های $\mathcal N,\mathcal D$):
+\begin{align}
+\mathsf n_t&=(1-\tilde\beta\theta_2)(\lambda_t+y_t+mc_t)+\tilde\beta\theta_2\,\mathbb{E}_t(\varepsilon_p\tilde\pi_{t+1}+\mathsf n_{t+1}),\\
+\mathsf d_t&=(1-\tilde\beta\theta_1)(\lambda_t+y_t)+\tilde\beta\theta_1\,\mathbb{E}_t\big((\varepsilon_p-1)\tilde\pi_{t+1}+\mathsf d_{t+1}\big).
+\end{align}
+تعریف می‌کنیم
+\begin{equation}
+\tilde\psi_t=\mathbb{E}_t\big[\mathsf d_{t+1}+(\varepsilon_p-1)\tilde\pi_{t+1}\big]-\lambda_t-y_t .
+\end{equation}
+از $\hat p^*_t=\mathsf n_t-\mathsf d_t$ و جای‌گذاری:
+\[
+\hat p^*_t=(1-\tilde\beta\theta_2)mc_t+\tilde\beta\theta_2\,\mathbb{E}_t(\hat p^*_{t+1}+\tilde\pi_{t+1})+\tilde\beta(\theta_2-\theta_1)\tilde\psi_t .
+\]
+با \eqref{eq:pstar} و $\theta_2/\theta_1=\bar\Pi^{\omega}$، و افزودن اختلال فشار هزینه $a_t$ به‌صورت فرم خلاصه:
+\begin{equation}
+\tilde\pi_t=\tilde\beta\,\bar\Pi^{\omega}\,\mathbb{E}_t\tilde\pi_{t+1}+\kappa_p\,mc_t+\kappa_\psi\,\tilde\psi_t+a_t,
+\label{eq:nkpc}
+\end{equation}
+\[
+\kappa_p=\frac{(1-\theta_1)(1-\tilde\beta\theta_2)}{\theta_1},\qquad\kappa_\psi=\tilde\beta(1-\theta_1)(\bar\Pi^{\omega}-1).
+\]
+برای بازگشت $\tilde\psi_t$، ابتدا $\mathsf d_{t+1}=\lambda_{t+1}+y_{t+1}+\tilde\beta\theta_1\tilde\psi_{t+1}$ و سپس \eqref{eq:lambdaEuler} را به کار می‌بریم:
+\begin{equation}
+\tilde\psi_t=\tilde\beta\theta_1\,\mathbb{E}_t\tilde\psi_{t+1}+(\varepsilon_p-1)\,\mathbb{E}_t\tilde\pi_{t+1}+\mathbb{E}_ty_{t+1}-y_t-\left(\hat\imath_t-\mathbb{E}_t\pi_{t+1}\right).
+\end{equation}
+
+\section{پراکندگی قیمت و تابع تولید تجمیعی}
+از تسویه بازار کار $N_t=(Y_t/Z_t)\Delta_t$ که $\Delta_t=\int_0^1(P_t(i)/P_t)^{-\varepsilon_p}di$ و
+\begin{equation}
+\Delta_t=(1-\xi_p)\,p_t^{*\,-\varepsilon_p}+\xi_p\left(\frac{\Pi_t}{\Gamma_{p,t}}\right)^{\varepsilon_p}\Delta_{t-1}.
+\end{equation}
+با $s_{p,t}=\hat\Delta_t$ داریم $y_t=z_t+n_t-s_{p,t}$. خطی‌سازی (با وزن $1-\theta_2$ برای جمله نخست) و استفاده از \eqref{eq:pstar}:
+\begin{equation}
+s_{p,t}=\theta_2s_{p,t-1}+\gamma_s\tilde\pi_t,\qquad\gamma_s=\varepsilon_p\frac{\theta_2-\theta_1}{1-\theta_1}.
+\end{equation}
+
+\section{تنظیم دستمزد}
+تقاضا برای کار نوع $k$ برابر $N_t(k)=(W_t(k)/W_t)^{-\varepsilon_w}N^d_t$ است. دستمزد بازتنظیم‌شده $W^*_t$ پس از $j$ دوره برابر $W^*_t(\bar\Pi g)^j$ است. شرط مرتبه اول:
+\begin{equation}
+\mathbb{E}_t\sum_{j=0}^\infty(\beta\xi_w)^j\,N_{t+j}(k)\left[\Lambda_{t+j}\frac{W^*_t(\bar\Pi g)^j}{P_{t+j}}-\frac{\varepsilon_w}{\varepsilon_w-1}\Xi_{t+j}\psi_{n,t+j}N_{t+j}(k)^{\eta}\right]=0 .
+\end{equation}
+\lr{MRS} خانوار بازتنظیم‌کننده با میانگین اقتصاد به اندازه $-\eta\varepsilon_w$ برابر دستمزد نسبی او تفاوت دارد. اگر $w^*_t$ دستمزد حقیقی بازتنظیم‌شده و $\pi^w_t=\pi_t+w_t-w_{t-1}$ تورم دستمزد باشد، خطی‌سازی به شکل بازگشتی می‌دهد
+\[
+w^*_t=(1-\tilde\beta\xi_w)\left(w_t+\frac{mrs_t-w_t}{1+\eta\varepsilon_w}\right)+\tilde\beta\xi_w\,\mathbb{E}_t(w^*_{t+1}+\pi_{t+1}).
+\]
+از شاخص دستمزد $w^*_t-w_t=\frac{\xi_w}{1-\xi_w}\pi^w_t$. با جای‌گذاری و افزودن اختلال $u^w_t$:
+\begin{equation}
+\pi^w_t=\tilde\beta\,\mathbb{E}_t\pi^w_{t+1}+\kappa_w(mrs_t-w_t)+u^w_t,\qquad\kappa_w=\frac{(1-\tilde\beta\xi_w)(1-\xi_w)}{\xi_w(1+\eta\varepsilon_w)}.
+\end{equation}
+
+\section{بازار پول و بازده اسمی}
+از \eqref{eq:md} و $m_t=b_t+v_t$، بازده اسمی بر حسب متغیرهای دستگاه چنین است:
+\begin{equation}
+\hat\imath_t=\frac{\sigma\bar\imath}{1-\tilde h}\left(y_t-\tilde hy_{t-1}\right)-\nu\bar\imath\,(b_t+v_t).
+\end{equation}
+این رابطه همراه \eqref{eq:ch3-base} و \eqref{eq:ch3-rule} دستگاه را می‌بندد.
+
+\section{استخراج فیلتر کالمن}
+با $\alpha_t=(a^P_t,a^T_t)'$، $F_a=\mathrm{diag}(\rho_P,\rho_T)$، $Q=\mathrm{diag}(\sigma_P^2,\sigma_T^2)$ و $a_t=h_a'\alpha_t$ که $h_a=(1,1)'$، ماتریس کوواریانس خطای پیش‌بینی حالت پایدار $\Sigma$ معادله ریکاتی زیر را حل می‌کند:
+\begin{equation}
+\Sigma=F_a\left[\Sigma-\frac{\Sigma h_ah_a'\Sigma}{h_a'\Sigma h_a}\right]F_a'+Q,
+\end{equation}
+\begin{equation}
+L=\frac{\Sigma h_a}{h_a'\Sigma h_a},\qquad\sigma_a^2=h_a'\Sigma h_a .
+\end{equation}
+چون $h_a'L=1$، داریم $L_P+L_T=1$. انتظار فشار هزینه آینده $\mathbb{E}_ta_{t+s}=\rho_P^s\hat a^P_{t|t}+\rho_T^s\hat a^T_{t|t}$ است. در مد پسین $L_P=0.094$ و $\sigma_a=0.0235$.
+
+\section{تولید طبیعی}
+اقتصاد طبیعی قیمت و دستمزد انعطاف‌پذیر دارد و اختلال فشار هزینه ندارد. از شرط‌های بالا رابطه زیر به دست می‌آید.
+با $mc_t=0$، $mrs_t=w_t$ و $n_t=y_t-z_t$:
+\begin{equation}
+\left(\frac{\sigma}{1-\tilde h}+\eta\right)y^n_t=\frac{\sigma\tilde h}{1-\tilde h}y^n_{t-1}+(1+\eta)z_t .
+\end{equation}
