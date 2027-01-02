@@ -1,0 +1,12 @@
+% در پیش‌درآمد پایان‌نامه، پیش از \begin{document} و پیش از بارگذاری xepersian وارد شود
+\usepackage{float}              % گزینه [H] برای شکل و جدول
+\usepackage[section]{placeins}  % شناورها از مرز بخش عبور نمی‌کنند
+\usepackage{booktabs,longtable,graphicx,amsmath,amssymb,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage{chngcntr}
+\counterwithout{footnote}{chapter} % شماره‌گذاری پیوسته پانویس
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\renewcommand{\topfraction}{0.9}\renewcommand{\textfraction}{0.1}
+\allowdisplaybreaks[1]
+% اگر قالب دانشگاه شماره پانویس را در هر صفحه از نو آغاز می‌کند
+% (مانند گزینه perpage در footmisc یا بسته perpage)، آن گزینه را حذف کنید.
